@@ -27,10 +27,21 @@
   "other_hosts": [],
   "unread_hosts": [],
   "refused": [],
+  "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/48433396062",
   "history": [
     {
       "ran_at": "2026-12-09",
       "version": "Version: 1.3.0",
+      "key_hosts": [
+        "api.openai.com"
+      ],
+      "other_hosts": [],
+      "unread_hosts": []
+    },
+    {
+      "ran_at": "2026-12-09",
+      "version": "Version: 1.3.0",
+      "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/48433396062",
       "key_hosts": [
         "api.openai.com"
       ],

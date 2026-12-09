@@ -48,22 +48,11 @@
       ],
       "what": "LiteLLM's model price list",
       "what_source": "path"
-    },
-    {
-      "host": "us.i.posthog.com",
-      "requests": 3,
-      "paths": [
-        {
-          "path": "POST /batch/",
-          "with_key": false
-        }
-      ],
-      "what": "analytics, which the project says it turns on for a random subset of users",
-      "what_source": "https://github.com/Aider-AI/aider/blob/HEAD/aider/website/docs/more/analytics.md"
     }
   ],
   "unread_hosts": [],
   "refused": [],
+  "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/48433396062",
   "history": [
     {
       "ran_at": "2026-12-09",
@@ -87,6 +76,19 @@
         "pypi.org",
         "raw.githubusercontent.com",
         "us.i.posthog.com"
+      ],
+      "unread_hosts": []
+    },
+    {
+      "ran_at": "2026-12-09",
+      "version": "aider 0.86.2",
+      "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/48433396062",
+      "key_hosts": [
+        "api.anthropic.com"
+      ],
+      "other_hosts": [
+        "pypi.org",
+        "raw.githubusercontent.com"
       ],
       "unread_hosts": []
     }
