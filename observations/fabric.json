@@ -1,0 +1,41 @@
+{
+  "slug": "fabric",
+  "ran_at": "2026-12-09",
+  "version": "v1.4.596",
+  "command": "mkdir -p ~/.config/fabric && printf 'DEFAULT_VENDOR=OpenAI\\nDEFAULT_MODEL=gpt-4o-mini\\nOPENAI_API_KEY=%s\\n' \"$OPENAI_API_KEY\" > ~/.config/fabric/.env && echo 'Say hi' | fabric --vendor OpenAI -m gpt-4o-mini",
+  "key_env": "OPENAI_API_KEY",
+  "expected_host": "api.openai.com",
+  "exit_code": 1,
+  "key_hosts": [
+    {
+      "host": "api.openai.com",
+      "requests": 2,
+      "key_in": [
+        "header authorization"
+      ],
+      "statuses": [
+        401
+      ],
+      "paths": [
+        {
+          "path": "GET /v1/models",
+          "with_key": true
+        }
+      ]
+    }
+  ],
+  "other_hosts": [],
+  "unread_hosts": [],
+  "refused": [],
+  "history": [
+    {
+      "ran_at": "2026-12-09",
+      "version": "v1.4.596",
+      "key_hosts": [
+        "api.openai.com"
+      ],
+      "other_hosts": [],
+      "unread_hosts": []
+    }
+  ]
+}

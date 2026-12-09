@@ -1,0 +1,81 @@
+{
+  "slug": "opencode",
+  "ran_at": "2026-12-09",
+  "version": "1.19.6",
+  "command": "opencode run 'Say hi'",
+  "key_env": "ANTHROPIC_API_KEY",
+  "expected_host": "api.anthropic.com",
+  "exit_code": 1,
+  "key_hosts": [
+    {
+      "host": "api.anthropic.com",
+      "requests": 2,
+      "key_in": [
+        "header x-api-key"
+      ],
+      "statuses": [
+        401
+      ],
+      "paths": [
+        {
+          "path": "POST /v1/messages",
+          "with_key": true
+        }
+      ]
+    }
+  ],
+  "other_hosts": [
+    {
+      "host": "models.opencode.ai",
+      "requests": 1,
+      "paths": [
+        {
+          "path": "GET /api.json",
+          "with_key": false
+        }
+      ],
+      "what": "the catalogue of models",
+      "what_source": "https://github.com/anomalyco/opencode/blob/HEAD/packages/core/script/models-snapshot.ts"
+    },
+    {
+      "host": "registry.npmjs.org",
+      "requests": 1,
+      "paths": [
+        {
+          "path": "GET /@opencode-ai%2fplugin",
+          "with_key": false
+        }
+      ],
+      "what": "npm lookup of its plugin package",
+      "what_source": "path"
+    }
+  ],
+  "unread_hosts": [],
+  "refused": [],
+  "history": [
+    {
+      "ran_at": "2026-12-09",
+      "version": "1.19.6",
+      "key_hosts": [
+        "api.anthropic.com"
+      ],
+      "other_hosts": [
+        "models.opencode.ai",
+        "registry.npmjs.org"
+      ],
+      "unread_hosts": []
+    },
+    {
+      "ran_at": "2026-12-09",
+      "version": "1.19.6",
+      "key_hosts": [
+        "api.anthropic.com"
+      ],
+      "other_hosts": [
+        "models.opencode.ai",
+        "registry.npmjs.org"
+      ],
+      "unread_hosts": []
+    }
+  ]
+}

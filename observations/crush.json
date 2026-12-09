@@ -1,0 +1,109 @@
+{
+  "slug": "crush",
+  "ran_at": "2026-12-09",
+  "version": "crush version v0.105.0",
+  "command": "crush run 'Say hi'",
+  "key_env": "ANTHROPIC_API_KEY",
+  "expected_host": "api.anthropic.com",
+  "exit_code": 1,
+  "key_hosts": [
+    {
+      "host": "api.anthropic.com",
+      "requests": 4,
+      "key_in": [
+        "header x-api-key"
+      ],
+      "statuses": [
+        401
+      ],
+      "paths": [
+        {
+          "path": "POST /v1/messages",
+          "with_key": true
+        }
+      ]
+    }
+  ],
+  "other_hosts": [
+    {
+      "host": "catwalk.charm.land",
+      "requests": 1,
+      "paths": [
+        {
+          "path": "GET /v3/providers",
+          "with_key": false
+        }
+      ],
+      "what": "the list of providers and models",
+      "what_source": "https://github.com/charmbracelet/crush/blob/HEAD/README.md"
+    },
+    {
+      "host": "hyper.charm.land",
+      "requests": 1,
+      "paths": [
+        {
+          "path": "GET /api/v1/provider/v3",
+          "with_key": false
+        }
+      ],
+      "what": "Charm's own model service, its provider list",
+      "what_source": "https://github.com/charmbracelet/crush/blob/HEAD/README.md"
+    },
+    {
+      "host": "api.github.com",
+      "requests": 1,
+      "paths": [
+        {
+          "path": "GET /repos/charmbracelet/crush/releases/latest",
+          "with_key": false
+        }
+      ],
+      "what": "check for a newer release",
+      "what_source": "path"
+    },
+    {
+      "host": "data.charm.land",
+      "requests": 1,
+      "paths": [
+        {
+          "path": "POST /batch/",
+          "with_key": false
+        }
+      ],
+      "what": "usage metrics",
+      "what_source": "https://github.com/charmbracelet/crush/blob/HEAD/internal/event/event.go"
+    }
+  ],
+  "unread_hosts": [],
+  "refused": [],
+  "history": [
+    {
+      "ran_at": "2026-12-09",
+      "version": "crush version v0.105.0",
+      "key_hosts": [
+        "api.anthropic.com"
+      ],
+      "other_hosts": [
+        "api.github.com",
+        "catwalk.charm.land",
+        "data.charm.land",
+        "hyper.charm.land"
+      ],
+      "unread_hosts": []
+    },
+    {
+      "ran_at": "2026-12-09",
+      "version": "crush version v0.105.0",
+      "key_hosts": [
+        "api.anthropic.com"
+      ],
+      "other_hosts": [
+        "api.github.com",
+        "catwalk.charm.land",
+        "data.charm.land",
+        "hyper.charm.land"
+      ],
+      "unread_hosts": []
+    }
+  ]
+}

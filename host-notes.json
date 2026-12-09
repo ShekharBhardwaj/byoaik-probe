@@ -1,0 +1,135 @@
+{
+  "_about": "What a host the probe saw is for, written by a person, with where that was read. `source` is a file in the tool's repository or its documentation; `path` means the request path itself says it. A host with no entry is published without a description.",
+  "aider": {
+    "pypi.org": {
+      "what": "version lookup on PyPI",
+      "source": "path"
+    },
+    "raw.githubusercontent.com": {
+      "what": "LiteLLM's model price list",
+      "source": "path"
+    },
+    "us.i.posthog.com": {
+      "what": "analytics, which the project says it turns on for a random subset of users",
+      "source": "https://github.com/Aider-AI/aider/blob/HEAD/aider/website/docs/more/analytics.md"
+    }
+  },
+  "crush": {
+    "catwalk.charm.land": {
+      "what": "the list of providers and models",
+      "source": "https://github.com/charmbracelet/crush/blob/HEAD/README.md"
+    },
+    "hyper.charm.land": {
+      "what": "Charm's own model service, its provider list",
+      "source": "https://github.com/charmbracelet/crush/blob/HEAD/README.md"
+    },
+    "api.github.com": {
+      "what": "check for a newer release",
+      "source": "path"
+    },
+    "data.charm.land": {
+      "what": "usage metrics",
+      "source": "https://github.com/charmbracelet/crush/blob/HEAD/internal/event/event.go"
+    }
+  },
+  "promptfoo": {
+    "a.promptfoo.app": {
+      "what": "usage telemetry, on by default",
+      "source": "https://github.com/promptfoo/promptfoo/blob/HEAD/site/docs/configuration/telemetry.md"
+    },
+    "r.promptfoo.app": {
+      "what": "usage telemetry, on by default",
+      "source": "https://github.com/promptfoo/promptfoo/blob/HEAD/src/constants.ts"
+    },
+    "api.promptfoo.dev": {
+      "what": "check for a newer version",
+      "source": "path"
+    }
+  },
+  "gemini-cli": {
+    "play.googleapis.com": {
+      "what": "usage statistics",
+      "source": "https://github.com/google-gemini/gemini-cli/blob/HEAD/packages/core/src/telemetry/clearcut-logger/clearcut-logger.ts"
+    }
+  },
+  "qwen-code": {
+    "models.dev": {
+      "what": "a public catalogue of models",
+      "source": "path"
+    },
+    "gb4w8c3ygj-default-sea.rum.aliyuncs.com": {
+      "what": "the project's usage telemetry endpoint on Alibaba Cloud",
+      "source": "https://github.com/QwenLM/qwen-code/blob/HEAD/packages/core/src/telemetry/qwen-logger/qwen-logger.ts"
+    }
+  },
+  "openai-codex-cli": {
+    "chatgpt.com": {
+      "what": "OpenAI's own host, asked for the Codex model list",
+      "source": "path"
+    },
+    "github.com": {
+      "what": "fetch of OpenAI's plugins repository",
+      "source": "path"
+    }
+  },
+  "opencode": {
+    "models.opencode.ai": {
+      "what": "the catalogue of models",
+      "source": "https://github.com/anomalyco/opencode/blob/HEAD/packages/core/script/models-snapshot.ts"
+    },
+    "registry.npmjs.org": {
+      "what": "npm lookup of its plugin package",
+      "source": "path"
+    }
+  },
+  "goose": {
+    "models.dev": {
+      "what": "a public catalogue of models",
+      "source": "https://github.com/aaif-goose/goose/blob/HEAD/crates/goose/src/model_catalog.rs"
+    }
+  },
+  "gptme": {
+    "openaipublic.blob.core.windows.net": {
+      "what": "download of OpenAI's tokenizer file",
+      "source": "path"
+    }
+  },
+  "litellm": {
+    "raw.githubusercontent.com": {
+      "what": "its own model price list",
+      "source": "path"
+    }
+  },
+  "codewhale": {
+    "telemetry.codewhale.net": {
+      "what": "usage telemetry",
+      "source": "path"
+    }
+  },
+  "kilo-code": {
+    "models.dev": {
+      "what": "a public catalogue of models",
+      "source": "path"
+    },
+    "us.i.posthog.com": {
+      "what": "analytics",
+      "source": "path"
+    },
+    "ai-gateway.kilo.ai": {
+      "what": "Kilo's own gateway, asked for its model list",
+      "source": "path"
+    }
+  },
+  "mem0": {
+    "us.i.posthog.com": {
+      "what": "analytics",
+      "source": "path"
+    }
+  },
+  "summarize": {
+    "example.com": {
+      "what": "the page it was asked to summarize",
+      "source": "path"
+    }
+  }
+}

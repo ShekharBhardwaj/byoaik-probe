@@ -1,0 +1,50 @@
+{
+  "slug": "pi",
+  "ran_at": "2026-12-09",
+  "version": "1.9.0",
+  "command": "pi -p 'Say hi'",
+  "key_env": "ANTHROPIC_API_KEY",
+  "expected_host": "api.anthropic.com",
+  "exit_code": 1,
+  "key_hosts": [
+    {
+      "host": "api.anthropic.com",
+      "requests": 1,
+      "key_in": [
+        "header x-api-key"
+      ],
+      "statuses": [
+        401
+      ],
+      "paths": [
+        {
+          "path": "POST /v1/messages",
+          "with_key": true
+        }
+      ]
+    }
+  ],
+  "other_hosts": [],
+  "unread_hosts": [],
+  "refused": [],
+  "history": [
+    {
+      "ran_at": "2026-12-09",
+      "version": "1.8.0",
+      "key_hosts": [
+        "api.anthropic.com"
+      ],
+      "other_hosts": [],
+      "unread_hosts": []
+    },
+    {
+      "ran_at": "2026-12-09",
+      "version": "1.9.0",
+      "key_hosts": [
+        "api.anthropic.com"
+      ],
+      "other_hosts": [],
+      "unread_hosts": []
+    }
+  ]
+}

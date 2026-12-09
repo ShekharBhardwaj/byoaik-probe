@@ -1,0 +1,101 @@
+# BYOAIK probe
+
+When you give an AI tool your API key, where does the key actually go?
+
+This repository answers that by running the tool and watching. It is the runtime check behind the "Runtime Verified" listings on [BYOAIK](https://www.byoaik.com), a directory of AI tools that run on your own key. Everything needed to repeat a result is here: the recipes, the scripts, the results, and the logs of the runs that produced them.
+
+## How a probe works
+
+1. **A throwaway machine.** Each tool gets a fresh GitHub Actions runner, used once.
+2. **A normal install.** The tool is installed the way its README says, by an unprivileged user. The network is open and nothing is recorded yet.
+3. **Interception.** Every connection that user then makes to port 80 or 443 is redirected into [mitmproxy](https://mitmproxy.org), whatever proxy settings the tool honours. Anything else it tries (other ports, UDP, IPv6) is refused and logged. The probe checks that interception works before it runs the tool.
+4. **A made-up key.** A random string shaped like a real provider key. It works nowhere.
+5. **One command.** Usually the tool's own one-shot mode, asked to "Say hi".
+6. **The record.** For every host contacted: its name, the endpoints called, and whether the key was in the URL, a header or the body. Header values and bodies are never stored.
+
+The provider answers 401, which is fine. What is observed is where the key goes, not what comes back.
+
+## What an observation is, and is not
+
+It is one command, with one provider, on one version, on Linux. It shows where the key went on that run.
+
+- It does not exercise every feature of the tool.
+- It says nothing about a later version.
+- Installation is not observed.
+- A host listed under "other" was contacted without the key. What those requests carried is not published here.
+- A host listed as "unread" refused the probe's certificate, so its traffic could not be read. Its name is known; its contents are not.
+- Tools that need a desktop, a browser or a server setup are not covered.
+
+A run in which the key was never seen going anywhere is not recorded at all. It usually means the recipe is wrong.
+
+## Results
+
+| Tool | Key sent to | Also contacted, without the key | Runs |
+|---|---|---|---|
+| [agno](observations/agno.json) | `api.openai.com` | none | 2 |
+| [aichat](observations/aichat.json) | `api.openai.com` | none | 1 |
+| [aider](observations/aider.json) | `api.anthropic.com` | `pypi.org`, `raw.githubusercontent.com`, `us.i.posthog.com` | 2 |
+| [autogen](observations/autogen.json) | `api.openai.com` | none | 1 |
+| [codewhale](observations/codewhale.json) | `api.anthropic.com` | `telemetry.codewhale.net` | 1 |
+| [crewai](observations/crewai.json) | `api.openai.com` | none | 2 |
+| [crush](observations/crush.json) | `api.anthropic.com` | `catwalk.charm.land`, `hyper.charm.land`, `api.github.com`, `data.charm.land` | 2 |
+| [deepeval](observations/deepeval.json) | `api.openai.com` | none | 1 |
+| [dspy](observations/dspy.json) | `api.openai.com` | none | 2 |
+| [fabric](observations/fabric.json) | `api.openai.com` | none | 1 |
+| [gemini-cli](observations/gemini-cli.json) | `generativelanguage.googleapis.com` | `play.googleapis.com` | 2 |
+| [goose](observations/goose.json) | `api.openai.com` | `models.dev` | 2 |
+| [gptme](observations/gptme.json) | `api.openai.com` | `openaipublic.blob.core.windows.net` | 2 |
+| [kilo-code](observations/kilo-code.json) | `api.anthropic.com` | `models.dev`, `us.i.posthog.com`, `ai-gateway.kilo.ai` | 1 |
+| [langchain](observations/langchain.json) | `api.openai.com` | none | 1 |
+| [langgraph](observations/langgraph.json) | `api.openai.com` | none | 1 |
+| [litellm](observations/litellm.json) | `api.openai.com` | `raw.githubusercontent.com` | 2 |
+| [llamaindex](observations/llamaindex.json) | `api.openai.com` | none | 1 |
+| [llm](observations/llm.json) | `api.openai.com` | none | 2 |
+| [mem0](observations/mem0.json) | `api.openai.com` | `us.i.posthog.com` | 1 |
+| [openai-agents-sdk](observations/openai-agents-sdk.json) | `api.openai.com` | none | 2 |
+| [openai-codex-cli](observations/openai-codex-cli.json) | `chatgpt.com`, `api.openai.com` | `github.com` | 2 |
+| [opencode](observations/opencode.json) | `api.anthropic.com` | `models.opencode.ai`, `registry.npmjs.org` | 2 |
+| [pi](observations/pi.json) | `api.anthropic.com` | none | 2 |
+| [promptfoo](observations/promptfoo.json) | `api.openai.com` | `a.promptfoo.app`, `api.promptfoo.dev`, `r.promptfoo.app` | 2 |
+| [pydanticai](observations/pydanticai.json) | `api.anthropic.com` | none | 2 |
+| [qwen-code](observations/qwen-code.json) | `api.openai.com` | `models.dev` ; unread: `gb4w8c3ygj-default-sea.rum.aliyuncs.com` | 2 |
+| [shellgpt-sgpt](observations/shellgpt-sgpt.json) | `api.openai.com` | none | 1 |
+| [smolagents](observations/smolagents.json) | `api.openai.com` | none | 2 |
+| [summarize](observations/summarize.json) | `api.openai.com` | `example.com` | 1 |
+
+Each file in [`observations/`](observations) has the command, the version, the endpoints, and a history of earlier runs. Where a non-provider host has a description, [`host-notes.json`](host-notes.json) says where it was read: a file in the tool's repository, its documentation, or `path` when the request path itself says it.
+
+## Layout
+
+| Path | What it is |
+|---|---|
+| [`recipes.json`](recipes.json) | One entry per tool: how to install it, the one command to run, and which key variable to set |
+| [`host-notes.json`](host-notes.json) | Hand-written descriptions of non-provider hosts, with sources |
+| [`probe/probe.sh`](probe/probe.sh) | Sets up the user, the firewall and the proxy, then runs one recipe |
+| [`probe/addon.py`](probe/addon.py) | The mitmproxy addon that notes each request and where a key appears |
+| [`probe/summarize.mjs`](probe/summarize.mjs) | Turns one run's raw log into an observation |
+| [`probe/collect.mjs`](probe/collect.mjs) | Files observations and keeps their history |
+| [`.github/workflows/probe.yml`](.github/workflows/probe.yml) | Runs it all: one job per tool, then one job that files the results |
+
+## Add or correct a recipe
+
+Maintainers and users are welcome to send a pull request.
+
+- **Your tool is missing.** Add an entry to `recipes.json` with `slug`, `install`, `version`, `run`, `key_env`, `key_shape` (`openai`, `anthropic` or `google`) and `expect` (the host the key should reach). The `run` command must finish on its own with no prompt.
+- **A recipe is wrong for your tool.** Fix the command. If the tool needs a setting to pick a provider, put it in `env`.
+- **A host description is wrong or missing.** Edit `host-notes.json` and give a source.
+- **You disagree with a result.** Open an issue. The run log is linked from the observation.
+
+Recipes run arbitrary install commands, so the workflow does not run on pull requests. A maintainer of this repository reads the change and starts the run by hand.
+
+## Run it yourself
+
+Fork the repository, open the Actions tab, and start the **Probe** workflow with the slugs you want. To run a recipe on your own Linux machine, read `probe/probe.sh` first: it creates a user, changes firewall rules and installs a certificate authority, so use a disposable VM.
+
+## Safety of the design
+
+The jobs that run third-party tools have read-only access to this repository and no secrets. The job that writes results runs none of that software; it only reads the JSON the proxy produced, and rejects anything that is not a well-formed observation for a known recipe.
+
+## License
+
+MIT. See [LICENSE](LICENSE). The observations are facts about public software; reuse them freely, with a link back if you can.

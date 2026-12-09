@@ -1,0 +1,67 @@
+{
+  "slug": "gptme",
+  "ran_at": "2026-12-09",
+  "version": "0.39.0",
+  "command": "gptme --non-interactive 'Say hi'",
+  "key_env": "OPENAI_API_KEY",
+  "expected_host": "api.openai.com",
+  "exit_code": 76,
+  "key_hosts": [
+    {
+      "host": "api.openai.com",
+      "requests": 1,
+      "key_in": [
+        "header authorization"
+      ],
+      "statuses": [
+        401
+      ],
+      "paths": [
+        {
+          "path": "POST /v1/responses",
+          "with_key": true
+        }
+      ]
+    }
+  ],
+  "other_hosts": [
+    {
+      "host": "openaipublic.blob.core.windows.net",
+      "requests": 1,
+      "paths": [
+        {
+          "path": "GET /encodings/o200k_base.tiktoken",
+          "with_key": false
+        }
+      ],
+      "what": "download of OpenAI's tokenizer file",
+      "what_source": "path"
+    }
+  ],
+  "unread_hosts": [],
+  "refused": [],
+  "history": [
+    {
+      "ran_at": "2026-12-09",
+      "version": "0.39.0",
+      "key_hosts": [
+        "api.openai.com"
+      ],
+      "other_hosts": [
+        "openaipublic.blob.core.windows.net"
+      ],
+      "unread_hosts": []
+    },
+    {
+      "ran_at": "2026-12-09",
+      "version": "0.39.0",
+      "key_hosts": [
+        "api.openai.com"
+      ],
+      "other_hosts": [
+        "openaipublic.blob.core.windows.net"
+      ],
+      "unread_hosts": []
+    }
+  ]
+}

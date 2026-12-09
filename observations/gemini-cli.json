@@ -1,0 +1,71 @@
+{
+  "slug": "gemini-cli",
+  "ran_at": "2026-12-09",
+  "version": "0.73.0",
+  "command": "gemini -p 'Say hi'",
+  "key_env": "GEMINI_API_KEY",
+  "expected_host": "generativelanguage.googleapis.com",
+  "exit_code": 1,
+  "key_hosts": [
+    {
+      "host": "generativelanguage.googleapis.com",
+      "requests": 2,
+      "key_in": [
+        "header x-goog-api-key"
+      ],
+      "statuses": [
+        400
+      ],
+      "paths": [
+        {
+          "path": "POST /v1beta/models/gemini-3.5-flash-lite:generateContent",
+          "with_key": true
+        },
+        {
+          "path": "POST /v1beta/models/gemini-3.1-pro-preview-customtools:streamGenerateContent",
+          "with_key": true
+        }
+      ]
+    }
+  ],
+  "other_hosts": [
+    {
+      "host": "play.googleapis.com",
+      "requests": 2,
+      "paths": [
+        {
+          "path": "POST /log",
+          "with_key": false
+        }
+      ],
+      "what": "usage statistics",
+      "what_source": "https://github.com/google-gemini/gemini-cli/blob/HEAD/packages/core/src/telemetry/clearcut-logger/clearcut-logger.ts"
+    }
+  ],
+  "unread_hosts": [],
+  "refused": [],
+  "history": [
+    {
+      "ran_at": "2026-12-09",
+      "version": "0.73.0",
+      "key_hosts": [
+        "generativelanguage.googleapis.com"
+      ],
+      "other_hosts": [
+        "play.googleapis.com"
+      ],
+      "unread_hosts": []
+    },
+    {
+      "ran_at": "2026-12-09",
+      "version": "0.73.0",
+      "key_hosts": [
+        "generativelanguage.googleapis.com"
+      ],
+      "other_hosts": [
+        "play.googleapis.com"
+      ],
+      "unread_hosts": []
+    }
+  ]
+}

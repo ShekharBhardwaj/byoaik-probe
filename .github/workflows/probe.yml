@@ -1,0 +1,90 @@
+name: Probe
+
+# Runs listed tools with a made-up key behind an intercepting proxy and records
+# where the key is sent. Started by hand, or monthly for every recipe.
+#
+# Each tool gets its own throwaway runner. The probe jobs run other people's
+# software, so they hold no secrets and cannot write to this repository. A
+# separate job, which runs none of it, files the results.
+on:
+  workflow_dispatch:
+    inputs:
+      slugs:
+        description: "Space-separated slugs to probe (blank for every recipe)"
+        required: false
+        default: ""
+  schedule:
+    - cron: "0 5 1 * *" # the 1st of each month, 05:00 UTC
+
+permissions:
+  contents: read
+
+concurrency:
+  group: probe
+  cancel-in-progress: false
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      slugs: ${{ steps.list.outputs.slugs }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: list
+        env:
+          ONLY: ${{ inputs.slugs }}
+        run: |
+          node -e "const all=require('./recipes.json').recipes.map(r=>r.slug);const only=(process.env.ONLY||'').split(/\s+/).filter(Boolean);console.log('slugs='+JSON.stringify(only.length?all.filter(s=>only.includes(s)):all))" >> "$GITHUB_OUTPUT"
+
+  probe:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        slug: ${{ fromJson(needs.plan.outputs.slugs) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Install mitmproxy
+        run: pipx install mitmproxy
+      - name: Probe ${{ matrix.slug }}
+        run: bash probe/probe.sh "${{ matrix.slug }}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: run-${{ matrix.slug }}
+          path: runtime-out/
+          if-no-files-found: ignore
+
+  file:
+    needs: probe
+    if: always()
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: incoming
+          pattern: run-*
+      - name: File observations
+        run: |
+          [ -d incoming ] || { echo "No results to file."; exit 0; }
+          node probe/collect.mjs incoming
+          rm -rf incoming
+          git config user.name "byoaik-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add observations
+          if git diff --cached --quiet; then
+            echo "No change."
+          else
+            git commit -m "Observations from run ${GITHUB_RUN_ID}"
+            git push
+          fi

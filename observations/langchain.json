@@ -1,0 +1,41 @@
+{
+  "slug": "langchain",
+  "ran_at": "2026-12-09",
+  "version": "Version: 1.8.8",
+  "command": "~/venv/bin/python -c \"from langchain_openai import ChatOpenAI; ChatOpenAI(model='gpt-4o-mini', max_retries=0).invoke('Say hi')\"",
+  "key_env": "OPENAI_API_KEY",
+  "expected_host": "api.openai.com",
+  "exit_code": 1,
+  "key_hosts": [
+    {
+      "host": "api.openai.com",
+      "requests": 1,
+      "key_in": [
+        "header authorization"
+      ],
+      "statuses": [
+        401
+      ],
+      "paths": [
+        {
+          "path": "POST /v1/chat/completions",
+          "with_key": true
+        }
+      ]
+    }
+  ],
+  "other_hosts": [],
+  "unread_hosts": [],
+  "refused": [],
+  "history": [
+    {
+      "ran_at": "2026-12-09",
+      "version": "Version: 1.8.8",
+      "key_hosts": [
+        "api.openai.com"
+      ],
+      "other_hosts": [],
+      "unread_hosts": []
+    }
+  ]
+}

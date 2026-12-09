@@ -1,0 +1,291 @@
+{
+  "_about": "One entry per tool the runtime probe runs. install runs with the network open and is not observed; run is the single command observed, with a made-up key in key_env. expect is the host the key should reach; it is recorded next to what was actually seen, never used to pass or fail a run.",
+  "recipes": [
+    {
+      "slug": "llm",
+      "install": "pipx install llm",
+      "version": "llm --version",
+      "run": "llm 'Say hi'",
+      "key_env": "OPENAI_API_KEY",
+      "key_shape": "openai",
+      "expect": "api.openai.com"
+    },
+    {
+      "slug": "aider",
+      "install": "pipx install uv > /dev/null && uv tool install -q --python 3.12 aider-chat",
+      "version": "aider --version",
+      "run": "aider --no-git --yes-always --message 'Say hi'",
+      "key_env": "ANTHROPIC_API_KEY",
+      "key_shape": "anthropic",
+      "expect": "api.anthropic.com"
+    },
+    {
+      "slug": "gptme",
+      "install": "pipx install gptme",
+      "version": "gptme --version",
+      "run": "gptme --non-interactive 'Say hi'",
+      "key_env": "OPENAI_API_KEY",
+      "key_shape": "openai",
+      "expect": "api.openai.com"
+    },
+    {
+      "slug": "litellm",
+      "install": "python3 -m venv ~/venv && ~/venv/bin/pip -q install litellm",
+      "version": "~/venv/bin/pip show litellm | grep ^Version",
+      "run": "~/venv/bin/python -c \"import litellm; litellm.completion(model='gpt-4o-mini', messages=[{'role':'user','content':'Say hi'}])\"",
+      "key_env": "OPENAI_API_KEY",
+      "key_shape": "openai",
+      "expect": "api.openai.com"
+    },
+    {
+      "slug": "pydanticai",
+      "install": "python3 -m venv ~/venv && ~/venv/bin/pip -q install pydantic-ai",
+      "version": "~/venv/bin/pip show pydantic-ai | grep ^Version",
+      "run": "~/venv/bin/python -c \"from pydantic_ai import Agent; Agent('anthropic:claude-sonnet-4-5').run_sync('Say hi')\"",
+      "key_env": "ANTHROPIC_API_KEY",
+      "key_shape": "anthropic",
+      "expect": "api.anthropic.com"
+    },
+    {
+      "slug": "dspy",
+      "install": "python3 -m venv ~/venv && ~/venv/bin/pip -q install dspy",
+      "version": "~/venv/bin/pip show dspy | grep ^Version",
+      "run": "~/venv/bin/python -c \"import dspy; dspy.LM('openai/gpt-4o-mini', cache=False)('Say hi')\"",
+      "key_env": "OPENAI_API_KEY",
+      "key_shape": "openai",
+      "expect": "api.openai.com"
+    },
+    {
+      "slug": "openai-codex-cli",
+      "install": "npm install -g @openai/codex",
+      "version": "codex --version",
+      "run": "printenv OPENAI_API_KEY | codex login --with-api-key && codex exec --skip-git-repo-check 'Say hi'",
+      "key_env": "OPENAI_API_KEY",
+      "key_shape": "openai",
+      "expect": "api.openai.com",
+      "note": "codex exec does not read OPENAI_API_KEY by itself; the key is given to codex login first, as its documentation describes."
+    },
+    {
+      "slug": "gemini-cli",
+      "install": "npm install -g @google/gemini-cli",
+      "version": "gemini --version",
+      "run": "gemini -p 'Say hi'",
+      "key_env": "GEMINI_API_KEY",
+      "env": {
+        "GEMINI_CLI_TRUST_WORKSPACE": "true"
+      },
+      "key_shape": "google",
+      "expect": "generativelanguage.googleapis.com"
+    },
+    {
+      "slug": "opencode",
+      "install": "npm install -g opencode-ai",
+      "version": "opencode --version",
+      "run": "opencode run 'Say hi'",
+      "key_env": "ANTHROPIC_API_KEY",
+      "key_shape": "anthropic",
+      "expect": "api.anthropic.com"
+    },
+    {
+      "slug": "crush",
+      "install": "npm install -g @charmland/crush",
+      "version": "crush --version",
+      "run": "crush run 'Say hi'",
+      "key_env": "ANTHROPIC_API_KEY",
+      "key_shape": "anthropic",
+      "expect": "api.anthropic.com"
+    },
+    {
+      "slug": "promptfoo",
+      "install": "npm install -g promptfoo",
+      "version": "promptfoo --version",
+      "run": "promptfoo eval --prompts 'Say hi' --providers openai:gpt-4o-mini --no-cache",
+      "key_env": "OPENAI_API_KEY",
+      "key_shape": "openai",
+      "expect": "api.openai.com"
+    },
+    {
+      "slug": "openai-agents-sdk",
+      "install": "python3 -m venv ~/venv && ~/venv/bin/pip -q install openai-agents",
+      "version": "~/venv/bin/pip show openai-agents | grep ^Version",
+      "run": "~/venv/bin/python -c \"from agents import Agent, Runner; Runner.run_sync(Agent(name='a', instructions='Be brief'), 'Say hi')\"",
+      "key_env": "OPENAI_API_KEY",
+      "key_shape": "openai",
+      "expect": "api.openai.com"
+    },
+    {
+      "slug": "smolagents",
+      "install": "python3 -m venv ~/venv && ~/venv/bin/pip -q install 'smolagents[openai]'",
+      "version": "~/venv/bin/pip show smolagents | grep ^Version",
+      "run": "~/venv/bin/python -c \"from smolagents import OpenAIServerModel; OpenAIServerModel(model_id='gpt-4o-mini')([{'role':'user','content':[{'type':'text','text':'Say hi'}]}])\"",
+      "key_env": "OPENAI_API_KEY",
+      "key_shape": "openai",
+      "expect": "api.openai.com"
+    },
+    {
+      "slug": "agno",
+      "install": "python3 -m venv ~/venv && ~/venv/bin/pip -q install agno openai",
+      "version": "~/venv/bin/pip show agno | grep ^Version",
+      "run": "~/venv/bin/python -c \"from agno.agent import Agent; from agno.models.openai import OpenAIChat; Agent(model=OpenAIChat(id='gpt-4o-mini')).run('Say hi')\"",
+      "key_env": "OPENAI_API_KEY",
+      "key_shape": "openai",
+      "expect": "api.openai.com"
+    },
+    {
+      "slug": "crewai",
+      "install": "pipx install uv > /dev/null && uv venv -q --python 3.12 ~/venv && uv pip install -q --python ~/venv/bin/python crewai",
+      "version": "uv pip show --python ~/venv/bin/python crewai 2>/dev/null | grep ^Version",
+      "run": "~/venv/bin/python -c \"from crewai import LLM; LLM(model='gpt-4o-mini').call('Say hi')\"",
+      "key_env": "OPENAI_API_KEY",
+      "key_shape": "openai",
+      "expect": "api.openai.com"
+    },
+    {
+      "slug": "qwen-code",
+      "install": "npm install -g @qwen-code/qwen-code",
+      "version": "qwen --version",
+      "run": "qwen -p 'Say hi'",
+      "key_env": "OPENAI_API_KEY",
+      "key_shape": "openai",
+      "expect": "api.openai.com",
+      "env": {
+        "OPENAI_BASE_URL": "https://api.openai.com/v1",
+        "OPENAI_MODEL": "gpt-4o-mini"
+      }
+    },
+    {
+      "slug": "goose",
+      "install": "curl -fsSL https://github.com/aaif-goose/goose/releases/download/stable/download_cli.sh | CONFIGURE=false bash",
+      "version": "goose --version",
+      "run": "goose run -t 'Say hi'",
+      "key_env": "OPENAI_API_KEY",
+      "key_shape": "openai",
+      "expect": "api.openai.com",
+      "env": {
+        "GOOSE_PROVIDER": "openai",
+        "GOOSE_MODEL": "gpt-4o-mini"
+      }
+    },
+    {
+      "slug": "pi",
+      "install": "npm install -g @earendil-works/pi-coding-agent",
+      "version": "pi --version",
+      "run": "pi -p 'Say hi'",
+      "key_env": "ANTHROPIC_API_KEY",
+      "key_shape": "anthropic",
+      "expect": "api.anthropic.com"
+    },
+    {
+      "slug": "langchain",
+      "install": "python3 -m venv ~/venv && ~/venv/bin/pip -q install langchain-openai",
+      "version": "~/venv/bin/pip show langchain-openai 2>/dev/null | grep ^Version",
+      "run": "~/venv/bin/python -c \"from langchain_openai import ChatOpenAI; ChatOpenAI(model='gpt-4o-mini', max_retries=0).invoke('Say hi')\"",
+      "key_env": "OPENAI_API_KEY",
+      "key_shape": "openai",
+      "expect": "api.openai.com"
+    },
+    {
+      "slug": "llamaindex",
+      "install": "python3 -m venv ~/venv && ~/venv/bin/pip -q install llama-index-llms-openai",
+      "version": "~/venv/bin/pip show llama-index-core 2>/dev/null | grep ^Version",
+      "run": "~/venv/bin/python -c \"from llama_index.llms.openai import OpenAI; OpenAI(model='gpt-4o-mini', max_retries=0).complete('Say hi')\"",
+      "key_env": "OPENAI_API_KEY",
+      "key_shape": "openai",
+      "expect": "api.openai.com"
+    },
+    {
+      "slug": "langgraph",
+      "install": "python3 -m venv ~/venv && ~/venv/bin/pip -q install langgraph langchain-openai",
+      "version": "~/venv/bin/pip show langgraph 2>/dev/null | grep ^Version",
+      "run": "~/venv/bin/python -c \"from langgraph.prebuilt import create_react_agent; from langchain_openai import ChatOpenAI; create_react_agent(ChatOpenAI(model='gpt-4o-mini', max_retries=0), []).invoke({'messages':[('user','Say hi')]})\"",
+      "key_env": "OPENAI_API_KEY",
+      "key_shape": "openai",
+      "expect": "api.openai.com"
+    },
+    {
+      "slug": "autogen",
+      "install": "python3 -m venv ~/venv && ~/venv/bin/pip -q install autogen-agentchat 'autogen-ext[openai]'",
+      "version": "~/venv/bin/pip show autogen-agentchat 2>/dev/null | grep ^Version",
+      "run": "~/venv/bin/python -c \"import asyncio; from autogen_ext.models.openai import OpenAIChatCompletionClient; from autogen_core.models import UserMessage; asyncio.run(OpenAIChatCompletionClient(model='gpt-4o-mini').create([UserMessage(content='Say hi', source='user')]))\"",
+      "key_env": "OPENAI_API_KEY",
+      "key_shape": "openai",
+      "expect": "api.openai.com"
+    },
+    {
+      "slug": "mem0",
+      "install": "python3 -m venv ~/venv && ~/venv/bin/pip -q install mem0ai",
+      "version": "~/venv/bin/pip show mem0ai 2>/dev/null | grep ^Version",
+      "run": "~/venv/bin/python -c \"from mem0 import Memory; Memory().add('I like tea', user_id='u')\"",
+      "key_env": "OPENAI_API_KEY",
+      "key_shape": "openai",
+      "expect": "api.openai.com"
+    },
+    {
+      "slug": "deepeval",
+      "install": "python3 -m venv ~/venv && ~/venv/bin/pip -q install deepeval",
+      "version": "~/venv/bin/pip show deepeval 2>/dev/null | grep ^Version",
+      "run": "~/venv/bin/python -c \"from deepeval.models import GPTModel; GPTModel(model='gpt-4o-mini').generate('Say hi')\"",
+      "key_env": "OPENAI_API_KEY",
+      "key_shape": "openai",
+      "expect": "api.openai.com"
+    },
+    {
+      "slug": "shellgpt-sgpt",
+      "install": "pipx install uv > /dev/null && uv tool install -q --python 3.12 --with click shell-gpt",
+      "version": "uv tool list 2>/dev/null | grep shell-gpt",
+      "run": "sgpt 'Say hi'",
+      "key_env": "OPENAI_API_KEY",
+      "key_shape": "openai",
+      "expect": "api.openai.com"
+    },
+    {
+      "slug": "aichat",
+      "install": "cargo install -q aichat",
+      "version": "aichat --version",
+      "run": "aichat 'Say hi'",
+      "env": {
+        "AICHAT_PLATFORM": "openai"
+      },
+      "key_env": "OPENAI_API_KEY",
+      "key_shape": "openai",
+      "expect": "api.openai.com"
+    },
+    {
+      "slug": "fabric",
+      "install": "go install github.com/danielmiessler/fabric/cmd/fabric@latest",
+      "version": "fabric --version",
+      "run": "mkdir -p ~/.config/fabric && printf 'DEFAULT_VENDOR=OpenAI\\nDEFAULT_MODEL=gpt-4o-mini\\nOPENAI_API_KEY=%s\\n' \"$OPENAI_API_KEY\" > ~/.config/fabric/.env && echo 'Say hi' | fabric --vendor OpenAI -m gpt-4o-mini",
+      "note": "Fabric keeps its keys in ~/.config/fabric/.env, which its setup command writes; the recipe writes that file directly.",
+      "key_env": "OPENAI_API_KEY",
+      "key_shape": "openai",
+      "expect": "api.openai.com"
+    },
+    {
+      "slug": "kilo-code",
+      "install": "npm install -g @kilocode/cli",
+      "version": "kilo --version",
+      "run": "kilo run 'Say hi'",
+      "key_env": "ANTHROPIC_API_KEY",
+      "key_shape": "anthropic",
+      "expect": "api.anthropic.com"
+    },
+    {
+      "slug": "codewhale",
+      "install": "npm install -g codewhale",
+      "version": "codewhale --version",
+      "run": "codewhale exec 'Say hi'",
+      "key_env": "ANTHROPIC_API_KEY",
+      "key_shape": "anthropic",
+      "expect": "api.anthropic.com"
+    },
+    {
+      "slug": "summarize",
+      "install": "npm install -g @steipete/summarize",
+      "version": "summarize --version",
+      "run": "summarize https://example.com --model openai/gpt-4o-mini",
+      "key_env": "OPENAI_API_KEY",
+      "key_shape": "openai",
+      "expect": "api.openai.com"
+    }
+  ]
+}

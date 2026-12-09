@@ -1,0 +1,82 @@
+{
+  "slug": "kilo-code",
+  "ran_at": "2026-12-09",
+  "version": "7.8.40",
+  "command": "kilo run 'Say hi'",
+  "key_env": "ANTHROPIC_API_KEY",
+  "expected_host": "api.anthropic.com",
+  "exit_code": 1,
+  "key_hosts": [
+    {
+      "host": "api.anthropic.com",
+      "requests": 1,
+      "key_in": [
+        "header x-api-key"
+      ],
+      "statuses": [
+        401
+      ],
+      "paths": [
+        {
+          "path": "POST /v1/messages",
+          "with_key": true
+        }
+      ]
+    }
+  ],
+  "other_hosts": [
+    {
+      "host": "models.dev",
+      "requests": 1,
+      "paths": [
+        {
+          "path": "GET /api.json",
+          "with_key": false
+        }
+      ],
+      "what": "a public catalogue of models",
+      "what_source": "path"
+    },
+    {
+      "host": "us.i.posthog.com",
+      "requests": 2,
+      "paths": [
+        {
+          "path": "POST /batch/",
+          "with_key": false
+        }
+      ],
+      "what": "analytics",
+      "what_source": "path"
+    },
+    {
+      "host": "ai-gateway.kilo.ai",
+      "requests": 1,
+      "paths": [
+        {
+          "path": "GET /api/v1/models",
+          "with_key": false
+        }
+      ],
+      "what": "Kilo's own gateway, asked for its model list",
+      "what_source": "path"
+    }
+  ],
+  "unread_hosts": [],
+  "refused": [],
+  "history": [
+    {
+      "ran_at": "2026-12-09",
+      "version": "7.8.40",
+      "key_hosts": [
+        "api.anthropic.com"
+      ],
+      "other_hosts": [
+        "ai-gateway.kilo.ai",
+        "models.dev",
+        "us.i.posthog.com"
+      ],
+      "unread_hosts": []
+    }
+  ]
+}

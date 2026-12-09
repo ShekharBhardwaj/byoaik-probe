@@ -1,0 +1,50 @@
+{
+  "slug": "pydanticai",
+  "ran_at": "2026-12-09",
+  "version": "Version: 2.80.0",
+  "command": "~/venv/bin/python -c \"from pydantic_ai import Agent; Agent('anthropic:claude-sonnet-4-5').run_sync('Say hi')\"",
+  "key_env": "ANTHROPIC_API_KEY",
+  "expected_host": "api.anthropic.com",
+  "exit_code": 1,
+  "key_hosts": [
+    {
+      "host": "api.anthropic.com",
+      "requests": 1,
+      "key_in": [
+        "header authorization"
+      ],
+      "statuses": [
+        401
+      ],
+      "paths": [
+        {
+          "path": "POST /v1/messages",
+          "with_key": true
+        }
+      ]
+    }
+  ],
+  "other_hosts": [],
+  "unread_hosts": [],
+  "refused": [],
+  "history": [
+    {
+      "ran_at": "2026-12-09",
+      "version": "Version: 2.80.0",
+      "key_hosts": [
+        "api.anthropic.com"
+      ],
+      "other_hosts": [],
+      "unread_hosts": []
+    },
+    {
+      "ran_at": "2026-12-09",
+      "version": "Version: 2.80.0",
+      "key_hosts": [
+        "api.anthropic.com"
+      ],
+      "other_hosts": [],
+      "unread_hosts": []
+    }
+  ]
+}

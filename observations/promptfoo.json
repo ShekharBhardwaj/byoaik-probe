@@ -1,0 +1,95 @@
+{
+  "slug": "promptfoo",
+  "ran_at": "2026-12-09",
+  "version": "0.127.0",
+  "command": "promptfoo eval --prompts 'Say hi' --providers openai:gpt-4o-mini --no-cache",
+  "key_env": "OPENAI_API_KEY",
+  "expected_host": "api.openai.com",
+  "exit_code": 100,
+  "key_hosts": [
+    {
+      "host": "api.openai.com",
+      "requests": 1,
+      "key_in": [
+        "header authorization"
+      ],
+      "statuses": [
+        401
+      ],
+      "paths": [
+        {
+          "path": "POST /v1/chat/completions",
+          "with_key": true
+        }
+      ]
+    }
+  ],
+  "other_hosts": [
+    {
+      "host": "a.promptfoo.app",
+      "requests": 3,
+      "paths": [
+        {
+          "path": "POST /batch/",
+          "with_key": false
+        }
+      ],
+      "what": "usage telemetry, on by default",
+      "what_source": "https://github.com/promptfoo/promptfoo/blob/HEAD/site/docs/configuration/telemetry.md"
+    },
+    {
+      "host": "api.promptfoo.dev",
+      "requests": 1,
+      "paths": [
+        {
+          "path": "GET /api/latestVersion",
+          "with_key": false
+        }
+      ],
+      "what": "check for a newer version",
+      "what_source": "path"
+    },
+    {
+      "host": "r.promptfoo.app",
+      "requests": 3,
+      "paths": [
+        {
+          "path": "POST /",
+          "with_key": false
+        }
+      ],
+      "what": "usage telemetry, on by default",
+      "what_source": "https://github.com/promptfoo/promptfoo/blob/HEAD/src/constants.ts"
+    }
+  ],
+  "unread_hosts": [],
+  "refused": [],
+  "history": [
+    {
+      "ran_at": "2026-12-09",
+      "version": "0.127.0",
+      "key_hosts": [
+        "api.openai.com"
+      ],
+      "other_hosts": [
+        "a.promptfoo.app",
+        "api.promptfoo.dev",
+        "r.promptfoo.app"
+      ],
+      "unread_hosts": []
+    },
+    {
+      "ran_at": "2026-12-09",
+      "version": "0.127.0",
+      "key_hosts": [
+        "api.openai.com"
+      ],
+      "other_hosts": [
+        "a.promptfoo.app",
+        "api.promptfoo.dev",
+        "r.promptfoo.app"
+      ],
+      "unread_hosts": []
+    }
+  ]
+}

@@ -1,0 +1,94 @@
+{
+  "slug": "aider",
+  "ran_at": "2026-12-09",
+  "version": "aider 0.86.2",
+  "command": "aider --no-git --yes-always --message 'Say hi'",
+  "key_env": "ANTHROPIC_API_KEY",
+  "expected_host": "api.anthropic.com",
+  "exit_code": 0,
+  "key_hosts": [
+    {
+      "host": "api.anthropic.com",
+      "requests": 1,
+      "key_in": [
+        "header x-api-key"
+      ],
+      "statuses": [
+        401
+      ],
+      "paths": [
+        {
+          "path": "POST /v1/messages",
+          "with_key": true
+        }
+      ]
+    }
+  ],
+  "other_hosts": [
+    {
+      "host": "pypi.org",
+      "requests": 1,
+      "paths": [
+        {
+          "path": "GET /pypi/aider-chat/json",
+          "with_key": false
+        }
+      ],
+      "what": "version lookup on PyPI",
+      "what_source": "path"
+    },
+    {
+      "host": "raw.githubusercontent.com",
+      "requests": 2,
+      "paths": [
+        {
+          "path": "GET /BerriAI/litellm/main/model_prices_and_context_window.json",
+          "with_key": false
+        }
+      ],
+      "what": "LiteLLM's model price list",
+      "what_source": "path"
+    },
+    {
+      "host": "us.i.posthog.com",
+      "requests": 3,
+      "paths": [
+        {
+          "path": "POST /batch/",
+          "with_key": false
+        }
+      ],
+      "what": "analytics, which the project says it turns on for a random subset of users",
+      "what_source": "https://github.com/Aider-AI/aider/blob/HEAD/aider/website/docs/more/analytics.md"
+    }
+  ],
+  "unread_hosts": [],
+  "refused": [],
+  "history": [
+    {
+      "ran_at": "2026-12-09",
+      "version": "aider 0.86.2",
+      "key_hosts": [
+        "api.anthropic.com"
+      ],
+      "other_hosts": [
+        "pypi.org",
+        "raw.githubusercontent.com"
+      ],
+      "unread_hosts": []
+    },
+    {
+      "ran_at": "2026-12-09",
+      "version": "aider 0.86.2",
+      "key_hosts": [
+        "api.anthropic.com"
+      ],
+      "other_hosts": [
+        "pypi.org",
+        "raw.githubusercontent.com",
+        "us.i.posthog.com"
+      ],
+      "unread_hosts": []
+    }
+  ]
+}
