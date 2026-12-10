@@ -352,6 +352,18 @@
       "key_env": "OPENAI_API_KEY",
       "key_shape": "openai",
       "expect": "api.openai.com"
+    },
+    {
+      "slug": "open-webui",
+      "install": "pipx install uv > /dev/null && uv tool install -q --python 3.11 open-webui",
+      "version": "uv tool list 2>/dev/null | grep '^open-webui'",
+      "script": "recipes/open-webui.sh",
+      "run": "bash open-webui.sh",
+      "timeout": 420,
+      "key_env": "OPENAI_API_KEY",
+      "key_shape": "openai",
+      "expect": "api.openai.com",
+      "note": "A web app, run as a local server. The steps are in recipes/open-webui.sh: create the first account, save the key in the OpenAI connection settings through the app's own API, list models, send one message."
     }
   ]
 }

@@ -17,7 +17,7 @@ SLUG="$1"
 HERE="$(cd "$(dirname "$0")" && pwd)"
 OUT="$PWD/runtime-out"; mkdir -p "$OUT"
 recipe() { node -e "const r=require('$HERE/../recipes.json').recipes.find(r=>r.slug===process.argv[1]);if(!r)process.exit(2);const v=r[process.argv[2]];process.stdout.write(v===undefined?'':typeof v==='string'?v:JSON.stringify(v))" "$SLUG" "$1"; }
-INSTALL="$(recipe install)"; RUN="$(recipe run)"; VERSION_CMD="$(recipe version)"; KEY_ENV="$(recipe key_env)"; KEY_SHAPE="$(recipe key_shape)"; EXTRA_ENV="$(recipe env)"
+INSTALL="$(recipe install)"; RUN="$(recipe run)"; VERSION_CMD="$(recipe version)"; KEY_ENV="$(recipe key_env)"; KEY_SHAPE="$(recipe key_shape)"; EXTRA_ENV="$(recipe env)"; SCRIPT="$(recipe script)"; LIMIT="$(recipe timeout)"; LIMIT="${LIMIT:-150}"
 
 rand() { head -c 64 /dev/urandom | base64 | tr -dc 'A-Za-z0-9' | head -c "$1"; }
 case "$KEY_SHAPE" in
@@ -67,10 +67,12 @@ sudo dmesg -C || true
 echo "::endgroup::"
 
 echo "::group::Run"
+# A recipe too long for one line keeps its steps in a script in this repository.
+if [ -n "$SCRIPT" ]; then sudo install -o probe -m 0644 "$HERE/../$SCRIPT" "/home/probe/work/$(basename "$SCRIPT")"; fi
 ENV_ARGS=("$KEY_ENV=$KEY" "SSL_CERT_FILE=$CA" "REQUESTS_CA_BUNDLE=$CA" "CURL_CA_BUNDLE=$CA" "NODE_EXTRA_CA_CERTS=$CA" "TERM=dumb")
 if [ -n "$EXTRA_ENV" ]; then while IFS= read -r kv; do ENV_ARGS+=("$kv"); done < <(node -e "for(const [k,v] of Object.entries(JSON.parse(process.argv[1])))console.log(k+'='+v)" "$EXTRA_ENV"); fi
 set +e
-sudo -u probe -H env -i HOME=/home/probe USER=probe LOGNAME=probe LANG=C.UTF-8 PATH="$PROBE_PATH" "${ENV_ARGS[@]}" bash -c "cd ~/work && timeout 150 $RUN" < /dev/null > run.log 2>&1
+sudo -u probe -H env -i HOME=/home/probe USER=probe LOGNAME=probe LANG=C.UTF-8 PATH="$PROBE_PATH" "${ENV_ARGS[@]}" bash -c "cd ~/work && timeout $LIMIT $RUN" < /dev/null > run.log 2>&1
 EXIT=$?
 set -e
 sleep 3
