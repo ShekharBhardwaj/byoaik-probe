@@ -156,5 +156,33 @@
       "what": "analytics",
       "source": "path"
     }
+  },
+  "open-webui": {
+    "huggingface.co": {
+      "what": "download of the default embedding model from Hugging Face",
+      "source": "path"
+    },
+    "cas-server.xethub.hf.co": {
+      "what": "Hugging Face's file storage, for the same download",
+      "source": "path"
+    },
+    "us.aws.cdn.hf.co": {
+      "what": "Hugging Face's CDN, for the same download",
+      "source": "path"
+    }
+  },
+  "anythingllm": {
+    "models.dev": {
+      "what": "a public catalogue of models",
+      "source": "path"
+    },
+    "raw.githubusercontent.com": {
+      "what": "LiteLLM's model price list",
+      "source": "path"
+    },
+    "app.posthog.com": {
+      "what": "anonymous usage telemetry, which the project says is on by default and can be turned off with DISABLE_TELEMETRY",
+      "source": "https://github.com/Mintplex-Labs/anything-llm/blob/HEAD/README.md"
+    }
   }
 }
