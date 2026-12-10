@@ -408,7 +408,7 @@
       "slug": "nextchat",
       "docker": true,
       "install": "docker pull -q yidadaa/chatgpt-next-web && docker pull -q curlimages/curl:latest",
-      "version": "docker run --rm --entrypoint sh yidadaa/chatgpt-next-web -c 'cat /app/package.json 2>/dev/null | grep -m1 \\\"version\\\"' ; docker image inspect yidadaa/chatgpt-next-web --format 'image digest {{index .RepoDigests 0}}'",
+      "version": "docker run --rm --entrypoint sh yidadaa/chatgpt-next-web -c 'ls /app' >/dev/null 2>&1; docker image inspect yidadaa/chatgpt-next-web --format '{{index .Config.Labels \"org.opencontainers.image.version\"}}'",
       "script": "recipes/nextchat.sh",
       "run": "bash nextchat.sh",
       "timeout": 480,
@@ -429,19 +429,6 @@
       "key_shape": "openai",
       "expect": "api.openai.com",
       "note": "A web app, run from its Docker image. The steps are in recipes/sillytavern.sh: save the key in its secrets through the app's own API, check the connection, send one message."
-    },
-    {
-      "slug": "letta",
-      "docker": true,
-      "install": "docker pull -q letta/letta:latest && docker pull -q curlimages/curl:latest",
-      "version": "docker run --rm --entrypoint sh letta/letta:latest -c 'letta version 2>/dev/null || pip show letta 2>/dev/null | grep -i ^version' 2>/dev/null | tail -1",
-      "script": "recipes/letta.sh",
-      "run": "bash letta.sh",
-      "timeout": 480,
-      "key_env": "OPENAI_API_KEY",
-      "key_shape": "openai",
-      "expect": "api.openai.com",
-      "note": "A server, run from its Docker image with the key in its environment. The steps are in recipes/letta.sh: create an agent on an OpenAI model through its REST API and send one message."
     }
   ]
 }

@@ -4,9 +4,11 @@
 # send one chat message.
 # $PROBE_NET is the watched Docker network and $PROBE_CA the certificate bundle
 # a container needs in order to be read by the probe.
+# Its allow-list only admits the machine it runs on, and inside Docker the
+# caller is the Docker gateway, so the allow-list is switched off for the test.
 set -u
 docker run -d --name sillytavern --network "$PROBE_NET" -p 127.0.0.1:8000:8000 \
-  -e SILLYTAVERN_LISTEN=true \
+  -e SILLYTAVERN_LISTEN=true -e SILLYTAVERN_WHITELISTMODE=false -e SILLYTAVERN_SECURITYOVERRIDE=true \
   -v "$PROBE_CA:/probe-ca.crt:ro" -e NODE_EXTRA_CA_CERTS=/probe-ca.crt -e SSL_CERT_FILE=/probe-ca.crt -e REQUESTS_CA_BUNDLE=/probe-ca.crt \
   ghcr.io/sillytavern/sillytavern:latest > /dev/null
 B=http://127.0.0.1:8000; C="$HOME/work/st-cookies.txt"; J='Content-Type: application/json'
