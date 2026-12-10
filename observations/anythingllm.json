@@ -1,7 +1,7 @@
 {
   "slug": "anythingllm",
   "ran_at": "2026-12-10",
-  "version": "mintplexlabs/anythingllm@sha256:4fef20f1cdd876c08dd51ec9d6149f416528116b57ddafbd85373f68a6bf4498",
+  "version": "image mintplexlabs/anythingllm (digest 4fef20f1cdd8)",
   "command": "bash anythingllm.sh",
   "key_env": "OPENAI_API_KEY",
   "expected_host": "api.openai.com",
@@ -64,7 +64,7 @@
   ],
   "unread_hosts": [],
   "refused": [],
-  "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/48454951068",
+  "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/48455287045",
   "history": [
     {
       "ran_at": "2026-12-10",
@@ -84,6 +84,20 @@
       "ran_at": "2026-12-10",
       "version": "mintplexlabs/anythingllm@sha256:4fef20f1cdd876c08dd51ec9d6149f416528116b57ddafbd85373f68a6bf4498",
       "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/48454951068",
+      "key_hosts": [
+        "api.openai.com"
+      ],
+      "other_hosts": [
+        "app.posthog.com",
+        "models.dev",
+        "raw.githubusercontent.com"
+      ],
+      "unread_hosts": []
+    },
+    {
+      "ran_at": "2026-12-10",
+      "version": "image mintplexlabs/anythingllm (digest 4fef20f1cdd8)",
+      "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/48455287045",
       "key_hosts": [
         "api.openai.com"
       ],
