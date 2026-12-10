@@ -31,8 +31,9 @@ EXP="$(date -u -d '+1 day' +%Y-%m-%dT%H:%M:%S.000Z)"
 BODY="$(python3 -c 'import json,os,sys; print(json.dumps({"name":"openAI","value":json.dumps({"apiKey":os.environ["OPENAI_API_KEY"]}),"expiresAt":sys.argv[1]}))' "$EXP")"
 curl -sS -o /dev/null -w "save key: %{http_code}\n" -A "$UA" -X PUT "$B/api/keys" -H "$A" -H "$J" -d "$BODY"
 curl -sS -o /dev/null -w "list models: %{http_code}\n" -m 60 -A "$UA" "$B/api/models" -H "$A"
+# The web page sends the saved key's expiry date with each message; the server only loads the key when it is there.
 curl -sS -m 60 -A "$UA" "$B/api/agents/chat/openAI" -H "$A" -H "$J" \
-  -d '{"text":"Say hi","endpoint":"openAI","endpointType":"openAI","model":"gpt-4o-mini","conversationId":null,"parentMessageId":"00000000-0000-0000-0000-000000000000","isContinued":false,"isEdited":false,"overrideParentMessageId":null,"responseMessageId":null}' | head -c 400
+  -d "{\"text\":\"Say hi\",\"endpoint\":\"openAI\",\"endpointType\":\"openAI\",\"model\":\"gpt-4o-mini\",\"key\":\"$EXP\",\"conversationId\":null,\"parentMessageId\":\"00000000-0000-0000-0000-000000000000\",\"isContinued\":false,\"isEdited\":false,\"overrideParentMessageId\":null,\"responseMessageId\":null}" | head -c 400
 echo
 sleep 12
 docker logs --tail 25 librechat 2>&1 | sed "s/$OPENAI_API_KEY/<test key>/g" | cut -c1-220
