@@ -184,5 +184,11 @@
       "what": "anonymous usage telemetry, which the project says is on by default and can be turned off with DISABLE_TELEMETRY",
       "source": "https://github.com/Mintplex-Labs/anything-llm/blob/HEAD/README.md"
     }
+  },
+  "librechat": {
+    "registry.npmjs.org": {
+      "what": "npm's own update check, made by the npm command that starts the server",
+      "source": "path"
+    }
   }
 }
