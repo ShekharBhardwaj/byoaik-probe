@@ -301,32 +301,34 @@
       "slug": "cline",
       "install": "npm install -g cline",
       "version": "cline --version",
-      "run": "cline 'Say hi'",
+      "run": "cline auth --provider anthropic --apikey \"$ANTHROPIC_API_KEY\" --modelid claude-sonnet-4-6 && cline --yolo 'Say hi'",
       "key_env": "ANTHROPIC_API_KEY",
       "key_shape": "anthropic",
-      "expect": "api.anthropic.com"
+      "expect": "api.anthropic.com",
+      "note": "Cline's default provider is its own service, so the recipe first saves the key for the Anthropic provider with cline auth."
     },
     {
       "slug": "forge",
-      "install": "curl -fsSL https://forgecode.dev/cli | sh",
+      "install": "npm install -g forgecode",
       "version": "forge --version",
       "run": "forge -p 'Say hi'",
       "key_env": "ANTHROPIC_API_KEY",
       "key_shape": "anthropic",
-      "expect": "api.anthropic.com"
+      "expect": "api.anthropic.com",
+      "note": "Installed from npm: the installer URL in the project's README returned 404 on the day this was written."
     },
     {
       "slug": "beeai-framework",
       "install": "python3 -m venv ~/venv && ~/venv/bin/pip -q install beeai-framework",
       "version": "~/venv/bin/pip show beeai-framework 2>/dev/null | grep ^Version",
-      "run": "~/venv/bin/python -c \"import asyncio; from beeai_framework.backend import ChatModel, UserMessage; asyncio.run(ChatModel.from_name('openai:gpt-4o-mini').create(messages=[UserMessage('Say hi')]))\"",
+      "run": "~/venv/bin/python -c \"import asyncio; from beeai_framework.backend import ChatModel, UserMessage; asyncio.run(ChatModel.from_name('openai:gpt-4o-mini').run([UserMessage('Say hi')]))\"",
       "key_env": "OPENAI_API_KEY",
       "key_shape": "openai",
       "expect": "api.openai.com"
     },
     {
       "slug": "bilingual-book-maker",
-      "install": "pipx install uv > /dev/null && uv tool install -q --python 3.12 bbook-maker",
+      "install": "pipx install uv > /dev/null && uv tool install -q --python 3.12 --with httpx bbook-maker",
       "version": "uv tool list 2>/dev/null | grep bbook",
       "run": "printf 'Hello world.\\n' > t.txt && bbook_maker --book_name t.txt --openai_key \"$OPENAI_API_KEY\" --test",
       "key_env": "OPENAI_API_KEY",
@@ -337,7 +339,7 @@
       "slug": "guidance",
       "install": "python3 -m venv ~/venv && ~/venv/bin/pip -q install guidance openai",
       "version": "~/venv/bin/pip show guidance 2>/dev/null | grep ^Version",
-      "run": "~/venv/bin/python -c \"from guidance import models, gen; models.OpenAI('gpt-4o-mini') + 'Say hi ' + gen(max_tokens=5)\"",
+      "run": "printf 'from guidance import models, gen, user, assistant\\nlm = models.OpenAI(\"gpt-4o-mini\")\\nwith user():\\n    lm += \"Say hi\"\\nwith assistant():\\n    lm += gen(max_tokens=5)\\n' > g.py && ~/venv/bin/python g.py",
       "key_env": "OPENAI_API_KEY",
       "key_shape": "openai",
       "expect": "api.openai.com"
@@ -346,7 +348,7 @@
       "slug": "haystack",
       "install": "python3 -m venv ~/venv && ~/venv/bin/pip -q install haystack-ai",
       "version": "~/venv/bin/pip show haystack-ai 2>/dev/null | grep ^Version",
-      "run": "~/venv/bin/python -c \"from haystack.components.generators import OpenAIGenerator; OpenAIGenerator(model='gpt-4o-mini').run('Say hi')\"",
+      "run": "~/venv/bin/python -c \"from haystack.components.generators.chat import OpenAIChatGenerator; from haystack.dataclasses import ChatMessage; OpenAIChatGenerator(model='gpt-4o-mini').run([ChatMessage.from_user('Say hi')])\"",
       "key_env": "OPENAI_API_KEY",
       "key_shape": "openai",
       "expect": "api.openai.com"
