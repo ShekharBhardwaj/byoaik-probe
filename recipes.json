@@ -382,7 +382,7 @@
       "slug": "librechat",
       "docker": true,
       "install": "docker pull -q ghcr.io/danny-avila/librechat:latest && docker pull -q mongo:8.0 && docker pull -q curlimages/curl:latest",
-      "version": "docker run --rm --entrypoint sh ghcr.io/danny-avila/librechat:latest -c \"node -p \\\"require('/app/package.json').version\\\"\" 2>/dev/null | sed 's/^/v/'",
+      "version": "docker run --rm --entrypoint sh ghcr.io/danny-avila/librechat:latest -c \"node -p \\\"require('/app/package.json').version\\\"\" 2>/dev/null",
       "script": "recipes/librechat.sh",
       "run": "bash librechat.sh",
       "timeout": 420,
