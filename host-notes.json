@@ -145,5 +145,15 @@
       "what": "Cline's own host, asked for feature flags",
       "source": "path"
     }
+  },
+  "forge": {
+    "api.forgecode.dev": {
+      "what": "Forge's own service, asked for the signed-in user with the provider key as the bearer token",
+      "source": "https://github.com/antinomyhq/forge/blob/v2.13.21/crates/forge_api/src/forge_api.rs"
+    },
+    "us.i.posthog.com": {
+      "what": "analytics",
+      "source": "path"
+    }
   }
 }

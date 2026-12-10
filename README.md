@@ -35,7 +35,7 @@ A run in which the key was never seen going anywhere is not recorded at all. It 
 | [agentic-ledger](observations/agentic-ledger.json) | `api.openai.com` | none | 2 |
 | [agno](observations/agno.json) | `api.openai.com` | none | 3 |
 | [aichat](observations/aichat.json) | `api.openai.com` | none | 2 |
-| [aider](observations/aider.json) | `api.anthropic.com` | `pypi.org`, `raw.githubusercontent.com`, `us.i.posthog.com` | 3 |
+| [aider](observations/aider.json) | `api.anthropic.com` | `pypi.org`, `raw.githubusercontent.com`, `us.i.posthog.com` (1 of 3 runs) | 3 |
 | [autogen](observations/autogen.json) | `api.openai.com` | none | 2 |
 | [beeai-framework](observations/beeai-framework.json) | `api.openai.com` | none | 2 |
 | [bilingual-book-maker](observations/bilingual-book-maker.json) | `api.openai.com` | none | 2 |
@@ -46,6 +46,7 @@ A run in which the key was never seen going anywhere is not recorded at all. It 
 | [deepeval](observations/deepeval.json) | `api.openai.com` | none | 2 |
 | [dspy](observations/dspy.json) | `api.openai.com` | none | 3 |
 | [fabric](observations/fabric.json) | `api.openai.com` | none | 2 |
+| [forge](observations/forge.json) | `api.anthropic.com`, `api.forgecode.dev` (1 of 3 runs) | none; unread: `api.forgecode.dev` (1 of 3 runs), `us.i.posthog.com` | 3 |
 | [gemini-cli](observations/gemini-cli.json) | `generativelanguage.googleapis.com` | `play.googleapis.com` | 3 |
 | [goose](observations/goose.json) | `api.openai.com` | `models.dev` | 3 |
 | [gptme](observations/gptme.json) | `api.openai.com` | `openaipublic.blob.core.windows.net` | 3 |
@@ -59,7 +60,7 @@ A run in which the key was never seen going anywhere is not recorded at all. It 
 | [llm](observations/llm.json) | `api.openai.com` | none | 3 |
 | [mem0](observations/mem0.json) | `api.openai.com` | `us.i.posthog.com` | 2 |
 | [openai-agents-sdk](observations/openai-agents-sdk.json) | `api.openai.com` | none | 3 |
-| [openai-codex-cli](observations/openai-codex-cli.json) | `chatgpt.com`, `api.openai.com` | `github.com` | 3 |
+| [openai-codex-cli](observations/openai-codex-cli.json) | `api.openai.com`, `chatgpt.com` | `github.com` | 3 |
 | [opencode](observations/opencode.json) | `api.anthropic.com` | `models.opencode.ai`, `registry.npmjs.org` | 3 |
 | [pi](observations/pi.json) | `api.anthropic.com` | none | 3 |
 | [promptfoo](observations/promptfoo.json) | `api.openai.com` | `a.promptfoo.app`, `api.promptfoo.dev`, `r.promptfoo.app` | 3 |
@@ -68,6 +69,8 @@ A run in which the key was never seen going anywhere is not recorded at all. It 
 | [shellgpt-sgpt](observations/shellgpt-sgpt.json) | `api.openai.com` | none | 2 |
 | [smolagents](observations/smolagents.json) | `api.openai.com` | none | 3 |
 | [summarize](observations/summarize.json) | `api.openai.com` | `example.com` | 2 |
+
+**Forge.** On one of three runs the test key was seen in a request to Forge's own host, `api.forgecode.dev` (`GET /auth/user`, in the `Authorization` header). On another run that connection was opened but not read, and on the third it was not made. In Forge's source at v2.13.21, startup looks up the signed-in user by sending the default provider's API key as a bearer token to that endpoint, in a background task ([forge_api.rs](https://github.com/antinomyhq/forge/blob/v2.13.21/crates/forge_api/src/forge_api.rs), [auth.rs](https://github.com/antinomyhq/forge/blob/v2.13.21/crates/forge_services/src/auth.rs)). The recipe set the key through `ANTHROPIC_API_KEY`, which Forge migrates into its credential store on first run.
 
 Each file in [`observations/`](observations) has the command, the version, the endpoints, and a history of earlier runs. Where a non-provider host has a description, [`host-notes.json`](host-notes.json) says where it was read: a file in the tool's repository, its documentation, or `path` when the request path itself says it.
 
