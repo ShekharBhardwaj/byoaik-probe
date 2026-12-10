@@ -1,0 +1,81 @@
+{
+  "slug": "letta",
+  "off_switch": {
+    "setting": "LETTA_CODE_TELEM=0",
+    "stops": [
+      "api.letta.com /v1/metadata/telemetry"
+    ],
+    "partial": false,
+    "says": "The source turns telemetry off when LETTA_CODE_TELEM is 0.",
+    "source": "https://github.com/letta-ai/letta-code/blob/HEAD/src/telemetry/index.ts"
+  },
+  "ran_at": "2026-12-10",
+  "version": "0.34.98 (Letta Code)",
+  "command": "letta --backend local -p 'Say hi' --model openai/gpt-4o-mini",
+  "key_env": "OPENAI_API_KEY",
+  "expected_host": "api.openai.com",
+  "exit_code": 1,
+  "key_hosts": [
+    {
+      "host": "api.openai.com",
+      "requests": 1,
+      "key_in": [
+        "header authorization"
+      ],
+      "statuses": [
+        401
+      ],
+      "paths": [
+        {
+          "path": "POST /v1/responses",
+          "with_key": true
+        }
+      ]
+    }
+  ],
+  "other_hosts": [
+    {
+      "host": "registry.npmjs.org",
+      "requests": 1,
+      "paths": [
+        {
+          "path": "GET /@letta-ai/letta-code/latest",
+          "with_key": false
+        }
+      ],
+      "what": "its own update check on npm",
+      "what_source": "path"
+    }
+  ],
+  "unread_hosts": [],
+  "refused": [],
+  "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/48642875872",
+  "results": [
+    {
+      "host": "api.letta.com",
+      "path": "/v1/metadata/telemetry",
+      "still_contacted": false
+    }
+  ],
+  "history": [
+    {
+      "ran_at": "2026-12-10",
+      "version": "0.34.98 (Letta Code)",
+      "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/48642875872",
+      "key_hosts": [
+        "api.openai.com"
+      ],
+      "other_hosts": [
+        "registry.npmjs.org"
+      ],
+      "unread_hosts": [],
+      "results": [
+        {
+          "host": "api.letta.com",
+          "path": "/v1/metadata/telemetry",
+          "still_contacted": false
+        }
+      ]
+    }
+  ]
+}

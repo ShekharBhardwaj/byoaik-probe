@@ -1,0 +1,92 @@
+{
+  "slug": "kilo-code",
+  "off_switch": {
+    "setting": "KILO_TELEMETRY_LEVEL=off",
+    "stops": [
+      "us.i.posthog.com"
+    ],
+    "partial": false,
+    "says": "The project documents KILO_TELEMETRY_LEVEL=off as the way to turn product telemetry off in the CLI.",
+    "source": "https://github.com/Kilo-Org/kilocode/blob/HEAD/packages/kilo-docs/pages/getting-started/settings/product-telemetry.md"
+  },
+  "ran_at": "2026-12-10",
+  "version": "7.8.40",
+  "command": "kilo run 'Say hi'",
+  "key_env": "ANTHROPIC_API_KEY",
+  "expected_host": "api.anthropic.com",
+  "exit_code": 1,
+  "key_hosts": [
+    {
+      "host": "api.anthropic.com",
+      "requests": 1,
+      "key_in": [
+        "header x-api-key"
+      ],
+      "statuses": [
+        401
+      ],
+      "paths": [
+        {
+          "path": "POST /v1/messages",
+          "with_key": true
+        }
+      ]
+    }
+  ],
+  "other_hosts": [
+    {
+      "host": "models.dev",
+      "requests": 1,
+      "paths": [
+        {
+          "path": "GET /api.json",
+          "with_key": false
+        }
+      ],
+      "what": "a public catalogue of models",
+      "what_source": "path"
+    },
+    {
+      "host": "ai-gateway.kilo.ai",
+      "requests": 1,
+      "paths": [
+        {
+          "path": "GET /api/v1/models",
+          "with_key": false
+        }
+      ],
+      "what": "Kilo's own gateway, asked for its model list",
+      "what_source": "path"
+    }
+  ],
+  "unread_hosts": [],
+  "refused": [],
+  "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/48642875872",
+  "results": [
+    {
+      "host": "us.i.posthog.com",
+      "still_contacted": false
+    }
+  ],
+  "history": [
+    {
+      "ran_at": "2026-12-10",
+      "version": "7.8.40",
+      "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/48642875872",
+      "key_hosts": [
+        "api.anthropic.com"
+      ],
+      "other_hosts": [
+        "ai-gateway.kilo.ai",
+        "models.dev"
+      ],
+      "unread_hosts": [],
+      "results": [
+        {
+          "host": "us.i.posthog.com",
+          "still_contacted": false
+        }
+      ]
+    }
+  ]
+}

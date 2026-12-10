@@ -1,0 +1,64 @@
+{
+  "slug": "mem0",
+  "off_switch": {
+    "setting": "MEM0_TELEMETRY=false",
+    "stops": [
+      "us.i.posthog.com"
+    ],
+    "partial": false,
+    "says": "The source reads MEM0_TELEMETRY and turns telemetry off when it is false.",
+    "source": "https://github.com/mem0ai/mem0/blob/HEAD/mem0/memory/telemetry.py"
+  },
+  "ran_at": "2026-12-10",
+  "version": "Version: 2.2.1",
+  "command": "~/venv/bin/python -c \"from mem0 import Memory; Memory().add('I like tea', user_id='u')\"",
+  "key_env": "OPENAI_API_KEY",
+  "expected_host": "api.openai.com",
+  "exit_code": 1,
+  "key_hosts": [
+    {
+      "host": "api.openai.com",
+      "requests": 1,
+      "key_in": [
+        "header authorization"
+      ],
+      "statuses": [
+        401
+      ],
+      "paths": [
+        {
+          "path": "POST /v1/embeddings",
+          "with_key": true
+        }
+      ]
+    }
+  ],
+  "other_hosts": [],
+  "unread_hosts": [],
+  "refused": [],
+  "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/48642875872",
+  "results": [
+    {
+      "host": "us.i.posthog.com",
+      "still_contacted": false
+    }
+  ],
+  "history": [
+    {
+      "ran_at": "2026-12-10",
+      "version": "Version: 2.2.1",
+      "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/48642875872",
+      "key_hosts": [
+        "api.openai.com"
+      ],
+      "other_hosts": [],
+      "unread_hosts": [],
+      "results": [
+        {
+          "host": "us.i.posthog.com",
+          "still_contacted": false
+        }
+      ]
+    }
+  ]
+}

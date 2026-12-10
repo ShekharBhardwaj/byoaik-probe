@@ -1,0 +1,72 @@
+{
+  "slug": "forge",
+  "off_switch": {
+    "setting": "FORGE_TRACKER=false",
+    "stops": [
+      "us.i.posthog.com"
+    ],
+    "partial": true,
+    "says": "The project documents no switch that turns telemetry off. Its README describes FORGE_TRACKER=false as leaving identifying details out of telemetry events, so the contact is expected to remain.",
+    "source": "https://github.com/tailcallhq/forgecode/blob/HEAD/README.md"
+  },
+  "ran_at": "2026-12-10",
+  "version": "forge 2.13.21",
+  "command": "mkdir -p ~/.forge && printf '[session]\\nprovider_id = \"anthropic\"\\nmodel_id = \"claude-sonnet-4-5\"\\n\\n[http]\\nroot_cert_paths = [\"/usr/local/share/ca-certificates/byoaik-probe.crt\"]\\n' > ~/.forge/.forge.toml && forge -p 'Say hi'",
+  "key_env": "ANTHROPIC_API_KEY",
+  "expected_host": "api.anthropic.com",
+  "exit_code": 0,
+  "key_hosts": [
+    {
+      "host": "api.anthropic.com",
+      "requests": 3,
+      "key_in": [
+        "header x-api-key"
+      ],
+      "statuses": [
+        401
+      ],
+      "paths": [
+        {
+          "path": "GET /v1/models",
+          "with_key": true
+        }
+      ]
+    }
+  ],
+  "other_hosts": [],
+  "unread_hosts": [
+    {
+      "host": "us.i.posthog.com",
+      "what": "analytics",
+      "what_source": "path"
+    }
+  ],
+  "refused": [],
+  "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/48642875872",
+  "results": [
+    {
+      "host": "us.i.posthog.com",
+      "still_contacted": true
+    }
+  ],
+  "history": [
+    {
+      "ran_at": "2026-12-10",
+      "version": "forge 2.13.21",
+      "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/48642875872",
+      "key_hosts": [
+        "api.anthropic.com"
+      ],
+      "other_hosts": [],
+      "unread_hosts": [
+        "us.i.posthog.com"
+      ],
+      "results": [
+        {
+          "host": "us.i.posthog.com",
+          "still_contacted": true
+        }
+      ]
+    }
+  ]
+}

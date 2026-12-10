@@ -1,0 +1,68 @@
+{
+  "slug": "gemini-cli",
+  "off_switch": {
+    "setting": "privacy.usageStatisticsEnabled: false in ~/.gemini/settings.json",
+    "stops": [
+      "play.googleapis.com"
+    ],
+    "partial": false,
+    "says": "The project documents the privacy.usageStatisticsEnabled setting, on by default, as what controls usage statistics.",
+    "source": "https://github.com/google-gemini/gemini-cli/blob/HEAD/docs/reference/configuration.md"
+  },
+  "ran_at": "2026-12-10",
+  "version": "0.73.0",
+  "command": "gemini -p 'Say hi'",
+  "key_env": "GEMINI_API_KEY",
+  "expected_host": "generativelanguage.googleapis.com",
+  "exit_code": 1,
+  "key_hosts": [
+    {
+      "host": "generativelanguage.googleapis.com",
+      "requests": 2,
+      "key_in": [
+        "header x-goog-api-key"
+      ],
+      "statuses": [
+        400
+      ],
+      "paths": [
+        {
+          "path": "POST /v1beta/models/gemini-3.5-flash-lite:generateContent",
+          "with_key": true
+        },
+        {
+          "path": "POST /v1beta/models/gemini-3.1-pro-preview-customtools:streamGenerateContent",
+          "with_key": true
+        }
+      ]
+    }
+  ],
+  "other_hosts": [],
+  "unread_hosts": [],
+  "refused": [],
+  "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/48642875872",
+  "results": [
+    {
+      "host": "play.googleapis.com",
+      "still_contacted": false
+    }
+  ],
+  "history": [
+    {
+      "ran_at": "2026-12-10",
+      "version": "0.73.0",
+      "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/48642875872",
+      "key_hosts": [
+        "generativelanguage.googleapis.com"
+      ],
+      "other_hosts": [],
+      "unread_hosts": [],
+      "results": [
+        {
+          "host": "play.googleapis.com",
+          "still_contacted": false
+        }
+      ]
+    }
+  ]
+}

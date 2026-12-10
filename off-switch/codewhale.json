@@ -1,0 +1,69 @@
+{
+  "slug": "codewhale",
+  "off_switch": {
+    "setting": "CODEWHALE_TELEMETRY=0",
+    "stops": [
+      "telemetry.codewhale.net"
+    ],
+    "partial": false,
+    "says": "The project documents CODEWHALE_TELEMETRY=0 as a switch that stops telemetry for the run.",
+    "source": "https://github.com/codewhale-hq/Codewhale/blob/HEAD/docs/TELEMETRY.md"
+  },
+  "ran_at": "2026-12-10",
+  "version": "codewhale 0.10.5 (fbfb04730783)",
+  "command": "codewhale exec 'Say hi'",
+  "key_env": "ANTHROPIC_API_KEY",
+  "expected_host": "api.anthropic.com",
+  "exit_code": 1,
+  "key_hosts": [
+    {
+      "host": "api.anthropic.com",
+      "requests": 1,
+      "key_in": [
+        "header x-api-key"
+      ],
+      "statuses": [
+        401
+      ],
+      "paths": [
+        {
+          "path": "POST /v1/messages",
+          "with_key": true
+        }
+      ]
+    }
+  ],
+  "other_hosts": [],
+  "unread_hosts": [],
+  "refused": [
+    {
+      "to": "168.63.129.16 UDP 53",
+      "count": 2
+    }
+  ],
+  "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/48642875872",
+  "results": [
+    {
+      "host": "telemetry.codewhale.net",
+      "still_contacted": false
+    }
+  ],
+  "history": [
+    {
+      "ran_at": "2026-12-10",
+      "version": "codewhale 0.10.5 (fbfb04730783)",
+      "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/48642875872",
+      "key_hosts": [
+        "api.anthropic.com"
+      ],
+      "other_hosts": [],
+      "unread_hosts": [],
+      "results": [
+        {
+          "host": "telemetry.codewhale.net",
+          "still_contacted": false
+        }
+      ]
+    }
+  ]
+}
