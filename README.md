@@ -81,6 +81,26 @@ A run in which the key was never seen going anywhere is not recorded at all. It 
 
 Each file in [`observations/`](observations) has the command, the version, the endpoints, and a history of earlier runs. Where a non-provider host has a description, [`host-notes.json`](host-notes.json) says where it was read: a file in the tool's repository, its documentation, or `path` when the request path itself says it.
 
+## Off-switch runs
+
+Some of these tools send usage data by default and name a setting that turns it off. For those, the probe is run again with that setting (the recipe's `off_switch`) and the result is filed under `off-switch/`: for each host the setting is meant to silence, whether the tool contacted it anyway. Start one with `gh workflow run Probe -f off_switch=true`.
+
+| Tool | Setting | Result | Runs |
+|---|---|---|---|
+| [anythingllm](off-switch/anythingllm.json) | `DISABLE_TELEMETRY=true` | `app.posthog.com` not contacted | 2 |
+| [cline](off-switch/cline.json) | `CLINE_TELEMETRY_DISABLED=1` | `otel.cline.bot` not contacted | 2 |
+| [codewhale](off-switch/codewhale.json) | `CODEWHALE_TELEMETRY=0` | `telemetry.codewhale.net` not contacted | 2 |
+| [crush](off-switch/crush.json) | `CRUSH_DISABLE_METRICS=1` | `data.charm.land` not contacted | 2 |
+| [forge](off-switch/forge.json) | `FORGE_TRACKER=false` (not documented as an off switch) | `us.i.posthog.com` **still contacted** | 2 |
+| [gemini-cli](off-switch/gemini-cli.json) | `privacy.usageStatisticsEnabled: false in ~/.gemini/settings.json` | `play.googleapis.com` not contacted | 2 |
+| [kilo-code](off-switch/kilo-code.json) | `KILO_TELEMETRY_LEVEL=off` | `us.i.posthog.com` not contacted | 2 |
+| [letta](off-switch/letta.json) | `LETTA_CODE_TELEM=0` | `api.letta.com` not contacted | 2 |
+| [mem0](off-switch/mem0.json) | `MEM0_TELEMETRY=false` | `us.i.posthog.com` not contacted | 2 |
+| [promptfoo](off-switch/promptfoo.json) | `PROMPTFOO_DISABLE_TELEMETRY=1` | `a.promptfoo.app` not contacted; `r.promptfoo.app` **still contacted** | 2 |
+| [qwen-code](off-switch/qwen-code.json) | `QWEN_USAGE_STATISTICS_ENABLED=false` | `gb4w8c3ygj-default-sea.rum.aliyuncs.com` not contacted | 2 |
+
+Two are not a clean stop. Forge documents no off switch; `FORGE_TRACKER=false` is described in its README as leaving identifying details out of telemetry events, and the connection remained (it could not be read, so what it carried is not known). promptfoo, with its switch set, sends one event named "telemetry disabled", which is in its source (`src/telemetry.ts`).
+
 ## Layout
 
 | Path | What it is |

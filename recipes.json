@@ -131,7 +131,13 @@
           "r.promptfoo.app"
         ],
         "says": "The project documents PROMPTFOO_DISABLE_TELEMETRY=1 as the way to turn telemetry off.",
-        "source": "https://github.com/promptfoo/promptfoo/blob/HEAD/site/docs/configuration/telemetry.md"
+        "source": "https://github.com/promptfoo/promptfoo/blob/HEAD/site/docs/configuration/telemetry.md",
+        "remains": {
+          "r.promptfoo.app": {
+            "what": "with the switch set, the source sends one event named \"telemetry disabled\" here, carrying an anonymous id and the version",
+            "source": "https://github.com/promptfoo/promptfoo/blob/HEAD/src/telemetry.ts"
+          }
+        }
       }
     },
     {
