@@ -290,7 +290,7 @@
     {
       "slug": "agentic-ledger",
       "install": "pipx install agentic-ledger",
-      "version": "agenticledger --version",
+      "version": "pipx list --short 2>/dev/null | grep '^agentic-ledger'",
       "run": "agenticledger start && sleep 6 && curl -sS -m 40 http://127.0.0.1:8000/v1/chat/completions -H \"Authorization: Bearer $OPENAI_API_KEY\" -H 'Content-Type: application/json' -d '{\"model\":\"gpt-4o-mini\",\"messages\":[{\"role\":\"user\",\"content\":\"Say hi\"}]}'; sleep 4; agenticledger stop",
       "key_env": "OPENAI_API_KEY",
       "key_shape": "openai",
