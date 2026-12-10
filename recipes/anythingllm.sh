@@ -18,6 +18,9 @@ curl -sS -o /dev/null -w "save provider and key: %{http_code}\n" "$B/system/upda
   -d "{\"LLMProvider\":\"openai\",\"OpenAiKey\":\"$OPENAI_API_KEY\",\"OpenAiModelPref\":\"gpt-4o-mini\"}"
 SLUG="$(curl -sS "$B/workspace/new" -H 'Content-Type: application/json' -d '{"name":"probe"}' | python3 -c 'import json,sys; print((json.load(sys.stdin).get("workspace") or {}).get("slug",""))')"
 echo "workspace: ${SLUG:-none}"
+# A new workspace is in "automatic" mode, which hands the message to an agent
+# over a websocket the web page would open. Plain chat mode sends it directly.
+curl -sS -o /dev/null -w "set chat mode: %{http_code}\n" "$B/workspace/$SLUG/update" -H 'Content-Type: application/json' -d '{"chatMode":"chat"}'
 curl -sS -m 60 "$B/workspace/$SLUG/stream-chat" -H 'Content-Type: application/json' -d '{"message":"Say hi","mode":"chat"}' | head -c 400
 echo
 sleep 8
