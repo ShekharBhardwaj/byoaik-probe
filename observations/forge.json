@@ -1,0 +1,64 @@
+{
+  "slug": "forge",
+  "ran_at": "2026-12-10",
+  "version": "forge 2.13.21",
+  "command": "mkdir -p ~/.forge && printf '[session]\\nprovider_id = \"anthropic\"\\nmodel_id = \"claude-sonnet-4-5\"\\n\\n[http]\\nroot_cert_paths = [\"/usr/local/share/ca-certificates/byoaik-probe.crt\"]\\n' > ~/.forge/.forge.toml && forge -p 'Say hi'",
+  "key_env": "ANTHROPIC_API_KEY",
+  "expected_host": "api.anthropic.com",
+  "exit_code": 0,
+  "key_hosts": [
+    {
+      "host": "api.anthropic.com",
+      "requests": 3,
+      "key_in": [
+        "header x-api-key"
+      ],
+      "statuses": [
+        401
+      ],
+      "paths": [
+        {
+          "path": "GET /v1/models",
+          "with_key": true
+        }
+      ]
+    },
+    {
+      "host": "api.forgecode.dev",
+      "requests": 1,
+      "key_in": [
+        "header authorization"
+      ],
+      "statuses": [],
+      "paths": [
+        {
+          "path": "GET /auth/user",
+          "with_key": true
+        }
+      ]
+    }
+  ],
+  "other_hosts": [],
+  "unread_hosts": [
+    {
+      "host": "us.i.posthog.com"
+    }
+  ],
+  "refused": [],
+  "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/48446470125",
+  "history": [
+    {
+      "ran_at": "2026-12-10",
+      "version": "forge 2.13.21",
+      "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/48446470125",
+      "key_hosts": [
+        "api.anthropic.com",
+        "api.forgecode.dev"
+      ],
+      "other_hosts": [],
+      "unread_hosts": [
+        "us.i.posthog.com"
+      ]
+    }
+  ]
+}
