@@ -62,6 +62,7 @@ A run in which the key was never seen going anywhere is not recorded at all. It 
 | [llm](observations/llm.json) | `api.openai.com` | none | 3 |
 | [lobechat](observations/lobechat.json) | `api.openai.com` | none | 2 |
 | [mem0](observations/mem0.json) | `api.openai.com` | `us.i.posthog.com` | 2 |
+| [nextchat](observations/nextchat.json) | `api.openai.com` | none | 2 |
 | [open-webui](observations/open-webui.json) | `api.openai.com` | `cas-server.xethub.hf.co`, `huggingface.co`, `us.aws.cdn.hf.co` | 2 |
 | [openai-agents-sdk](observations/openai-agents-sdk.json) | `api.openai.com` | none | 3 |
 | [openai-codex-cli](observations/openai-codex-cli.json) | `api.openai.com`, `chatgpt.com` | `github.com` | 3 |
@@ -71,6 +72,7 @@ A run in which the key was never seen going anywhere is not recorded at all. It 
 | [pydanticai](observations/pydanticai.json) | `api.anthropic.com` | none | 3 |
 | [qwen-code](observations/qwen-code.json) | `api.openai.com` | `models.dev`; unread: `gb4w8c3ygj-default-sea.rum.aliyuncs.com` | 3 |
 | [shellgpt-sgpt](observations/shellgpt-sgpt.json) | `api.openai.com` | none | 2 |
+| [sillytavern](observations/sillytavern.json) | `api.openai.com` | `registry.npmjs.org` | 2 |
 | [smolagents](observations/smolagents.json) | `api.openai.com` | none | 3 |
 | [summarize](observations/summarize.json) | `api.openai.com` | `example.com` | 2 |
 
