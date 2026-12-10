@@ -390,6 +390,19 @@
       "key_shape": "openai",
       "expect": "api.openai.com",
       "note": "A web app, run from its Docker image with MongoDB. The steps are in recipes/librechat.sh: register, sign in, save the key under the account through the app's own API, list models, send one message."
+    },
+    {
+      "slug": "lobechat",
+      "docker": true,
+      "install": "docker pull -q lobehub/lobehub && docker pull -q paradedb/paradedb:latest-pg17 && docker pull -q curlimages/curl:latest",
+      "version": "docker run --rm --entrypoint sh lobehub/lobehub -c \"node -p \\\"require('/app/package.json').version\\\"\" 2>/dev/null",
+      "script": "recipes/lobechat.sh",
+      "run": "bash lobechat.sh",
+      "timeout": 600,
+      "key_env": "OPENAI_API_KEY",
+      "key_shape": "openai",
+      "expect": "api.openai.com",
+      "note": "A web app, run from its Docker image with Postgres. The steps are in recipes/lobechat.sh: register, save the key in the provider settings through the app's own API, send one message."
     }
   ]
 }
