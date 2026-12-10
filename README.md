@@ -37,6 +37,9 @@ A run in which the key was never seen going anywhere is not recorded at all. It 
 | [aichat](observations/aichat.json) | `api.openai.com` | none | 2 |
 | [aider](observations/aider.json) | `api.anthropic.com` | `pypi.org`, `raw.githubusercontent.com`, `us.i.posthog.com` | 3 |
 | [autogen](observations/autogen.json) | `api.openai.com` | none | 2 |
+| [beeai-framework](observations/beeai-framework.json) | `api.openai.com` | none | 2 |
+| [bilingual-book-maker](observations/bilingual-book-maker.json) | `api.openai.com` | none | 2 |
+| [cline](observations/cline.json) | `api.anthropic.com` | `data.cline.bot`, `otel.cline.bot`, `registry.npmjs.org` | 2 |
 | [codewhale](observations/codewhale.json) | `api.anthropic.com` | `telemetry.codewhale.net` | 2 |
 | [crewai](observations/crewai.json) | `api.openai.com` | none | 3 |
 | [crush](observations/crush.json) | `api.anthropic.com` | `api.github.com`, `catwalk.charm.land`, `data.charm.land`, `hyper.charm.land` | 3 |
@@ -46,6 +49,8 @@ A run in which the key was never seen going anywhere is not recorded at all. It 
 | [gemini-cli](observations/gemini-cli.json) | `generativelanguage.googleapis.com` | `play.googleapis.com` | 3 |
 | [goose](observations/goose.json) | `api.openai.com` | `models.dev` | 3 |
 | [gptme](observations/gptme.json) | `api.openai.com` | `openaipublic.blob.core.windows.net` | 3 |
+| [guidance](observations/guidance.json) | `api.openai.com` | none | 2 |
+| [haystack](observations/haystack.json) | `api.openai.com` | none | 2 |
 | [kilo-code](observations/kilo-code.json) | `api.anthropic.com` | `ai-gateway.kilo.ai`, `models.dev`, `us.i.posthog.com` | 2 |
 | [langchain](observations/langchain.json) | `api.openai.com` | none | 2 |
 | [langgraph](observations/langgraph.json) | `api.openai.com` | none | 2 |
