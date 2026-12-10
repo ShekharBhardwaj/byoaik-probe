@@ -42,14 +42,6 @@
           "with_key": false
         },
         {
-          "path": "HEAD /sentence-transformers/all-MiniLM-L6-v2/resolve/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/README.md",
-          "with_key": false
-        },
-        {
-          "path": "HEAD /sentence-transformers/all-MiniLM-L6-v2/resolve/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/config_sentence_transformers.json",
-          "with_key": false
-        },
-        {
           "path": "HEAD /sentence-transformers/all-MiniLM-L6-v2/resolve/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/1_Pooling/config.json",
           "with_key": false
         },
@@ -58,11 +50,19 @@
           "with_key": false
         },
         {
-          "path": "HEAD /sentence-transformers/all-MiniLM-L6-v2/resolve/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/data_config.json",
+          "path": "HEAD /sentence-transformers/all-MiniLM-L6-v2/resolve/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/config.json",
           "with_key": false
         },
         {
-          "path": "HEAD /sentence-transformers/all-MiniLM-L6-v2/resolve/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/config.json",
+          "path": "HEAD /sentence-transformers/all-MiniLM-L6-v2/resolve/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/README.md",
+          "with_key": false
+        },
+        {
+          "path": "HEAD /sentence-transformers/all-MiniLM-L6-v2/resolve/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/config_sentence_transformers.json",
+          "with_key": false
+        },
+        {
+          "path": "HEAD /sentence-transformers/all-MiniLM-L6-v2/resolve/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/data_config.json",
           "with_key": false
         },
         {
@@ -74,7 +74,7 @@
           "with_key": false
         },
         {
-          "path": "HEAD /api/resolve-cache/models/sentence-transformers/all-MiniLM-L6-v2/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/README.md",
+          "path": "HEAD /api/resolve-cache/models/sentence-transformers/all-MiniLM-L6-v2/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/1_Pooling%2Fconfig.json",
           "with_key": false
         }
       ]
@@ -96,15 +96,15 @@
           "with_key": false
         },
         {
+          "path": "GET /v2/reconstructions/512c239c65ad424aecb6defcf3c2625d2b9d90a1897cf6279d91fbb3225df0fa",
+          "with_key": false
+        },
+        {
           "path": "GET /v2/reconstructions/82b70afedf6cc476b395f810066653b2010605cbee3212a371ab0cd754e389aa",
           "with_key": false
         },
         {
           "path": "GET /v2/reconstructions/97c0cbab0dbbb7921fe6ea37b56d165265205edd81ae3cf7a85155649efc7cb8",
-          "with_key": false
-        },
-        {
-          "path": "GET /v2/reconstructions/512c239c65ad424aecb6defcf3c2625d2b9d90a1897cf6279d91fbb3225df0fa",
           "with_key": false
         },
         {
@@ -138,7 +138,7 @@
       "requests": 133,
       "paths": [
         {
-          "path": "GET /xorbs/default/948902cb2f59acc97aa1e08e4f62c03c260b6a550b030d362c54e29b2d21febf",
+          "path": "GET /xorbs/default/787539020fc3ca15e7b9e36d7c6817abb72126f4c290e3388cd029e9e69d9f08",
           "with_key": false
         },
         {
@@ -146,11 +146,11 @@
           "with_key": false
         },
         {
-          "path": "GET /xorbs/default/9767197aef39fabd8e127b78c2b06eb64a46d8e6614d4df20a5082d78f4315fd",
+          "path": "GET /xorbs/default/948902cb2f59acc97aa1e08e4f62c03c260b6a550b030d362c54e29b2d21febf",
           "with_key": false
         },
         {
-          "path": "GET /xorbs/default/787539020fc3ca15e7b9e36d7c6817abb72126f4c290e3388cd029e9e69d9f08",
+          "path": "GET /xorbs/default/9767197aef39fabd8e127b78c2b06eb64a46d8e6614d4df20a5082d78f4315fd",
           "with_key": false
         },
         {
@@ -166,11 +166,11 @@
           "with_key": false
         },
         {
-          "path": "GET /xorbs/default/671b5b53b826104f53bb026f2599c38dd1fb9af2210b5ac5be0c1482c23d2fb7",
+          "path": "GET /xorbs/default/62961df7317f50975e66f02f2ef07605791b9645a647b67efe28c09352db3a2c",
           "with_key": false
         },
         {
-          "path": "GET /xorbs/default/62961df7317f50975e66f02f2ef07605791b9645a647b67efe28c09352db3a2c",
+          "path": "GET /xorbs/default/671b5b53b826104f53bb026f2599c38dd1fb9af2210b5ac5be0c1482c23d2fb7",
           "with_key": false
         },
         {
@@ -190,12 +190,26 @@
   ],
   "unread_hosts": [],
   "refused": [],
-  "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/48452375782",
+  "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/48453425981",
   "history": [
     {
       "ran_at": "2026-12-10",
       "version": "open-webui v0.14.0",
       "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/48452375782",
+      "key_hosts": [
+        "api.openai.com"
+      ],
+      "other_hosts": [
+        "cas-server.xethub.hf.co",
+        "huggingface.co",
+        "us.aws.cdn.hf.co"
+      ],
+      "unread_hosts": []
+    },
+    {
+      "ran_at": "2026-12-10",
+      "version": "open-webui v0.14.0",
+      "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/48453425981",
       "key_hosts": [
         "api.openai.com"
       ],
