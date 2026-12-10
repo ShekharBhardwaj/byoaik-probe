@@ -56,7 +56,7 @@
   ],
   "unread_hosts": [],
   "refused": [],
-  "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/48626240928",
+  "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/48644484672",
   "history": [
     {
       "ran_at": "2026-12-10",
@@ -75,6 +75,19 @@
       "ran_at": "2026-12-10",
       "version": "0.34.98 (Letta Code)",
       "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/48626240928",
+      "key_hosts": [
+        "api.openai.com"
+      ],
+      "other_hosts": [
+        "api.letta.com",
+        "registry.npmjs.org"
+      ],
+      "unread_hosts": []
+    },
+    {
+      "ran_at": "2026-12-10",
+      "version": "0.34.98 (Letta Code)",
+      "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/48644484672",
       "key_hosts": [
         "api.openai.com"
       ],
