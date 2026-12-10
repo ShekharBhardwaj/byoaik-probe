@@ -12,6 +12,7 @@ docker run -d --name librechat --network "$PROBE_NET" -p 127.0.0.1:3080:3080 \
   -e HOST=0.0.0.0 -e PORT=3080 -e MONGO_URI=mongodb://mongodb:27017/LibreChat \
   -e OPENAI_API_KEY=user_provided -e ENDPOINTS=openAI -e SEARCH=false \
   -e ALLOW_REGISTRATION=true -e ALLOW_EMAIL_LOGIN=true -e ALLOW_UNVERIFIED_EMAIL_LOGIN=true \
+  -e CREDS_KEY="$(openssl rand -hex 32)" -e CREDS_IV="$(openssl rand -hex 16)" \
   -e JWT_SECRET=probe-jwt-secret-0123456789abcdef -e JWT_REFRESH_SECRET=probe-refresh-secret-0123456789abcdef \
   -v "$PROBE_CA:/probe-ca.crt:ro" -e NODE_EXTRA_CA_CERTS=/probe-ca.crt -e SSL_CERT_FILE=/probe-ca.crt \
   ghcr.io/danny-avila/librechat:latest > /dev/null
