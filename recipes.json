@@ -311,11 +311,11 @@
       "slug": "forge",
       "install": "npm install -g forgecode",
       "version": "forge --version",
-      "run": "forge -p 'Say hi'",
+      "run": "mkdir -p ~/.forge && printf '[session]\\nprovider_id = \"anthropic\"\\nmodel_id = \"claude-sonnet-4-5\"\\n' > ~/.forge/.forge.toml && forge -p 'Say hi'",
       "key_env": "ANTHROPIC_API_KEY",
       "key_shape": "anthropic",
       "expect": "api.anthropic.com",
-      "note": "Installed from npm: the installer URL in the project's README returned 404 on the day this was written."
+      "note": "Installed from npm: the installer URL in the project's README returned 404 on the day this was written. The recipe names the provider and model in Forge's config file, because Forge otherwise asks for them in a terminal."
     },
     {
       "slug": "beeai-framework",
