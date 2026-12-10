@@ -1,0 +1,43 @@
+{
+  "slug": "guidance",
+  "ran_at": "2026-12-10",
+  "version": "Version: 0.3.1",
+  "command": "printf 'from guidance import models, gen, user, assistant\\nlm = models.OpenAI(\"gpt-4o-mini\")\\nwith user():\\n    lm += \"Say hi\"\\nwith assistant():\\n    lm += gen(max_tokens=5)\\n' > g.py && ~/venv/bin/python g.py",
+  "key_env": "OPENAI_API_KEY",
+  "expected_host": "api.openai.com",
+  "exit_code": 1,
+  "key_hosts": [
+    {
+      "host": "api.openai.com",
+      "requests": 1,
+      "key_in": [
+        "header authorization"
+      ],
+      "statuses": [
+        401
+      ],
+      "paths": [
+        {
+          "path": "POST /v1/chat/completions",
+          "with_key": true
+        }
+      ]
+    }
+  ],
+  "other_hosts": [],
+  "unread_hosts": [],
+  "refused": [],
+  "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/48445749480",
+  "history": [
+    {
+      "ran_at": "2026-12-10",
+      "version": "Version: 0.3.1",
+      "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/48445749480",
+      "key_hosts": [
+        "api.openai.com"
+      ],
+      "other_hosts": [],
+      "unread_hosts": []
+    }
+  ]
+}

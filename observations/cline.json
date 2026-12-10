@@ -1,0 +1,78 @@
+{
+  "slug": "cline",
+  "ran_at": "2026-12-10",
+  "version": "3.0.76",
+  "command": "cline auth --provider anthropic --apikey \"$ANTHROPIC_API_KEY\" --modelid claude-sonnet-4-6 && cline --yolo 'Say hi'",
+  "key_env": "ANTHROPIC_API_KEY",
+  "expected_host": "api.anthropic.com",
+  "exit_code": 1,
+  "key_hosts": [
+    {
+      "host": "api.anthropic.com",
+      "requests": 1,
+      "key_in": [
+        "header x-api-key"
+      ],
+      "statuses": [
+        401
+      ],
+      "paths": [
+        {
+          "path": "POST /v1/messages",
+          "with_key": true
+        }
+      ]
+    }
+  ],
+  "other_hosts": [
+    {
+      "host": "registry.npmjs.org",
+      "requests": 2,
+      "paths": [
+        {
+          "path": "GET /cline/latest",
+          "with_key": false
+        }
+      ]
+    },
+    {
+      "host": "otel.cline.bot",
+      "requests": 2,
+      "paths": [
+        {
+          "path": "POST /v1/logs",
+          "with_key": false
+        }
+      ]
+    },
+    {
+      "host": "data.cline.bot",
+      "requests": 1,
+      "paths": [
+        {
+          "path": "POST /flags/",
+          "with_key": false
+        }
+      ]
+    }
+  ],
+  "unread_hosts": [],
+  "refused": [],
+  "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/48445749480",
+  "history": [
+    {
+      "ran_at": "2026-12-10",
+      "version": "3.0.76",
+      "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/48445749480",
+      "key_hosts": [
+        "api.anthropic.com"
+      ],
+      "other_hosts": [
+        "data.cline.bot",
+        "otel.cline.bot",
+        "registry.npmjs.org"
+      ],
+      "unread_hosts": []
+    }
+  ]
+}
