@@ -1,7 +1,7 @@
 {
   "slug": "nextchat",
   "ran_at": "2026-12-10",
-  "version": "image digest yidadaa/chatgpt-next-web@sha256:eaaa469ddeeb5fa58fb35f8767e9e096a2f1c8468c54b6703323624bf3071c5a",
+  "version": "v2.16.1",
   "command": "bash nextchat.sh",
   "key_env": "OPENAI_API_KEY",
   "expected_host": "api.openai.com",
@@ -27,12 +27,22 @@
   "other_hosts": [],
   "unread_hosts": [],
   "refused": [],
-  "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/48622574559",
+  "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/48623906506",
   "history": [
     {
       "ran_at": "2026-12-10",
       "version": "image digest yidadaa/chatgpt-next-web@sha256:eaaa469ddeeb5fa58fb35f8767e9e096a2f1c8468c54b6703323624bf3071c5a",
       "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/48622574559",
+      "key_hosts": [
+        "api.openai.com"
+      ],
+      "other_hosts": [],
+      "unread_hosts": []
+    },
+    {
+      "ran_at": "2026-12-10",
+      "version": "v2.16.1",
+      "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/48623906506",
       "key_hosts": [
         "api.openai.com"
       ],
