@@ -58,8 +58,8 @@
       "source": "path"
     },
     "gb4w8c3ygj-default-sea.rum.aliyuncs.com": {
-      "what": "the project's usage telemetry endpoint on Alibaba Cloud",
-      "source": "https://github.com/QwenLM/qwen-code/blob/HEAD/packages/core/src/telemetry/qwen-logger/qwen-logger.ts"
+      "what": "the project's usage statistics endpoint on Alibaba Cloud, which its docs say is on by default and can be turned off with QWEN_USAGE_STATISTICS_ENABLED=false",
+      "source": "https://github.com/QwenLM/qwen-code/blob/HEAD/docs/users/support/tos-privacy.md"
     }
   },
   "openai-codex-cli": {
@@ -123,8 +123,8 @@
   },
   "mem0": {
     "us.i.posthog.com": {
-      "what": "analytics",
-      "source": "path"
+      "what": "the SDK's usage telemetry, which its source shows is on by default and reads MEM0_TELEMETRY=false to turn off",
+      "source": "https://github.com/mem0ai/mem0/blob/HEAD/mem0/memory/telemetry.py"
     }
   },
   "summarize": {
