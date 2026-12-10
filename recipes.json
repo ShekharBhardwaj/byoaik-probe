@@ -296,6 +296,60 @@
       "key_shape": "openai",
       "expect": "api.openai.com",
       "note": "Agentic Ledger is a local proxy that is never given the key. The recipe starts it and sends one OpenAI-format request through it with the key in the Authorization header, as an agent would."
+    },
+    {
+      "slug": "cline",
+      "install": "npm install -g cline",
+      "version": "cline --version",
+      "run": "cline 'Say hi'",
+      "key_env": "ANTHROPIC_API_KEY",
+      "key_shape": "anthropic",
+      "expect": "api.anthropic.com"
+    },
+    {
+      "slug": "forge",
+      "install": "curl -fsSL https://forgecode.dev/cli | sh",
+      "version": "forge --version",
+      "run": "forge -p 'Say hi'",
+      "key_env": "ANTHROPIC_API_KEY",
+      "key_shape": "anthropic",
+      "expect": "api.anthropic.com"
+    },
+    {
+      "slug": "beeai-framework",
+      "install": "python3 -m venv ~/venv && ~/venv/bin/pip -q install beeai-framework",
+      "version": "~/venv/bin/pip show beeai-framework 2>/dev/null | grep ^Version",
+      "run": "~/venv/bin/python -c \"import asyncio; from beeai_framework.backend import ChatModel, UserMessage; asyncio.run(ChatModel.from_name('openai:gpt-4o-mini').create(messages=[UserMessage('Say hi')]))\"",
+      "key_env": "OPENAI_API_KEY",
+      "key_shape": "openai",
+      "expect": "api.openai.com"
+    },
+    {
+      "slug": "bilingual-book-maker",
+      "install": "pipx install uv > /dev/null && uv tool install -q --python 3.12 bbook-maker",
+      "version": "uv tool list 2>/dev/null | grep bbook",
+      "run": "printf 'Hello world.\\n' > t.txt && bbook_maker --book_name t.txt --openai_key \"$OPENAI_API_KEY\" --test",
+      "key_env": "OPENAI_API_KEY",
+      "key_shape": "openai",
+      "expect": "api.openai.com"
+    },
+    {
+      "slug": "guidance",
+      "install": "python3 -m venv ~/venv && ~/venv/bin/pip -q install guidance openai",
+      "version": "~/venv/bin/pip show guidance 2>/dev/null | grep ^Version",
+      "run": "~/venv/bin/python -c \"from guidance import models, gen; models.OpenAI('gpt-4o-mini') + 'Say hi ' + gen(max_tokens=5)\"",
+      "key_env": "OPENAI_API_KEY",
+      "key_shape": "openai",
+      "expect": "api.openai.com"
+    },
+    {
+      "slug": "haystack",
+      "install": "python3 -m venv ~/venv && ~/venv/bin/pip -q install haystack-ai",
+      "version": "~/venv/bin/pip show haystack-ai 2>/dev/null | grep ^Version",
+      "run": "~/venv/bin/python -c \"from haystack.components.generators import OpenAIGenerator; OpenAIGenerator(model='gpt-4o-mini').run('Say hi')\"",
+      "key_env": "OPENAI_API_KEY",
+      "key_shape": "openai",
+      "expect": "api.openai.com"
     }
   ]
 }
