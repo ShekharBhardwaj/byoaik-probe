@@ -1,0 +1,210 @@
+{
+  "slug": "open-webui",
+  "ran_at": "2026-12-10",
+  "version": "open-webui v0.14.0",
+  "command": "bash open-webui.sh",
+  "key_env": "OPENAI_API_KEY",
+  "expected_host": "api.openai.com",
+  "exit_code": 0,
+  "key_hosts": [
+    {
+      "host": "api.openai.com",
+      "requests": 1,
+      "key_in": [
+        "header authorization"
+      ],
+      "statuses": [
+        401
+      ],
+      "paths": [
+        {
+          "path": "GET /v1/models",
+          "with_key": true
+        }
+      ]
+    }
+  ],
+  "other_hosts": [
+    {
+      "host": "huggingface.co",
+      "requests": 49,
+      "paths": [
+        {
+          "path": "GET /api/agent-harnesses",
+          "with_key": false
+        },
+        {
+          "path": "GET /api/models/sentence-transformers/all-MiniLM-L6-v2/revision/main",
+          "with_key": false
+        },
+        {
+          "path": "GET /api/models/sentence-transformers/all-MiniLM-L6-v2/tree/1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+          "with_key": false
+        },
+        {
+          "path": "HEAD /sentence-transformers/all-MiniLM-L6-v2/resolve/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/README.md",
+          "with_key": false
+        },
+        {
+          "path": "HEAD /sentence-transformers/all-MiniLM-L6-v2/resolve/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/config_sentence_transformers.json",
+          "with_key": false
+        },
+        {
+          "path": "HEAD /sentence-transformers/all-MiniLM-L6-v2/resolve/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/1_Pooling/config.json",
+          "with_key": false
+        },
+        {
+          "path": "HEAD /sentence-transformers/all-MiniLM-L6-v2/resolve/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/.gitattributes",
+          "with_key": false
+        },
+        {
+          "path": "HEAD /sentence-transformers/all-MiniLM-L6-v2/resolve/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/data_config.json",
+          "with_key": false
+        },
+        {
+          "path": "HEAD /sentence-transformers/all-MiniLM-L6-v2/resolve/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/config.json",
+          "with_key": false
+        },
+        {
+          "path": "HEAD /sentence-transformers/all-MiniLM-L6-v2/resolve/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/modules.json",
+          "with_key": false
+        },
+        {
+          "path": "GET /api/models/sentence-transformers/all-MiniLM-L6-v2/xet-read-token/1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+          "with_key": false
+        },
+        {
+          "path": "HEAD /api/resolve-cache/models/sentence-transformers/all-MiniLM-L6-v2/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/README.md",
+          "with_key": false
+        }
+      ]
+    },
+    {
+      "host": "cas-server.xethub.hf.co",
+      "requests": 26,
+      "paths": [
+        {
+          "path": "GET /v2/reconstructions/789fdf16a3e59f4fbfb6002967ecee539a198dadb5be74ca549aa7dc9b1b55fb",
+          "with_key": false
+        },
+        {
+          "path": "GET /v2/reconstructions/f6041cb139310735d267939642554a0199a828a08edc37b0ddaf3b035eea5df4",
+          "with_key": false
+        },
+        {
+          "path": "GET /v2/reconstructions/35b363afb9df4b2003fa3154c65b08833ba4632fc938a11d5f0dcadd966dfe4a",
+          "with_key": false
+        },
+        {
+          "path": "GET /v2/reconstructions/82b70afedf6cc476b395f810066653b2010605cbee3212a371ab0cd754e389aa",
+          "with_key": false
+        },
+        {
+          "path": "GET /v2/reconstructions/97c0cbab0dbbb7921fe6ea37b56d165265205edd81ae3cf7a85155649efc7cb8",
+          "with_key": false
+        },
+        {
+          "path": "GET /v2/reconstructions/512c239c65ad424aecb6defcf3c2625d2b9d90a1897cf6279d91fbb3225df0fa",
+          "with_key": false
+        },
+        {
+          "path": "GET /v2/reconstructions/b63e855b8e4b66733438f476d33cce359708286954270f059c68f1aeda197920",
+          "with_key": false
+        },
+        {
+          "path": "POST /v1/telemetry",
+          "with_key": false
+        },
+        {
+          "path": "GET /v2/reconstructions/a7e4db70dd8ee1937cd9cce4014cc71260971a0ac88d43590de99de465389ee2",
+          "with_key": false
+        },
+        {
+          "path": "GET /v2/reconstructions/17b2e95d67485210bf83575de4de17cad219aa0c3f5b1b2bc38aa12221d69b3d",
+          "with_key": false
+        },
+        {
+          "path": "GET /v2/reconstructions/938fa026d38b01b5048a0ee1597e3a5f76838e08814688064b98d4fd08080d69",
+          "with_key": false
+        },
+        {
+          "path": "GET /v2/reconstructions/340c711f718dcb27266d7d6584492af3d2384e6f5ce3cbdc8d11761cefb033d5",
+          "with_key": false
+        }
+      ]
+    },
+    {
+      "host": "us.aws.cdn.hf.co",
+      "requests": 133,
+      "paths": [
+        {
+          "path": "GET /xorbs/default/948902cb2f59acc97aa1e08e4f62c03c260b6a550b030d362c54e29b2d21febf",
+          "with_key": false
+        },
+        {
+          "path": "GET /xorbs/default/c60a782ec2abb67c3a68b1d7d6f30716711b761bd9a13860e44bb82abee8ba9d",
+          "with_key": false
+        },
+        {
+          "path": "GET /xorbs/default/9767197aef39fabd8e127b78c2b06eb64a46d8e6614d4df20a5082d78f4315fd",
+          "with_key": false
+        },
+        {
+          "path": "GET /xorbs/default/787539020fc3ca15e7b9e36d7c6817abb72126f4c290e3388cd029e9e69d9f08",
+          "with_key": false
+        },
+        {
+          "path": "GET /xorbs/default/afe05de724a5b51561761881be5d36d0f36755d5f1c1ca7c189f1cd7e40c21bc",
+          "with_key": false
+        },
+        {
+          "path": "GET /xorbs/default/e29267155ea04fe2c750441577ede84c2e2f105a97cb56718e7d6280236bbbc3",
+          "with_key": false
+        },
+        {
+          "path": "GET /xorbs/default/64ef330672bd899d60e99c7b8878d32d7a52fc4ef6571e2dc5494a9762149c10",
+          "with_key": false
+        },
+        {
+          "path": "GET /xorbs/default/671b5b53b826104f53bb026f2599c38dd1fb9af2210b5ac5be0c1482c23d2fb7",
+          "with_key": false
+        },
+        {
+          "path": "GET /xorbs/default/62961df7317f50975e66f02f2ef07605791b9645a647b67efe28c09352db3a2c",
+          "with_key": false
+        },
+        {
+          "path": "GET /xorbs/default/530918fe795d35d519d21950ce5aa49a8ec50210724b96419296ad5c3cabcbb0",
+          "with_key": false
+        },
+        {
+          "path": "GET /xorbs/default/db9dbf8c1e7083a917d6e9c87085602bd007979a849f483a5641c896689ae107",
+          "with_key": false
+        },
+        {
+          "path": "GET /xorbs/default/93462c262031233219aefee07e12b80bd79ad898dc8ee079b9c3c6a8b24a5f6c",
+          "with_key": false
+        }
+      ]
+    }
+  ],
+  "unread_hosts": [],
+  "refused": [],
+  "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/48452375782",
+  "history": [
+    {
+      "ran_at": "2026-12-10",
+      "version": "open-webui v0.14.0",
+      "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/48452375782",
+      "key_hosts": [
+        "api.openai.com"
+      ],
+      "other_hosts": [
+        "cas-server.xethub.hf.co",
+        "huggingface.co",
+        "us.aws.cdn.hf.co"
+      ],
+      "unread_hosts": []
+    }
+  ]
+}
