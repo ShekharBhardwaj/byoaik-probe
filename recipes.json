@@ -429,6 +429,17 @@
       "key_shape": "openai",
       "expect": "api.openai.com",
       "note": "A web app, run from its Docker image. The steps are in recipes/sillytavern.sh: save the key in its secrets through the app's own API, check the connection, send one message."
+    },
+    {
+      "slug": "letta",
+      "install": "npm install -g --silent @letta-ai/letta-code",
+      "version": "letta --version",
+      "run": "letta --backend local -p 'Say hi' --model openai/gpt-4o-mini",
+      "timeout": 240,
+      "key_env": "OPENAI_API_KEY",
+      "key_shape": "openai",
+      "expect": "api.openai.com",
+      "note": "Letta Code, the project's current program, on its local backend (no Letta account), with the key in the environment."
     }
   ]
 }
