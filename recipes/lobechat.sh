@@ -7,7 +7,7 @@
 # a container needs in order to be read by the probe.
 set -u
 docker run -d --name lobe-postgres --network "$PROBE_NET" -e POSTGRES_PASSWORD=probe-pg-password \
-  paradedb/paradedb:latest-pg17 -c shared_preload_libraries=pg_search > /dev/null
+  paradedb/paradedb:latest-pg17 -c shared_preload_libraries=pg_search,pg_cron,pg_stat_statements > /dev/null
 for _ in $(seq 1 60); do docker exec lobe-postgres pg_isready -U postgres -h 127.0.0.1 > /dev/null 2>&1 && break; sleep 2; done
 docker exec lobe-postgres pg_isready -U postgres -h 127.0.0.1 > /dev/null 2>&1 || { echo "database did not start"; docker ps -a --format '{{.Names}} {{.Status}}'; docker logs --tail 40 lobe-postgres 2>&1 | cut -c1-220; exit 1; }
 sleep 5
