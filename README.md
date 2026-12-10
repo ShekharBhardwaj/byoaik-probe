@@ -32,36 +32,37 @@ A run in which the key was never seen going anywhere is not recorded at all. It 
 
 | Tool | Key sent to | Also contacted, without the key | Runs |
 |---|---|---|---|
-| [agno](observations/agno.json) | `api.openai.com` | none | 2 |
-| [aichat](observations/aichat.json) | `api.openai.com` | none | 1 |
-| [aider](observations/aider.json) | `api.anthropic.com` | `pypi.org`, `raw.githubusercontent.com`, `us.i.posthog.com` | 2 |
-| [autogen](observations/autogen.json) | `api.openai.com` | none | 1 |
-| [codewhale](observations/codewhale.json) | `api.anthropic.com` | `telemetry.codewhale.net` | 1 |
-| [crewai](observations/crewai.json) | `api.openai.com` | none | 2 |
-| [crush](observations/crush.json) | `api.anthropic.com` | `catwalk.charm.land`, `hyper.charm.land`, `api.github.com`, `data.charm.land` | 2 |
-| [deepeval](observations/deepeval.json) | `api.openai.com` | none | 1 |
-| [dspy](observations/dspy.json) | `api.openai.com` | none | 2 |
-| [fabric](observations/fabric.json) | `api.openai.com` | none | 1 |
-| [gemini-cli](observations/gemini-cli.json) | `generativelanguage.googleapis.com` | `play.googleapis.com` | 2 |
-| [goose](observations/goose.json) | `api.openai.com` | `models.dev` | 2 |
-| [gptme](observations/gptme.json) | `api.openai.com` | `openaipublic.blob.core.windows.net` | 2 |
-| [kilo-code](observations/kilo-code.json) | `api.anthropic.com` | `models.dev`, `us.i.posthog.com`, `ai-gateway.kilo.ai` | 1 |
-| [langchain](observations/langchain.json) | `api.openai.com` | none | 1 |
-| [langgraph](observations/langgraph.json) | `api.openai.com` | none | 1 |
-| [litellm](observations/litellm.json) | `api.openai.com` | `raw.githubusercontent.com` | 2 |
-| [llamaindex](observations/llamaindex.json) | `api.openai.com` | none | 1 |
-| [llm](observations/llm.json) | `api.openai.com` | none | 2 |
-| [mem0](observations/mem0.json) | `api.openai.com` | `us.i.posthog.com` | 1 |
-| [openai-agents-sdk](observations/openai-agents-sdk.json) | `api.openai.com` | none | 2 |
-| [openai-codex-cli](observations/openai-codex-cli.json) | `chatgpt.com`, `api.openai.com` | `github.com` | 2 |
-| [opencode](observations/opencode.json) | `api.anthropic.com` | `models.opencode.ai`, `registry.npmjs.org` | 2 |
-| [pi](observations/pi.json) | `api.anthropic.com` | none | 2 |
-| [promptfoo](observations/promptfoo.json) | `api.openai.com` | `a.promptfoo.app`, `api.promptfoo.dev`, `r.promptfoo.app` | 2 |
-| [pydanticai](observations/pydanticai.json) | `api.anthropic.com` | none | 2 |
-| [qwen-code](observations/qwen-code.json) | `api.openai.com` | `models.dev` ; unread: `gb4w8c3ygj-default-sea.rum.aliyuncs.com` | 2 |
-| [shellgpt-sgpt](observations/shellgpt-sgpt.json) | `api.openai.com` | none | 1 |
-| [smolagents](observations/smolagents.json) | `api.openai.com` | none | 2 |
-| [summarize](observations/summarize.json) | `api.openai.com` | `example.com` | 1 |
+| [agentic-ledger](observations/agentic-ledger.json) | `api.openai.com` | none | 2 |
+| [agno](observations/agno.json) | `api.openai.com` | none | 3 |
+| [aichat](observations/aichat.json) | `api.openai.com` | none | 2 |
+| [aider](observations/aider.json) | `api.anthropic.com` | `pypi.org`, `raw.githubusercontent.com`, `us.i.posthog.com` | 3 |
+| [autogen](observations/autogen.json) | `api.openai.com` | none | 2 |
+| [codewhale](observations/codewhale.json) | `api.anthropic.com` | `telemetry.codewhale.net` | 2 |
+| [crewai](observations/crewai.json) | `api.openai.com` | none | 3 |
+| [crush](observations/crush.json) | `api.anthropic.com` | `api.github.com`, `catwalk.charm.land`, `data.charm.land`, `hyper.charm.land` | 3 |
+| [deepeval](observations/deepeval.json) | `api.openai.com` | none | 2 |
+| [dspy](observations/dspy.json) | `api.openai.com` | none | 3 |
+| [fabric](observations/fabric.json) | `api.openai.com` | none | 2 |
+| [gemini-cli](observations/gemini-cli.json) | `generativelanguage.googleapis.com` | `play.googleapis.com` | 3 |
+| [goose](observations/goose.json) | `api.openai.com` | `models.dev` | 3 |
+| [gptme](observations/gptme.json) | `api.openai.com` | `openaipublic.blob.core.windows.net` | 3 |
+| [kilo-code](observations/kilo-code.json) | `api.anthropic.com` | `ai-gateway.kilo.ai`, `models.dev`, `us.i.posthog.com` | 2 |
+| [langchain](observations/langchain.json) | `api.openai.com` | none | 2 |
+| [langgraph](observations/langgraph.json) | `api.openai.com` | none | 2 |
+| [litellm](observations/litellm.json) | `api.openai.com` | `raw.githubusercontent.com` | 3 |
+| [llamaindex](observations/llamaindex.json) | `api.openai.com` | none | 2 |
+| [llm](observations/llm.json) | `api.openai.com` | none | 3 |
+| [mem0](observations/mem0.json) | `api.openai.com` | `us.i.posthog.com` | 2 |
+| [openai-agents-sdk](observations/openai-agents-sdk.json) | `api.openai.com` | none | 3 |
+| [openai-codex-cli](observations/openai-codex-cli.json) | `chatgpt.com`, `api.openai.com` | `github.com` | 3 |
+| [opencode](observations/opencode.json) | `api.anthropic.com` | `models.opencode.ai`, `registry.npmjs.org` | 3 |
+| [pi](observations/pi.json) | `api.anthropic.com` | none | 3 |
+| [promptfoo](observations/promptfoo.json) | `api.openai.com` | `a.promptfoo.app`, `api.promptfoo.dev`, `r.promptfoo.app` | 3 |
+| [pydanticai](observations/pydanticai.json) | `api.anthropic.com` | none | 3 |
+| [qwen-code](observations/qwen-code.json) | `api.openai.com` | `models.dev`; unread: `gb4w8c3ygj-default-sea.rum.aliyuncs.com` | 3 |
+| [shellgpt-sgpt](observations/shellgpt-sgpt.json) | `api.openai.com` | none | 2 |
+| [smolagents](observations/smolagents.json) | `api.openai.com` | none | 3 |
+| [summarize](observations/summarize.json) | `api.openai.com` | `example.com` | 2 |
 
 Each file in [`observations/`](observations) has the command, the version, the endpoints, and a history of earlier runs. Where a non-provider host has a description, [`host-notes.json`](host-notes.json) says where it was read: a file in the tool's repository, its documentation, or `path` when the request path itself says it.
 
