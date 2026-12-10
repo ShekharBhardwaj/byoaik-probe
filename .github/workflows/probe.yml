@@ -3,6 +3,9 @@ name: Probe
 # Runs listed tools with a made-up key behind an intercepting proxy and records
 # where the key is sent. Started by hand, or monthly for every recipe.
 #
+# The second monthly run repeats the tools that have a usage-data off switch,
+# with that switch set. The two never overlap: they share a concurrency group.
+#
 # Each tool gets its own throwaway runner. The probe jobs run other people's
 # software, so they hold no secrets and cannot write to this repository. A
 # separate job, which runs none of it, files the results.
@@ -20,9 +23,13 @@ on:
         default: false
   schedule:
     - cron: "0 5 1 * *" # the 1st of each month, 05:00 UTC
+    - cron: "0 7 1 * *" # two hours later, the same day: the off-switch runs
 
 permissions:
   contents: read
+
+env:
+  OFF_SWITCH: ${{ (inputs.off_switch || github.event.schedule == '0 7 1 * *') && 'true' || 'false' }}
 
 concurrency:
   group: probe
@@ -38,7 +45,7 @@ jobs:
       - id: list
         env:
           ONLY: ${{ inputs.slugs }}
-          OFF: ${{ inputs.off_switch }}
+          OFF: ${{ env.OFF_SWITCH }}
         run: |
           node -e "const all=require('./recipes.json').recipes.filter(r=>process.env.OFF!=='true'||r.off_switch).map(r=>r.slug);const only=(process.env.ONLY||'').split(/\s+/).filter(Boolean);console.log('slugs='+JSON.stringify(only.length?all.filter(s=>only.includes(s)):all))" >> "$GITHUB_OUTPUT"
 
@@ -61,7 +68,7 @@ jobs:
         run: pipx install mitmproxy
       - name: Probe ${{ matrix.slug }}
         env:
-          PROBE_OFF_SWITCH: ${{ inputs.off_switch && '1' || '' }}
+          PROBE_OFF_SWITCH: ${{ env.OFF_SWITCH == 'true' && '1' || '' }}
         run: bash probe/probe.sh "${{ matrix.slug }}"
       - uses: actions/upload-artifact@v4
         if: always()
