@@ -62,7 +62,7 @@
   ],
   "unread_hosts": [],
   "refused": [],
-  "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/48642875872",
+  "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/48643649879",
   "results": [
     {
       "host": "a.promptfoo.app",
@@ -78,6 +78,29 @@
       "ran_at": "2026-12-10",
       "version": "0.127.0",
       "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/48642875872",
+      "key_hosts": [
+        "api.openai.com"
+      ],
+      "other_hosts": [
+        "api.promptfoo.dev",
+        "r.promptfoo.app"
+      ],
+      "unread_hosts": [],
+      "results": [
+        {
+          "host": "a.promptfoo.app",
+          "still_contacted": false
+        },
+        {
+          "host": "r.promptfoo.app",
+          "still_contacted": true
+        }
+      ]
+    },
+    {
+      "ran_at": "2026-12-10",
+      "version": "0.127.0",
+      "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/48643649879",
       "key_hosts": [
         "api.openai.com"
       ],

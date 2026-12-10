@@ -73,7 +73,7 @@
   ],
   "unread_hosts": [],
   "refused": [],
-  "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/48642875872",
+  "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/48643649879",
   "results": [
     {
       "host": "data.charm.land",
@@ -85,6 +85,26 @@
       "ran_at": "2026-12-10",
       "version": "crush version v1.0.0",
       "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/48642875872",
+      "key_hosts": [
+        "api.anthropic.com"
+      ],
+      "other_hosts": [
+        "api.github.com",
+        "catwalk.charm.land",
+        "hyper.charm.land"
+      ],
+      "unread_hosts": [],
+      "results": [
+        {
+          "host": "data.charm.land",
+          "still_contacted": false
+        }
+      ]
+    },
+    {
+      "ran_at": "2026-12-10",
+      "version": "crush version v1.0.0",
+      "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/48643649879",
       "key_hosts": [
         "api.anthropic.com"
       ],

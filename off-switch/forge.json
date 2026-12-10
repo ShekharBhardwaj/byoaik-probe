@@ -31,6 +31,22 @@
           "with_key": true
         }
       ]
+    },
+    {
+      "host": "api.forgecode.dev",
+      "requests": 1,
+      "key_in": [
+        "header authorization"
+      ],
+      "statuses": [],
+      "paths": [
+        {
+          "path": "GET /auth/user",
+          "with_key": true
+        }
+      ],
+      "what": "Forge's own service, asked for the signed-in user with the provider key as the bearer token",
+      "what_source": "https://github.com/antinomyhq/forge/blob/v2.13.21/crates/forge_api/src/forge_api.rs"
     }
   ],
   "other_hosts": [],
@@ -42,7 +58,7 @@
     }
   ],
   "refused": [],
-  "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/48642875872",
+  "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/48643649879",
   "results": [
     {
       "host": "us.i.posthog.com",
@@ -56,6 +72,25 @@
       "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/48642875872",
       "key_hosts": [
         "api.anthropic.com"
+      ],
+      "other_hosts": [],
+      "unread_hosts": [
+        "us.i.posthog.com"
+      ],
+      "results": [
+        {
+          "host": "us.i.posthog.com",
+          "still_contacted": true
+        }
+      ]
+    },
+    {
+      "ran_at": "2026-12-10",
+      "version": "forge 2.13.21",
+      "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/48643649879",
+      "key_hosts": [
+        "api.anthropic.com",
+        "api.forgecode.dev"
       ],
       "other_hosts": [],
       "unread_hosts": [

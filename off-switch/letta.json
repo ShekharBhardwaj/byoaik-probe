@@ -49,7 +49,7 @@
   ],
   "unread_hosts": [],
   "refused": [],
-  "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/48642875872",
+  "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/48643649879",
   "results": [
     {
       "host": "api.letta.com",
@@ -62,6 +62,25 @@
       "ran_at": "2026-12-10",
       "version": "0.34.98 (Letta Code)",
       "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/48642875872",
+      "key_hosts": [
+        "api.openai.com"
+      ],
+      "other_hosts": [
+        "registry.npmjs.org"
+      ],
+      "unread_hosts": [],
+      "results": [
+        {
+          "host": "api.letta.com",
+          "path": "/v1/metadata/telemetry",
+          "still_contacted": false
+        }
+      ]
+    },
+    {
+      "ran_at": "2026-12-10",
+      "version": "0.34.98 (Letta Code)",
+      "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/48643649879",
       "key_hosts": [
         "api.openai.com"
       ],

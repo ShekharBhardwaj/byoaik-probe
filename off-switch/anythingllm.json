@@ -61,7 +61,7 @@
   ],
   "unread_hosts": [],
   "refused": [],
-  "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/48642875872",
+  "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/48643649879",
   "results": [
     {
       "host": "app.posthog.com",
@@ -73,6 +73,25 @@
       "ran_at": "2026-12-10",
       "version": "image mintplexlabs/anythingllm (digest 51748bbe95d9)",
       "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/48642875872",
+      "key_hosts": [
+        "api.openai.com"
+      ],
+      "other_hosts": [
+        "models.dev",
+        "raw.githubusercontent.com"
+      ],
+      "unread_hosts": [],
+      "results": [
+        {
+          "host": "app.posthog.com",
+          "still_contacted": false
+        }
+      ]
+    },
+    {
+      "ran_at": "2026-12-10",
+      "version": "image mintplexlabs/anythingllm (digest 51748bbe95d9)",
+      "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/48643649879",
       "key_hosts": [
         "api.openai.com"
       ],
