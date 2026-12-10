@@ -33,8 +33,11 @@ for (const l of fs.existsSync(refusedFile) ? fs.readFileSync(refusedFile, "utf8"
   refused.set(key, (refused.get(key) ?? 0) + 1);
 }
 
+const off = process.env.PROBE_OFF_SWITCH === "1" ? recipe.off_switch : null;
+
 console.log(JSON.stringify({
   slug,
+  ...(off ? { off_switch: { setting: off.setting ?? Object.entries(off.env ?? {}).map(([k, v]) => `${k}=${v}`).join(" "), stops: off.stops, partial: off.partial === true, says: off.says, source: off.source } } : {}),
   ran_at: new Date().toISOString().slice(0, 10),
   version: version || null,
   command: recipe.run,

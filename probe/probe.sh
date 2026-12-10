@@ -18,6 +18,14 @@ HERE="$(cd "$(dirname "$0")" && pwd)"
 OUT="$PWD/runtime-out"; mkdir -p "$OUT"
 recipe() { node -e "const r=require('$HERE/../recipes.json').recipes.find(r=>r.slug===process.argv[1]);if(!r)process.exit(2);const v=r[process.argv[2]];process.stdout.write(v===undefined?'':typeof v==='string'?v:JSON.stringify(v))" "$SLUG" "$1"; }
 INSTALL="$(recipe install)"; RUN="$(recipe run)"; VERSION_CMD="$(recipe version)"; KEY_ENV="$(recipe key_env)"; KEY_SHAPE="$(recipe key_shape)"; EXTRA_ENV="$(recipe env)"; SCRIPT="$(recipe script)"; LIMIT="$(recipe timeout)"; LIMIT="${LIMIT:-150}"; DOCKER="$(recipe docker)"
+# With PROBE_OFF_SWITCH=1 the run is repeated with the project's own setting for
+# turning usage data off (the recipe's off_switch), to see whether it does.
+OFF_ENV=""; OFF_BEFORE=""
+if [ "${PROBE_OFF_SWITCH:-}" = "1" ]; then
+  OFF="$(recipe off_switch)"; [ -n "$OFF" ] || { echo "no off_switch in the recipe for $SLUG"; exit 2; }
+  OFF_ENV="$(node -e "const o=JSON.parse(process.argv[1]);for(const [k,v] of Object.entries(o.env||{}))console.log(k+'='+v)" "$OFF")"
+  OFF_BEFORE="$(node -e "process.stdout.write(JSON.parse(process.argv[1]).before||'')" "$OFF")"
+fi
 
 rand() { head -c 64 /dev/urandom | base64 | tr -dc 'A-Za-z0-9' | head -c "$1"; }
 case "$KEY_SHAPE" in
@@ -93,11 +101,13 @@ if [ -n "$SCRIPT" ] && [ "$DOCKER" = "true" ]; then cp "$HERE/../$SCRIPT" "$HOME
 elif [ -n "$SCRIPT" ]; then sudo install -o probe -m 0644 "$HERE/../$SCRIPT" "/home/probe/work/$(basename "$SCRIPT")"; fi
 ENV_ARGS=("$KEY_ENV=$KEY" "SSL_CERT_FILE=$CA" "REQUESTS_CA_BUNDLE=$CA" "CURL_CA_BUNDLE=$CA" "NODE_EXTRA_CA_CERTS=$CA" "TERM=dumb")
 if [ -n "$EXTRA_ENV" ]; then while IFS= read -r kv; do ENV_ARGS+=("$kv"); done < <(node -e "for(const [k,v] of Object.entries(JSON.parse(process.argv[1])))console.log(k+'='+v)" "$EXTRA_ENV"); fi
+OFF_ARGS=(); if [ -n "$OFF_ENV" ]; then while IFS= read -r kv; do OFF_ARGS+=("$kv"); ENV_ARGS+=("$kv"); done <<< "$OFF_ENV"; echo "off switch: $OFF_ENV"; fi
+[ -z "$OFF_BEFORE" ] || echo "off switch: $OFF_BEFORE"
 set +e
 if [ "$DOCKER" = "true" ]; then
-  (cd "$HOME/work" && env "$KEY_ENV=$KEY" PROBE_NET=probe-net PROBE_CA="$CA" timeout "$LIMIT" bash -c "$RUN") < /dev/null > run.log 2>&1
+  (cd "$HOME/work" && env "$KEY_ENV=$KEY" "${OFF_ARGS[@]}" PROBE_NET=probe-net PROBE_CA="$CA" timeout "$LIMIT" bash -c "$RUN") < /dev/null > run.log 2>&1
 else
-sudo -u probe -H env -i HOME=/home/probe USER=probe LOGNAME=probe LANG=C.UTF-8 PATH="$PROBE_PATH" "${ENV_ARGS[@]}" bash -c "cd ~/work && timeout $LIMIT $RUN" < /dev/null > run.log 2>&1
+sudo -u probe -H env -i HOME=/home/probe USER=probe LOGNAME=probe LANG=C.UTF-8 PATH="$PROBE_PATH" "${ENV_ARGS[@]}" bash -c "cd ~/work && ${OFF_BEFORE:+$OFF_BEFORE && }timeout $LIMIT $RUN" < /dev/null > run.log 2>&1
 fi
 EXIT=$?
 set -e

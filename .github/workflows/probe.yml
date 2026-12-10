@@ -13,6 +13,11 @@ on:
         description: "Space-separated slugs to probe (blank for every recipe)"
         required: false
         default: ""
+      off_switch:
+        description: "Run with each tool's usage-data off switch set (only tools that have one)"
+        type: boolean
+        required: false
+        default: false
   schedule:
     - cron: "0 5 1 * *" # the 1st of each month, 05:00 UTC
 
@@ -33,8 +38,9 @@ jobs:
       - id: list
         env:
           ONLY: ${{ inputs.slugs }}
+          OFF: ${{ inputs.off_switch }}
         run: |
-          node -e "const all=require('./recipes.json').recipes.map(r=>r.slug);const only=(process.env.ONLY||'').split(/\s+/).filter(Boolean);console.log('slugs='+JSON.stringify(only.length?all.filter(s=>only.includes(s)):all))" >> "$GITHUB_OUTPUT"
+          node -e "const all=require('./recipes.json').recipes.filter(r=>process.env.OFF!=='true'||r.off_switch).map(r=>r.slug);const only=(process.env.ONLY||'').split(/\s+/).filter(Boolean);console.log('slugs='+JSON.stringify(only.length?all.filter(s=>only.includes(s)):all))" >> "$GITHUB_OUTPUT"
 
   probe:
     needs: plan
@@ -54,6 +60,8 @@ jobs:
       - name: Install mitmproxy
         run: pipx install mitmproxy
       - name: Probe ${{ matrix.slug }}
+        env:
+          PROBE_OFF_SWITCH: ${{ inputs.off_switch && '1' || '' }}
         run: bash probe/probe.sh "${{ matrix.slug }}"
       - uses: actions/upload-artifact@v4
         if: always()
@@ -81,7 +89,7 @@ jobs:
           rm -rf incoming
           git config user.name "byoaik-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add observations
+          git add observations off-switch 2>/dev/null || git add observations
           if git diff --cached --quiet; then
             echo "No change."
           else

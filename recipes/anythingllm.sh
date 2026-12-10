@@ -4,11 +4,14 @@
 # provider and save the key, create a workspace, send one chat message.
 # $PROBE_NET is the watched Docker network and $PROBE_CA the certificate bundle
 # a container needs in order to be read by the probe.
+# When the probe is testing the off switch, DISABLE_TELEMETRY is set and is
+# handed to the container, as the project's README describes.
 set -u
 S="$HOME/anythingllm"; mkdir -p "$S"; touch "$S/.env"; chmod -R 777 "$S"
 docker run -d --name anythingllm --network "$PROBE_NET" -p 127.0.0.1:3001:3001 \
   -v "$S:/app/server/storage" -v "$S/.env:/app/server/.env" -e STORAGE_DIR=/app/server/storage \
   -v "$PROBE_CA:/probe-ca.crt:ro" -e NODE_EXTRA_CA_CERTS=/probe-ca.crt -e SSL_CERT_FILE=/probe-ca.crt \
+  ${DISABLE_TELEMETRY:+-e DISABLE_TELEMETRY="$DISABLE_TELEMETRY"} \
   mintplexlabs/anythingllm > /dev/null
 B=http://127.0.0.1:3001/api
 for _ in $(seq 1 90); do curl -sf -o /dev/null "$B/ping" && break; sleep 2; done

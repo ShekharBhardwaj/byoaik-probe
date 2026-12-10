@@ -11,6 +11,8 @@ import { fileURLToPath } from "node:url";
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const OUT = path.join(root, "observations");
+// Runs made with a tool's off switch set are kept apart, in off-switch/.
+const OFF = path.join(root, "off-switch");
 const NOTES = JSON.parse(fs.readFileSync(path.join(root, "host-notes.json"), "utf8"));
 const RECIPES = new Set(JSON.parse(fs.readFileSync(path.join(root, "recipes.json"), "utf8")).recipes.map((r) => r.slug));
 const HOST = /^[a-z0-9.-]{1,253}$/i;
@@ -32,6 +34,24 @@ const noted = (slug) => (h) => {
   return note ? { ...entry, what: note.what, what_source: note.source } : entry;
 };
 
+// For each host the setting is meant to silence: was it contacted anyway?
+// "host /path" narrows that to one endpoint on a host used for other things too.
+function fileOff(o) {
+  fs.mkdirSync(OFF, { recursive: true });
+  const seen = [...o.key_hosts, ...o.other_hosts, ...o.unread_hosts.map((h) => ({ host: h, paths: [] }))];
+  const results = o.off_switch.stops.map((stop) => {
+    const [host, prefix] = stop.split(" ");
+    const hit = seen.find((h) => h.host === host && (!prefix || h.paths.some((p) => p.path.split(" ")[1].startsWith(prefix))));
+    return { host, ...(prefix ? { path: prefix } : {}), still_contacted: Boolean(hit) };
+  });
+  const file = path.join(OFF, `${o.slug}.json`);
+  const prev = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, "utf8")) : null;
+  const history = [...(prev?.history ?? []), { ...summary(o), results }].slice(-12);
+  const record = { ...o, results, key_hosts: o.key_hosts.map(noted(o.slug)), other_hosts: o.other_hosts.map(noted(o.slug)), unread_hosts: o.unread_hosts.map(noted(o.slug)), history };
+  fs.writeFileSync(file, JSON.stringify(record, null, 2) + "\n");
+  console.log(`filed off-switch run for ${o.slug}: ${results.map((r) => `${r.host} ${r.still_contacted ? "still contacted" : "not contacted"}`).join(", ")}`);
+}
+
 const dir = process.argv[2];
 if (!dir) { console.error("usage: node probe/collect.mjs <dir>"); process.exit(1); }
 fs.mkdirSync(OUT, { recursive: true });
@@ -40,6 +60,7 @@ for (const f of fs.readdirSync(dir, { recursive: true }).filter((f) => String(f)
   const o = JSON.parse(fs.readFileSync(path.join(dir, String(f)), "utf8"));
   const why = problem(o);
   if (why) { console.warn(`skip ${o?.slug ?? f}: ${why}`); continue; }
+  if (o.off_switch) { fileOff(o); filed++; continue; }
   const file = path.join(OUT, `${o.slug}.json`);
   const prev = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, "utf8")) : null;
   const history = [...(prev?.history ?? []), summary(o)].slice(-12);

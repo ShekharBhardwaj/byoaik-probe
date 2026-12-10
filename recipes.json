@@ -1,5 +1,5 @@
 {
-  "_about": "One entry per tool the runtime probe runs. install runs with the network open and is not observed; run is the single command observed, with a made-up key in key_env. expect is the host the key should reach; it is recorded next to what was actually seen, never used to pass or fail a run.",
+  "_about": "One entry per tool the runtime probe runs. install runs with the network open and is not observed; run is the single command observed, with a made-up key in key_env. expect is the host the key should reach; it is recorded next to what was actually seen, never used to pass or fail a run. off_switch, where present, is the setting the project gives for turning its usage data off: env is added to the run's environment and before is run first, when the probe is started with off_switch on. stops lists the hosts (optionally with a path) that the setting is meant to silence; the result is filed under off-switch/, never used to pass or fail a run.",
   "recipes": [
     {
       "slug": "llm",
@@ -75,7 +75,16 @@
         "GEMINI_CLI_TRUST_WORKSPACE": "true"
       },
       "key_shape": "google",
-      "expect": "generativelanguage.googleapis.com"
+      "expect": "generativelanguage.googleapis.com",
+      "off_switch": {
+        "before": "mkdir -p ~/.gemini && printf '{\"privacy\":{\"usageStatisticsEnabled\":false}}' > ~/.gemini/settings.json",
+        "setting": "privacy.usageStatisticsEnabled: false in ~/.gemini/settings.json",
+        "stops": [
+          "play.googleapis.com"
+        ],
+        "says": "The project documents the privacy.usageStatisticsEnabled setting, on by default, as what controls usage statistics.",
+        "source": "https://github.com/google-gemini/gemini-cli/blob/HEAD/docs/reference/configuration.md"
+      }
     },
     {
       "slug": "opencode",
@@ -93,7 +102,17 @@
       "run": "crush run 'Say hi'",
       "key_env": "ANTHROPIC_API_KEY",
       "key_shape": "anthropic",
-      "expect": "api.anthropic.com"
+      "expect": "api.anthropic.com",
+      "off_switch": {
+        "env": {
+          "CRUSH_DISABLE_METRICS": "1"
+        },
+        "stops": [
+          "data.charm.land"
+        ],
+        "says": "The project documents CRUSH_DISABLE_METRICS=1 as the way to opt out of metrics.",
+        "source": "https://github.com/charmbracelet/crush/blob/HEAD/docs/advanced/06-metrics.md"
+      }
     },
     {
       "slug": "promptfoo",
@@ -102,7 +121,18 @@
       "run": "promptfoo eval --prompts 'Say hi' --providers openai:gpt-4o-mini --no-cache",
       "key_env": "OPENAI_API_KEY",
       "key_shape": "openai",
-      "expect": "api.openai.com"
+      "expect": "api.openai.com",
+      "off_switch": {
+        "env": {
+          "PROMPTFOO_DISABLE_TELEMETRY": "1"
+        },
+        "stops": [
+          "a.promptfoo.app",
+          "r.promptfoo.app"
+        ],
+        "says": "The project documents PROMPTFOO_DISABLE_TELEMETRY=1 as the way to turn telemetry off.",
+        "source": "https://github.com/promptfoo/promptfoo/blob/HEAD/site/docs/configuration/telemetry.md"
+      }
     },
     {
       "slug": "openai-agents-sdk",
@@ -151,6 +181,16 @@
       "env": {
         "OPENAI_BASE_URL": "https://api.openai.com/v1",
         "OPENAI_MODEL": "gpt-4o-mini"
+      },
+      "off_switch": {
+        "env": {
+          "QWEN_USAGE_STATISTICS_ENABLED": "false"
+        },
+        "stops": [
+          "gb4w8c3ygj-default-sea.rum.aliyuncs.com"
+        ],
+        "says": "The project documents QWEN_USAGE_STATISTICS_ENABLED=false as the way to turn usage statistics off.",
+        "source": "https://github.com/QwenLM/qwen-code/blob/HEAD/docs/users/support/tos-privacy.md"
       }
     },
     {
@@ -218,7 +258,17 @@
       "run": "~/venv/bin/python -c \"from mem0 import Memory; Memory().add('I like tea', user_id='u')\"",
       "key_env": "OPENAI_API_KEY",
       "key_shape": "openai",
-      "expect": "api.openai.com"
+      "expect": "api.openai.com",
+      "off_switch": {
+        "env": {
+          "MEM0_TELEMETRY": "false"
+        },
+        "stops": [
+          "us.i.posthog.com"
+        ],
+        "says": "The source reads MEM0_TELEMETRY and turns telemetry off when it is false.",
+        "source": "https://github.com/mem0ai/mem0/blob/HEAD/mem0/memory/telemetry.py"
+      }
     },
     {
       "slug": "deepeval",
@@ -267,7 +317,17 @@
       "run": "kilo run 'Say hi'",
       "key_env": "ANTHROPIC_API_KEY",
       "key_shape": "anthropic",
-      "expect": "api.anthropic.com"
+      "expect": "api.anthropic.com",
+      "off_switch": {
+        "env": {
+          "KILO_TELEMETRY_LEVEL": "off"
+        },
+        "stops": [
+          "us.i.posthog.com"
+        ],
+        "says": "The project documents KILO_TELEMETRY_LEVEL=off as the way to turn product telemetry off in the CLI.",
+        "source": "https://github.com/Kilo-Org/kilocode/blob/HEAD/packages/kilo-docs/pages/getting-started/settings/product-telemetry.md"
+      }
     },
     {
       "slug": "codewhale",
@@ -276,7 +336,17 @@
       "run": "codewhale exec 'Say hi'",
       "key_env": "ANTHROPIC_API_KEY",
       "key_shape": "anthropic",
-      "expect": "api.anthropic.com"
+      "expect": "api.anthropic.com",
+      "off_switch": {
+        "env": {
+          "CODEWHALE_TELEMETRY": "0"
+        },
+        "stops": [
+          "telemetry.codewhale.net"
+        ],
+        "says": "The project documents CODEWHALE_TELEMETRY=0 as a switch that stops telemetry for the run.",
+        "source": "https://github.com/codewhale-hq/Codewhale/blob/HEAD/docs/TELEMETRY.md"
+      }
     },
     {
       "slug": "summarize",
@@ -305,7 +375,17 @@
       "key_env": "ANTHROPIC_API_KEY",
       "key_shape": "anthropic",
       "expect": "api.anthropic.com",
-      "note": "Cline's default provider is its own service, so the recipe first saves the key for the Anthropic provider with cline auth."
+      "note": "Cline's default provider is its own service, so the recipe first saves the key for the Anthropic provider with cline auth.",
+      "off_switch": {
+        "env": {
+          "CLINE_TELEMETRY_DISABLED": "1"
+        },
+        "stops": [
+          "otel.cline.bot"
+        ],
+        "says": "The project documents CLINE_TELEMETRY_DISABLED=1 as treating telemetry as off.",
+        "source": "https://github.com/cline/cline/blob/HEAD/docs/enterprise-solutions/monitoring/telemetry.mdx"
+      }
     },
     {
       "slug": "forge",
@@ -315,7 +395,18 @@
       "key_env": "ANTHROPIC_API_KEY",
       "key_shape": "anthropic",
       "expect": "api.anthropic.com",
-      "note": "Installed from npm: the installer URL in the project's README returned 404 on the day this was written. The recipe names the provider and model in Forge's config file, because Forge otherwise asks for them in a terminal. Forge does not use the system certificate store, so the config file also names the probe's certificate as a trusted root, with Forge's own root_cert_paths setting."
+      "note": "Installed from npm: the installer URL in the project's README returned 404 on the day this was written. The recipe names the provider and model in Forge's config file, because Forge otherwise asks for them in a terminal. Forge does not use the system certificate store, so the config file also names the probe's certificate as a trusted root, with Forge's own root_cert_paths setting.",
+      "off_switch": {
+        "env": {
+          "FORGE_TRACKER": "false"
+        },
+        "stops": [
+          "us.i.posthog.com"
+        ],
+        "partial": true,
+        "says": "The project documents no switch that turns telemetry off. Its README describes FORGE_TRACKER=false as leaving identifying details out of telemetry events, so the contact is expected to remain.",
+        "source": "https://github.com/tailcallhq/forgecode/blob/HEAD/README.md"
+      }
     },
     {
       "slug": "beeai-framework",
@@ -376,7 +467,17 @@
       "key_env": "OPENAI_API_KEY",
       "key_shape": "openai",
       "expect": "api.openai.com",
-      "note": "A web app, run from its Docker image. The steps are in recipes/anythingllm.sh: save OpenAI as the provider with the key through the app's own API, create a workspace, send one message."
+      "note": "A web app, run from its Docker image. The steps are in recipes/anythingllm.sh: save OpenAI as the provider with the key through the app's own API, create a workspace, send one message.",
+      "off_switch": {
+        "env": {
+          "DISABLE_TELEMETRY": "true"
+        },
+        "stops": [
+          "app.posthog.com"
+        ],
+        "says": "The project documents DISABLE_TELEMETRY=\"true\" in the server or Docker environment as the way to opt out of telemetry.",
+        "source": "https://github.com/Mintplex-Labs/anything-llm/blob/HEAD/README.md"
+      }
     },
     {
       "slug": "librechat",
@@ -439,7 +540,17 @@
       "key_env": "OPENAI_API_KEY",
       "key_shape": "openai",
       "expect": "api.openai.com",
-      "note": "Letta Code, the project's current program, on its local backend (no Letta account), with the key in the environment."
+      "note": "Letta Code, the project's current program, on its local backend (no Letta account), with the key in the environment.",
+      "off_switch": {
+        "env": {
+          "LETTA_CODE_TELEM": "0"
+        },
+        "stops": [
+          "api.letta.com /v1/metadata/telemetry"
+        ],
+        "says": "The source turns telemetry off when LETTA_CODE_TELEM is 0.",
+        "source": "https://github.com/letta-ai/letta-code/blob/HEAD/src/telemetry/index.ts"
+      }
     }
   ]
 }
