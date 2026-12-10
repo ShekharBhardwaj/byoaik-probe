@@ -28,13 +28,10 @@
   "unread_hosts": [
     {
       "host": "us.i.posthog.com"
-    },
-    {
-      "host": "api.forgecode.dev"
     }
   ],
   "refused": [],
-  "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/48446779325",
+  "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/48447605828",
   "history": [
     {
       "ran_at": "2026-12-10",
@@ -59,6 +56,18 @@
       "other_hosts": [],
       "unread_hosts": [
         "api.forgecode.dev",
+        "us.i.posthog.com"
+      ]
+    },
+    {
+      "ran_at": "2026-12-10",
+      "version": "forge 2.13.21",
+      "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/48447605828",
+      "key_hosts": [
+        "api.anthropic.com"
+      ],
+      "other_hosts": [],
+      "unread_hosts": [
         "us.i.posthog.com"
       ]
     }
