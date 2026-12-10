@@ -60,6 +60,7 @@ A run in which the key was never seen going anywhere is not recorded at all. It 
 | [litellm](observations/litellm.json) | `api.openai.com` | `raw.githubusercontent.com` | 3 |
 | [llamaindex](observations/llamaindex.json) | `api.openai.com` | none | 2 |
 | [llm](observations/llm.json) | `api.openai.com` | none | 3 |
+| [lobechat](observations/lobechat.json) | `api.openai.com` | none | 2 |
 | [mem0](observations/mem0.json) | `api.openai.com` | `us.i.posthog.com` | 2 |
 | [open-webui](observations/open-webui.json) | `api.openai.com` | `cas-server.xethub.hf.co`, `huggingface.co`, `us.aws.cdn.hf.co` | 2 |
 | [openai-agents-sdk](observations/openai-agents-sdk.json) | `api.openai.com` | none | 3 |
