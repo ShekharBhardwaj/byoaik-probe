@@ -9,6 +9,8 @@ set -u
 docker run -d --name lobe-postgres --network "$PROBE_NET" -e POSTGRES_PASSWORD=probe-pg-password \
   paradedb/paradedb:latest-pg17 -c shared_preload_libraries=pg_search > /dev/null
 for _ in $(seq 1 60); do docker exec lobe-postgres pg_isready -U postgres -h 127.0.0.1 > /dev/null 2>&1 && break; sleep 2; done
+docker exec lobe-postgres pg_isready -U postgres -h 127.0.0.1 > /dev/null 2>&1 || { echo "database did not start"; docker ps -a --format '{{.Names}} {{.Status}}'; docker logs --tail 40 lobe-postgres 2>&1 | cut -c1-220; exit 1; }
+sleep 5
 JWKS="$(node -e 'const k=require("crypto").generateKeyPairSync("rsa",{modulusLength:2048}).privateKey.export({format:"jwk"});console.log(JSON.stringify({keys:[{...k,use:"sig",kid:"probe",alg:"RS256"}]}))')"
 docker run -d --name lobehub --network "$PROBE_NET" -p 127.0.0.1:3210:3210 \
   -e APP_URL=http://localhost:3210 -e INTERNAL_APP_URL=http://localhost:3210 \
