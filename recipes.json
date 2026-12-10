@@ -311,11 +311,11 @@
       "slug": "forge",
       "install": "npm install -g forgecode",
       "version": "forge --version",
-      "run": "mkdir -p ~/.forge && printf '[session]\\nprovider_id = \"anthropic\"\\nmodel_id = \"claude-sonnet-4-5\"\\n' > ~/.forge/.forge.toml && forge -p 'Say hi'",
+      "run": "mkdir -p ~/.forge && printf '[session]\\nprovider_id = \"anthropic\"\\nmodel_id = \"claude-sonnet-4-5\"\\n\\n[http]\\nroot_cert_paths = [\"/usr/local/share/ca-certificates/byoaik-probe.crt\"]\\n' > ~/.forge/.forge.toml && forge -p 'Say hi'",
       "key_env": "ANTHROPIC_API_KEY",
       "key_shape": "anthropic",
       "expect": "api.anthropic.com",
-      "note": "Installed from npm: the installer URL in the project's README returned 404 on the day this was written. The recipe names the provider and model in Forge's config file, because Forge otherwise asks for them in a terminal."
+      "note": "Installed from npm: the installer URL in the project's README returned 404 on the day this was written. The recipe names the provider and model in Forge's config file, because Forge otherwise asks for them in a terminal. Forge does not use the system certificate store, so the config file also names the probe's certificate as a trusted root, with Forge's own root_cert_paths setting."
     },
     {
       "slug": "beeai-framework",
