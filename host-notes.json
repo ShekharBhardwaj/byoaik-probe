@@ -65,7 +65,8 @@
   "openai-codex-cli": {
     "chatgpt.com": {
       "what": "OpenAI's own host, asked for the Codex model list",
-      "source": "path"
+      "source": "path",
+      "same_provider": true
     },
     "github.com": {
       "what": "fetch of OpenAI's plugins repository",
