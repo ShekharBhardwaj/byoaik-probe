@@ -56,6 +56,7 @@ A run in which the key was never seen going anywhere is not recorded at all. It 
 | [kilo-code](observations/kilo-code.json) | `api.anthropic.com` | `ai-gateway.kilo.ai`, `models.dev`, `us.i.posthog.com` | 2 |
 | [langchain](observations/langchain.json) | `api.openai.com` | none | 2 |
 | [langgraph](observations/langgraph.json) | `api.openai.com` | none | 2 |
+| [letta](observations/letta.json) | `api.openai.com` | `api.letta.com`, `registry.npmjs.org` | 2 |
 | [librechat](observations/librechat.json) | `api.openai.com` | `registry.npmjs.org` | 2 |
 | [litellm](observations/litellm.json) | `api.openai.com` | `raw.githubusercontent.com` | 3 |
 | [llamaindex](observations/llamaindex.json) | `api.openai.com` | none | 2 |
