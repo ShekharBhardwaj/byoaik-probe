@@ -20,11 +20,11 @@
       ],
       "paths": [
         {
-          "path": "GET /workflow/get-template-workflows",
+          "path": "GET /api/v1/account/balance",
           "with_key": true
         },
         {
-          "path": "GET /api/v1/account/balance",
+          "path": "GET /workflow/get-template-workflows",
           "with_key": true
         },
         {
@@ -51,7 +51,9 @@
           "path": "GET /npm",
           "with_key": false
         }
-      ]
+      ],
+      "what": "npm's own update check, made by the npm command that starts the server",
+      "what_source": "path"
     },
     {
       "host": "d3adwkbyhxyrtq.cloudfront.net",
@@ -105,16 +107,70 @@
           "path": "GET /data/186/896941609442/fafa2a9d-f3d4-414c-88d9-532140979903.jpg",
           "with_key": false
         }
-      ]
-    }
-  ],
-  "unread_hosts": [
+      ],
+      "what": "pictures for the page's model gallery, from a CDN",
+      "what_source": "path"
+    },
     {
-      "host": "cdn.muapi.ai"
+      "host": "cdn.muapi.ai",
+      "requests": 123,
+      "paths": [
+        {
+          "path": "GET /models/gemini.png",
+          "with_key": false
+        },
+        {
+          "path": "GET /assets/1786021161819_iOe80bNR.webp",
+          "with_key": false
+        },
+        {
+          "path": "GET /assets/1786021169234_iyVccSAA.webp",
+          "with_key": false
+        },
+        {
+          "path": "GET /assets/1786020452731_mB4m6NFR.webp",
+          "with_key": false
+        },
+        {
+          "path": "GET /assets/1786021154170_Dx9snemT.webp",
+          "with_key": false
+        },
+        {
+          "path": "GET /assets/1786021150882_p9lgz4lY.webp",
+          "with_key": false
+        },
+        {
+          "path": "GET /models/bytedance.png",
+          "with_key": false
+        },
+        {
+          "path": "GET /apps/d9c39378f60e48098f6b6ce657dc18b5.png",
+          "with_key": false
+        },
+        {
+          "path": "GET /data/2/874086171651/Screenshot_2026-04-15_103743.png",
+          "with_key": false
+        },
+        {
+          "path": "GET /apps/4cd1f49d48934d448e7f493f9d5e476e.png",
+          "with_key": false
+        },
+        {
+          "path": "GET /data/2/883345778103/cca8b5bb-25f1-40fe-928e-53dce2c8c928.png",
+          "with_key": false
+        },
+        {
+          "path": "GET /data/2/901343404247/94ac6d86-be4e-4b70-b1e6-96d7e3692604.png",
+          "with_key": false
+        }
+      ],
+      "what": "Muapi's CDN, sample pictures shown on the page",
+      "what_source": "path"
     }
   ],
+  "unread_hosts": [],
   "refused": [],
-  "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/48695776371",
+  "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/48696641100",
   "history": [
     {
       "ran_at": "2026-12-11",
@@ -130,6 +186,20 @@
       "unread_hosts": [
         "cdn.muapi.ai"
       ]
+    },
+    {
+      "ran_at": "2026-12-11",
+      "version": "commit b00e826 (2026-12-10)",
+      "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/48696641100",
+      "key_hosts": [
+        "api.muapi.ai"
+      ],
+      "other_hosts": [
+        "cdn.muapi.ai",
+        "d3adwkbyhxyrtq.cloudfront.net",
+        "registry.npmjs.org"
+      ],
+      "unread_hosts": []
     }
   ]
 }
