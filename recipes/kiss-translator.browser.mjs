@@ -10,7 +10,9 @@ await runExtension("/ext", async (page, id) => {
   await page.getByText("OpenAI", { exact: true }).first().click({ timeout: 10000 });
   const key = page.locator('textarea[name="key"]');
   await key.waitFor({ timeout: 15000 });
-  await key.fill(KEY);
+  // The field shows dots and is read-only until it is clicked, as for a person.
+  await key.click();
+  await page.keyboard.insertText(KEY);
   await page.getByRole("button", { name: "Save", exact: true }).first().click();
   log("typed the key into the OpenAI entry and saved; URL field:", await page.locator('input[name="url"]').inputValue());
   await page.waitForTimeout(2000);
