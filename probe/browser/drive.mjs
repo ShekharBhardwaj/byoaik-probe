@@ -13,7 +13,7 @@ const hide = (s) => String(s).split(KEY).join("<test key>");
 export const log = (...a) => console.log("[browser]", ...a.map(hide));
 
 export async function open(path = "/") {
-  const browser = await chromium.launch({ args: [`--unsafely-treat-insecure-origin-as-secure=${new URL(APP).origin}`, "--disable-quic"] });
+  const browser = await chromium.launch({ args: [`--unsafely-treat-insecure-origin-as-secure=${new URL(APP).origin}`, "--disable-quic", "--ignore-certificate-errors"] });
   const context = await browser.newContext({ ignoreHTTPSErrors: true, viewport: { width: 1280, height: 900 } });
   const page = await context.newPage();
   page.on("pageerror", (e) => log("page error:", String(e).slice(0, 200)));
