@@ -36,42 +36,46 @@ A run in which the key was never seen going anywhere is not recorded at all. It 
 | [agno](observations/agno.json) | `api.openai.com` | none | 3 |
 | [aichat](observations/aichat.json) | `api.openai.com` | none | 2 |
 | [aider](observations/aider.json) | `api.anthropic.com` | `pypi.org`, `raw.githubusercontent.com`, `us.i.posthog.com` (1 of 3 runs) | 3 |
-| [anythingllm](observations/anythingllm.json) | `api.openai.com` | `app.posthog.com`, `models.dev`, `raw.githubusercontent.com` | 3 |
+| [anythingllm](observations/anythingllm.json) | `api.openai.com` | `app.posthog.com`, `models.dev`, `raw.githubusercontent.com` | 4 |
 | [autogen](observations/autogen.json) | `api.openai.com` | none | 2 |
 | [beeai-framework](observations/beeai-framework.json) | `api.openai.com` | none | 2 |
+| [bifrost](observations/bifrost.json) | `api.openai.com` | `getbifrost.ai` | 3 |
 | [bilingual-book-maker](observations/bilingual-book-maker.json) | `api.openai.com` | none | 2 |
-| [cline](observations/cline.json) | `api.anthropic.com` | `data.cline.bot`, `otel.cline.bot`, `registry.npmjs.org` | 2 |
-| [codewhale](observations/codewhale.json) | `api.anthropic.com` | `telemetry.codewhale.net` | 2 |
+| [cline](observations/cline.json) | `api.anthropic.com` | `data.cline.bot` (2 of 3 runs), `otel.cline.bot`, `registry.npmjs.org` | 3 |
+| [codewhale](observations/codewhale.json) | `api.anthropic.com` | `telemetry.codewhale.net` | 3 |
 | [crewai](observations/crewai.json) | `api.openai.com` | none | 3 |
-| [crush](observations/crush.json) | `api.anthropic.com` | `api.github.com`, `catwalk.charm.land`, `data.charm.land`, `hyper.charm.land` | 3 |
+| [crush](observations/crush.json) | `api.anthropic.com` | `api.github.com`, `catwalk.charm.land`, `data.charm.land`, `hyper.charm.land` | 4 |
+| [deep-research](observations/deep-research.json) | `api.openai.com` | none | 2 |
 | [deepeval](observations/deepeval.json) | `api.openai.com` | none | 2 |
 | [dspy](observations/dspy.json) | `api.openai.com` | none | 3 |
 | [fabric](observations/fabric.json) | `api.openai.com` | none | 2 |
-| [forge](observations/forge.json) | `api.anthropic.com`, `api.forgecode.dev` (1 of 3 runs) | none; unread: `api.forgecode.dev` (1 of 3 runs), `us.i.posthog.com` | 3 |
-| [gemini-cli](observations/gemini-cli.json) | `generativelanguage.googleapis.com` | `play.googleapis.com` | 3 |
+| [forge](observations/forge.json) | `api.anthropic.com`, `api.forgecode.dev` (2 of 4 runs) | none; unread: `api.forgecode.dev` (1 of 4 runs), `us.i.posthog.com` | 4 |
+| [gemini-cli](observations/gemini-cli.json) | `generativelanguage.googleapis.com` | `play.googleapis.com` | 4 |
 | [goose](observations/goose.json) | `api.openai.com` | `models.dev` | 3 |
 | [gptme](observations/gptme.json) | `api.openai.com` | `openaipublic.blob.core.windows.net` | 3 |
 | [guidance](observations/guidance.json) | `api.openai.com` | none | 2 |
 | [haystack](observations/haystack.json) | `api.openai.com` | none | 2 |
-| [kilo-code](observations/kilo-code.json) | `api.anthropic.com` | `ai-gateway.kilo.ai`, `models.dev`, `us.i.posthog.com` | 2 |
+| [karakeep](observations/karakeep.json) | `api.openai.com` | `raw.githubusercontent.com` | 2 |
+| [kilo-code](observations/kilo-code.json) | `api.anthropic.com` | `ai-gateway.kilo.ai`, `models.dev`, `us.i.posthog.com` | 3 |
 | [langchain](observations/langchain.json) | `api.openai.com` | none | 2 |
 | [langgraph](observations/langgraph.json) | `api.openai.com` | none | 2 |
-| [letta](observations/letta.json) | `api.openai.com` | `api.letta.com`, `registry.npmjs.org` | 2 |
+| [letta](observations/letta.json) | `api.openai.com` | `api.letta.com`, `registry.npmjs.org` | 3 |
 | [librechat](observations/librechat.json) | `api.openai.com` | `registry.npmjs.org` | 2 |
 | [litellm](observations/litellm.json) | `api.openai.com` | `raw.githubusercontent.com` | 3 |
 | [llamaindex](observations/llamaindex.json) | `api.openai.com` | none | 2 |
 | [llm](observations/llm.json) | `api.openai.com` | none | 3 |
 | [lobechat](observations/lobechat.json) | `api.openai.com` | none | 2 |
-| [mem0](observations/mem0.json) | `api.openai.com` | `us.i.posthog.com` | 2 |
+| [mastra](observations/mastra.json) | `api.openai.com` | none | 2 |
+| [mem0](observations/mem0.json) | `api.openai.com` | `us.i.posthog.com` | 4 |
 | [nextchat](observations/nextchat.json) | `api.openai.com` | none | 2 |
 | [open-webui](observations/open-webui.json) | `api.openai.com` | `cas-server.xethub.hf.co`, `huggingface.co`, `us.aws.cdn.hf.co` | 2 |
 | [openai-agents-sdk](observations/openai-agents-sdk.json) | `api.openai.com` | none | 3 |
 | [openai-codex-cli](observations/openai-codex-cli.json) | `api.openai.com`, `chatgpt.com` | `github.com` | 3 |
 | [opencode](observations/opencode.json) | `api.anthropic.com` | `models.opencode.ai`, `registry.npmjs.org` | 3 |
 | [pi](observations/pi.json) | `api.anthropic.com` | none | 3 |
-| [promptfoo](observations/promptfoo.json) | `api.openai.com` | `a.promptfoo.app`, `api.promptfoo.dev`, `r.promptfoo.app` | 3 |
+| [promptfoo](observations/promptfoo.json) | `api.openai.com` | `a.promptfoo.app`, `api.promptfoo.dev`, `r.promptfoo.app` | 4 |
 | [pydanticai](observations/pydanticai.json) | `api.anthropic.com` | none | 3 |
-| [qwen-code](observations/qwen-code.json) | `api.openai.com` | `models.dev`; unread: `gb4w8c3ygj-default-sea.rum.aliyuncs.com` | 3 |
+| [qwen-code](observations/qwen-code.json) | `api.openai.com` | `models.dev`; unread: `gb4w8c3ygj-default-sea.rum.aliyuncs.com` | 4 |
 | [shellgpt-sgpt](observations/shellgpt-sgpt.json) | `api.openai.com` | none | 2 |
 | [sillytavern](observations/sillytavern.json) | `api.openai.com` | `registry.npmjs.org` | 2 |
 | [smolagents](observations/smolagents.json) | `api.openai.com` | none | 3 |
