@@ -16,7 +16,7 @@ This repository answers that by running the tool and watching. It is the runtime
 The provider answers 401, which is fine. What is observed is where the key goes, not what comes back.
 
 
-Some web apps are opened in a real browser. The browser is Playwright's Chromium (`probe/browser`), run in a container on the same watched network as the app, so what the page itself loads is recorded too. A recipe's `browser` file holds the steps: where the key is typed, what is clicked. The browser accepts the probe's certificate and has QUIC turned off; nothing else about it is changed.
+Some web apps are opened in a real browser. The browser is Playwright's Chromium (`probe/browser`), run in a container on the same watched network as the app, so what the page itself loads is recorded too. A recipe's `browser` file holds the steps: where the key is typed, what is clicked. The browser accepts the probe's certificate and has QUIC turned off; nothing else about it is changed. A browser extension is tested the same way: its unpacked build is loaded into that browser and the steps are done on the extension's own settings page.
 
 ## What an observation is, and is not
 
@@ -60,6 +60,7 @@ A run in which the key was never seen going anywhere is not recorded at all. It 
 | [haystack](observations/haystack.json) | `api.openai.com` | none | 2 |
 | [karakeep](observations/karakeep.json) | `api.openai.com` | `raw.githubusercontent.com` | 2 |
 | [kilo-code](observations/kilo-code.json) | `api.anthropic.com` | `ai-gateway.kilo.ai`, `models.dev`, `us.i.posthog.com` | 3 |
+| [kiss-translator](observations/kiss-translator.json) (in a browser) | `api.openai.com` | `fishjar.github.io`, `kiss-translator.rayjar.com` | 2 |
 | [langchain](observations/langchain.json) | `api.openai.com` | none | 2 |
 | [langgraph](observations/langgraph.json) | `api.openai.com` | none | 2 |
 | [letta](observations/letta.json) | `api.openai.com` | `api.letta.com`, `registry.npmjs.org` | 3 |
