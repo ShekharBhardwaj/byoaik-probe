@@ -34,7 +34,9 @@
           "path": "GET /gtag/js",
           "with_key": false
         }
-      ]
+      ],
+      "what": "Google Analytics, loaded by the page with the project's own measurement id unless the server sets GA_ID to another",
+      "what_source": "https://github.com/ChatGPTNextWeb/NextChat/blob/HEAD/app/config/server.ts"
     },
     {
       "host": "fonts.googleapis.com",
@@ -44,7 +46,9 @@
           "path": "GET /css2",
           "with_key": false
         }
-      ]
+      ],
+      "what": "Google Fonts, for the page's typeface",
+      "what_source": "path"
     },
     {
       "host": "www.google-analytics.com",
@@ -54,17 +58,33 @@
           "path": "POST /g/collect",
           "with_key": false
         }
-      ]
+      ],
+      "what": "Google Analytics, loaded by the page with the project's own measurement id unless the server sets GA_ID to another",
+      "what_source": "https://github.com/ChatGPTNextWeb/NextChat/blob/HEAD/app/config/server.ts"
+    },
+    {
+      "host": "fastly.jsdelivr.net",
+      "requests": 1,
+      "paths": [
+        {
+          "path": "GET /npm/emoji-datasource-apple/img/apple/64/1f603.png",
+          "with_key": false
+        }
+      ],
+      "what": "an emoji image from the jsDelivr CDN",
+      "what_source": "path"
     },
     {
       "host": "fonts.gstatic.com",
-      "requests": 2,
+      "requests": 1,
       "paths": [
         {
           "path": "GET /s/notosans/v42/o-0bIpQlx3QUlC5A4PNB6Ryti20_6n1iPHjc5a7duw.woff2",
           "with_key": false
         }
-      ]
+      ],
+      "what": "Google Fonts, for the page's typeface",
+      "what_source": "path"
     },
     {
       "host": "api.github.com",
@@ -78,27 +98,36 @@
           "path": "GET /repositories/612344730/tags",
           "with_key": false
         }
-      ]
-    },
-    {
-      "host": "fastly.jsdelivr.net",
-      "requests": 1,
-      "paths": [
-        {
-          "path": "GET /npm/emoji-datasource-apple/img/apple/64/1f603.png",
-          "with_key": false
-        }
-      ]
+      ],
+      "what": "check for a newer version",
+      "what_source": "path"
     }
   ],
   "unread_hosts": [],
   "refused": [],
-  "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/48694214499",
+  "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/48694557684",
   "history": [
     {
       "ran_at": "2026-12-11",
       "version": "v2.16.1",
       "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/48694214499",
+      "key_hosts": [
+        "api.openai.com"
+      ],
+      "other_hosts": [
+        "api.github.com",
+        "fastly.jsdelivr.net",
+        "fonts.googleapis.com",
+        "fonts.gstatic.com",
+        "www.google-analytics.com",
+        "www.googletagmanager.com"
+      ],
+      "unread_hosts": []
+    },
+    {
+      "ran_at": "2026-12-11",
+      "version": "v2.16.1",
+      "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/48694557684",
       "key_hosts": [
         "api.openai.com"
       ],
