@@ -20,8 +20,8 @@ B=http://127.0.0.1:3000
 for _ in $(seq 1 90); do curl -sf -o /dev/null -m 5 "$B/api/health" && break; sleep 2; done
 curl -sS -o /dev/null -w "server: %{http_code}\n" -m 5 "$B/api/health" || { docker logs --tail 40 karakeep; exit 1; }
 PW="$(openssl rand -hex 12)"
-curl -sS -m 20 -o /dev/null -w "create account: %{http_code}\n" "$B/api/trpc/users.create" -H 'Content-Type: application/json' -H "Origin: $B" \
-  -d "{\"json\":{\"name\":\"probe\",\"email\":\"probe@example.com\",\"password\":\"$PW\",\"confirmPassword\":\"$PW\"}}"
+curl -sS -m 20 -o /dev/null -w "create account: %{http_code}\n" "$B/api/auth/sign-up/email" -H 'Content-Type: application/json' -H "Origin: $B" \
+  -d "{\"name\":\"probe\",\"email\":\"probe@example.com\",\"password\":\"$PW\"}"
 TOKEN="$(curl -sS -m 20 "$B/api/trpc/apiKeys.exchange" -H 'Content-Type: application/json' -H "Origin: $B" \
   -d "{\"json\":{\"keyName\":\"probe\",\"email\":\"probe@example.com\",\"password\":\"$PW\"}}" | python3 -c 'import json,sys; print(json.load(sys.stdin)["result"]["data"]["json"]["key"])' 2>/dev/null)"
 echo "api key: $([ -n "$TOKEN" ] && echo ok || echo none)"
