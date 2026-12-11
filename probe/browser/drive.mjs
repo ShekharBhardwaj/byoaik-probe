@@ -66,6 +66,11 @@ export async function runExtension(dir, steps) {
     log("extension loaded, id", id);
     const page = await context.newPage();
     page.on("pageerror", (e) => log("page error:", String(e).slice(0, 200)));
+    // With PROBE_DEBUG set, the extension's own console is copied to the run log.
+    if (process.env.PROBE_DEBUG) {
+      page.on("console", (m) => log("console:", m.type(), m.text().slice(0, 300)));
+      if (worker.on) worker.on("console", (m) => log("worker console:", m.type(), m.text().slice(0, 300)));
+    }
     try {
       await steps(page, id, context);
     } catch (e) {

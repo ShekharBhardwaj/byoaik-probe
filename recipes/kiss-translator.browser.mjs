@@ -26,5 +26,9 @@ await runExtension("/ext", async (page, id) => {
   log("pressed Quick translation test");
   await page.waitForTimeout(12000);
   await tail("after quick test:");
+  await page.getByRole("button", { name: "Run test" }).first().click();
+  await page.waitForTimeout(10000);
+  await tail("after run test:");
+  log("alerts:", JSON.stringify(await page.evaluate(() => [...document.querySelectorAll("[role=alert], .MuiSnackbar-root, .MuiAlert-root")].map((e) => e.innerText.slice(0, 200)))));
   log("buttons now:", JSON.stringify(await page.evaluate(() => [...document.querySelectorAll("button")].map((e) => (e.innerText || "").trim().slice(0, 30)).filter(Boolean).slice(-14))));
 });
