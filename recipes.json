@@ -557,6 +557,55 @@
         "says": "The source turns telemetry off when LETTA_CODE_TELEM is 0.",
         "source": "https://github.com/letta-ai/letta-code/blob/HEAD/src/telemetry/index.ts"
       }
+    },
+    {
+      "slug": "deep-research",
+      "docker": true,
+      "install": "docker pull -q xiangfa/deep-research && docker pull -q curlimages/curl:latest",
+      "version": "docker image inspect xiangfa/deep-research --format 'image {{index .RepoDigests 0}}' | sed 's/@sha256:\\(.\\{12\\}\\).*/ (digest \\1)/'",
+      "script": "recipes/deep-research.sh",
+      "run": "bash deep-research.sh",
+      "timeout": 300,
+      "key_env": "OPENAI_API_KEY",
+      "key_shape": "openai",
+      "expect": "api.openai.com",
+      "note": "A web app, run from its Docker image with the key in the server's environment. The steps are in recipes/deep-research.sh: ask for one report through the app's own /api/sse endpoint. The mode where the browser calls the provider itself is not covered."
+    },
+    {
+      "slug": "bifrost",
+      "docker": true,
+      "install": "docker pull -q maximhq/bifrost && docker pull -q curlimages/curl:latest",
+      "version": "docker image inspect maximhq/bifrost --format 'image {{index .RepoDigests 0}}' | sed 's/@sha256:\\(.\\{12\\}\\).*/ (digest \\1)/'",
+      "script": "recipes/bifrost.sh",
+      "run": "bash bifrost.sh",
+      "timeout": 300,
+      "key_env": "OPENAI_API_KEY",
+      "key_shape": "openai",
+      "expect": "api.openai.com",
+      "note": "A gateway, run from its Docker image with the key in its environment. The steps are in recipes/bifrost.sh: add OpenAI as a provider through the gateway's API, send one chat request through it."
+    },
+    {
+      "slug": "karakeep",
+      "docker": true,
+      "install": "docker pull -q ghcr.io/karakeep-app/karakeep:release && docker pull -q getmeili/meilisearch:v1.55.0 && docker pull -q curlimages/curl:latest",
+      "version": "docker image inspect ghcr.io/karakeep-app/karakeep:release --format 'image {{index .RepoDigests 0}}' | sed 's/@sha256:\\(.\\{12\\}\\).*/ (digest \\1)/'",
+      "script": "recipes/karakeep.sh",
+      "run": "bash karakeep.sh",
+      "timeout": 420,
+      "key_env": "OPENAI_API_KEY",
+      "key_shape": "openai",
+      "expect": "api.openai.com",
+      "note": "A web app, run from its Docker image with the key in the server's environment. The steps are in recipes/karakeep.sh: create an account, save one text note, which the app then asks the model to tag. Its browser container is left out."
+    },
+    {
+      "slug": "mastra",
+      "install": "npm init -y > /dev/null && npm install --silent @mastra/core",
+      "version": "node -p \"require('@mastra/core/package.json').version\"",
+      "run": "node --input-type=module -e \"import { Agent } from '@mastra/core/agent'; const a = new Agent({ id: 'probe', name: 'probe', instructions: 'Be brief.', model: 'openai/gpt-4o-mini' }); console.log((await a.generate('Say hi')).text)\"",
+      "key_env": "OPENAI_API_KEY",
+      "key_shape": "openai",
+      "expect": "api.openai.com",
+      "note": "The library, with one agent and one message. The mastra command-line tool and its dev server are not run."
     }
   ]
 }
