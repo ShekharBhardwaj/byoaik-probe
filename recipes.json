@@ -607,6 +607,20 @@
       "key_shape": "openai",
       "expect": "api.openai.com",
       "note": "The library, with one agent and one message. The mastra command-line tool and its dev server are not run."
+    },
+    {
+      "slug": "open-generative-ai",
+      "docker": true,
+      "browser": "recipes/open-generative-ai.browser.mjs",
+      "install": "git clone -q --depth 1 --recurse-submodules --shallow-submodules https://github.com/Anil-matcha/Open-Generative-AI.git oga-src && docker build -q -t open-generative-ai oga-src > /dev/null && docker pull -q curlimages/curl:latest",
+      "version": "git -C oga-src log -1 --format='commit %h (%cs)'",
+      "script": "recipes/open-generative-ai.sh",
+      "run": "bash open-generative-ai.sh",
+      "timeout": 300,
+      "key_env": "MUAPI_API_KEY",
+      "key_shape": "openai",
+      "expect": "api.muapi.ai",
+      "note": "A web app, built from its repository with the project's own Dockerfile and opened in a browser. Its key is a Muapi key. The steps are in recipes/open-generative-ai.sh and recipes/open-generative-ai.browser.mjs."
     }
   ]
 }
