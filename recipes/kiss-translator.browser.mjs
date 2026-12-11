@@ -1,15 +1,23 @@
 // KISS Translator, the Chrome extension, loaded into Chromium: open its
-// settings page, type the key into the OpenAI entry, press its Test button.
-import { runExtension, describe, log, KEY } from "./drive.mjs";
+// settings page at Service configuration, choose OpenAI, type the key into the
+// Key field, save, then press Run test, which asks the service to translate a
+// short text.
+import { runExtension, log, KEY } from "./drive.mjs";
 
 await runExtension("/ext", async (page, id) => {
   await page.goto(`chrome-extension://${id}/options.html#/apis`);
   await page.waitForTimeout(5000);
-  const text = async (label) => log(label, (await page.locator("body").innerText()).replace(/\s+/g, " ").replace(/^.*?Logs and diagnostics About/, "").slice(0, 2500));
-  await text("services page:");
-  log("buttons:", JSON.stringify(await page.evaluate(() => [...document.querySelectorAll("main button, main [role=button], main [role=tab], main a")].map((e) => (e.innerText || e.getAttribute("aria-label") || "").trim().slice(0, 30)).filter(Boolean).slice(0, 120))));
   await page.getByText("OpenAI", { exact: true }).first().click({ timeout: 10000 });
-  await page.waitForTimeout(3000);
-  await text("after clicking OpenAI:");
-  await describe(page, "openai entry");
+  const key = page.locator('textarea[name="key"]');
+  await key.waitFor({ timeout: 15000 });
+  await key.fill(KEY);
+  await page.getByRole("button", { name: "Save", exact: true }).first().click();
+  log("typed the key into the OpenAI entry and saved; URL field:", await page.locator('input[name="url"]').inputValue());
+  await page.waitForTimeout(2000);
+  const sample = page.getByLabel("Test text").first();
+  if (await sample.count()) await sample.fill("Hello, how are you?").catch(() => {});
+  await page.getByRole("button", { name: "Run test" }).first().click();
+  log("pressed Run test");
+  await page.waitForTimeout(15000);
+  log("result:", (await page.locator("body").innerText()).replace(/\s+/g, " ").replace(/^.*Capability test/, "").slice(0, 700));
 });
