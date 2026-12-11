@@ -1,0 +1,104 @@
+{
+  "slug": "karakeep",
+  "ran_at": "2026-12-11",
+  "version": "image ghcr.io/karakeep-app/karakeep (digest b6edd18580d4)",
+  "command": "bash karakeep.sh",
+  "key_env": "OPENAI_API_KEY",
+  "expected_host": "api.openai.com",
+  "exit_code": 0,
+  "key_hosts": [
+    {
+      "host": "api.openai.com",
+      "requests": 8,
+      "key_in": [
+        "header authorization"
+      ],
+      "statuses": [
+        401
+      ],
+      "paths": [
+        {
+          "path": "POST /v1/embeddings",
+          "with_key": true
+        },
+        {
+          "path": "POST /v1/chat/completions",
+          "with_key": true
+        }
+      ]
+    }
+  ],
+  "other_hosts": [
+    {
+      "host": "raw.githubusercontent.com",
+      "requests": 18,
+      "paths": [
+        {
+          "path": "GET /ghostery/adblocker/master/packages/adblocker/assets/easylist/easylist.txt",
+          "with_key": false
+        },
+        {
+          "path": "GET /ghostery/adblocker/master/packages/adblocker/assets/ublock-origin/badware.txt",
+          "with_key": false
+        },
+        {
+          "path": "GET /ghostery/adblocker/master/packages/adblocker/assets/ublock-origin/filters-2021.txt",
+          "with_key": false
+        },
+        {
+          "path": "GET /ghostery/adblocker/master/packages/adblocker/assets/ublock-origin/filters-2020.txt",
+          "with_key": false
+        },
+        {
+          "path": "GET /ghostery/adblocker/master/packages/adblocker/assets/ublock-origin/filters-2022.txt",
+          "with_key": false
+        },
+        {
+          "path": "GET /ghostery/adblocker/master/packages/adblocker/assets/ublock-origin/filters-2023.txt",
+          "with_key": false
+        },
+        {
+          "path": "GET /ghostery/adblocker/master/packages/adblocker/assets/ublock-origin/filters.txt",
+          "with_key": false
+        },
+        {
+          "path": "GET /ghostery/adblocker/master/packages/adblocker/assets/ublock-origin/quick-fixes.txt",
+          "with_key": false
+        },
+        {
+          "path": "GET /ghostery/adblocker/master/packages/adblocker/assets/ublock-origin/filters-2024.txt",
+          "with_key": false
+        },
+        {
+          "path": "GET /ghostery/adblocker/master/packages/adblocker/assets/peter-lowe/serverlist.txt",
+          "with_key": false
+        },
+        {
+          "path": "GET /ghostery/adblocker/master/packages/adblocker/assets/ublock-origin/unbreak.txt",
+          "with_key": false
+        },
+        {
+          "path": "GET /ghostery/adblocker/master/packages/adblocker/assets/ublock-origin/resource-abuse.txt",
+          "with_key": false
+        }
+      ]
+    }
+  ],
+  "unread_hosts": [],
+  "refused": [],
+  "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/48691136324",
+  "history": [
+    {
+      "ran_at": "2026-12-11",
+      "version": "image ghcr.io/karakeep-app/karakeep (digest b6edd18580d4)",
+      "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/48691136324",
+      "key_hosts": [
+        "api.openai.com"
+      ],
+      "other_hosts": [
+        "raw.githubusercontent.com"
+      ],
+      "unread_hosts": []
+    }
+  ]
+}
