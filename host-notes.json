@@ -258,5 +258,19 @@
       "what": "npm's own update check, made by the npm command that starts the server",
       "source": "path"
     }
+  },
+  "kiss-translator": {
+    "fishjar.github.io": {
+      "what": "the project's own site on GitHub Pages, asked for its lists of per-site translation rules",
+      "source": "path"
+    },
+    "kiss-translator.rayjar.com": {
+      "what": "the project's own site, asked for the latest version number",
+      "source": "path"
+    },
+    "cloudflare-ech.com": {
+      "what": "a lookup the browser itself makes for encrypted connections, not the extension",
+      "source": "path"
+    }
   }
 }
