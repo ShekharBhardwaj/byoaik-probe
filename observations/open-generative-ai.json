@@ -24,15 +24,15 @@
           "with_key": true
         },
         {
-          "path": "GET /workflow/get-template-workflows",
-          "with_key": true
-        },
-        {
           "path": "GET /agents/templates/agents",
           "with_key": true
         },
         {
           "path": "GET /app/interests",
+          "with_key": true
+        },
+        {
+          "path": "GET /workflow/get-template-workflows",
           "with_key": true
         },
         {
@@ -68,11 +68,11 @@
           "with_key": false
         },
         {
-          "path": "GET /webassets/videomodels/neta-lumina.avif",
+          "path": "GET /webassets/videomodels/perfect-pony-xl.avif",
           "with_key": false
         },
         {
-          "path": "GET /webassets/videomodels/perfect-pony-xl.avif",
+          "path": "GET /webassets/videomodels/neta-lumina.avif",
           "with_key": false
         },
         {
@@ -120,15 +120,15 @@
           "with_key": false
         },
         {
+          "path": "GET /assets/1786020452731_mB4m6NFR.webp",
+          "with_key": false
+        },
+        {
           "path": "GET /assets/1786021161819_iOe80bNR.webp",
           "with_key": false
         },
         {
           "path": "GET /assets/1786021169234_iyVccSAA.webp",
-          "with_key": false
-        },
-        {
-          "path": "GET /assets/1786020452731_mB4m6NFR.webp",
           "with_key": false
         },
         {
@@ -170,12 +170,26 @@
   ],
   "unread_hosts": [],
   "refused": [],
-  "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/48696641100",
+  "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/48697505621",
   "history": [
     {
       "ran_at": "2026-12-11",
       "version": "commit b00e826 (2026-12-10)",
       "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/48696641100",
+      "key_hosts": [
+        "api.muapi.ai"
+      ],
+      "other_hosts": [
+        "cdn.muapi.ai",
+        "d3adwkbyhxyrtq.cloudfront.net",
+        "registry.npmjs.org"
+      ],
+      "unread_hosts": []
+    },
+    {
+      "ran_at": "2026-12-11",
+      "version": "commit b00e826 (2026-12-10)",
+      "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/48697505621",
       "key_hosts": [
         "api.muapi.ai"
       ],
