@@ -244,5 +244,19 @@
       "what": "an emoji image from the jsDelivr CDN",
       "source": "path"
     }
+  },
+  "open-generative-ai": {
+    "d3adwkbyhxyrtq.cloudfront.net": {
+      "what": "pictures for the page's model gallery, from a CDN",
+      "source": "path"
+    },
+    "cdn.muapi.ai": {
+      "what": "Muapi's CDN, sample pictures shown on the page",
+      "source": "path"
+    },
+    "registry.npmjs.org": {
+      "what": "npm's own update check, made by the npm command that starts the server",
+      "source": "path"
+    }
   }
 }

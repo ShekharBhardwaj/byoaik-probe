@@ -20,8 +20,11 @@ for (const l of lines) {
     h.paths.set(p, (h.paths.get(p) ?? false) || l.keys.length > 0);
     for (const k of l.keys) { h.got_key = true; k.where.forEach((w) => h.key_in.add(w)); }
   } else if (l.t === "response") h.statuses.add(l.status);
-  else if (l.t === "tls_refused" && h.requests === 0) h.read = false;
+  else if (l.t === "tls_refused") h.refusedTls = true;
 }
+// A host counts as unread only if nothing sent to it could be read: a browser
+// drops some connections it opened early without that hiding anything.
+for (const h of hosts.values()) if (h.refusedTls && h.requests === 0) h.read = false;
 const all = [...hosts.values()].map((h) => ({ ...h, key_in: [...h.key_in].sort(), statuses: [...h.statuses].sort(), paths: [...h.paths.entries()].slice(0, 12).map(([path, with_key]) => ({ path, with_key })) }));
 
 // Connections the firewall refused: other ports, UDP, IPv6.
