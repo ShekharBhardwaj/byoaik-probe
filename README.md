@@ -15,6 +15,9 @@ This repository answers that by running the tool and watching. It is the runtime
 
 The provider answers 401, which is fine. What is observed is where the key goes, not what comes back.
 
+
+Some web apps are opened in a real browser. The browser is Playwright's Chromium (`probe/browser`), run in a container on the same watched network as the app, so what the page itself loads is recorded too. A recipe's `browser` file holds the steps: where the key is typed, what is clicked. The browser accepts the probe's certificate and has QUIC turned off; nothing else about it is changed.
+
 ## What an observation is, and is not
 
 It is one command, with one provider, on one version, on Linux. It shows where the key went on that run.
@@ -67,7 +70,8 @@ A run in which the key was never seen going anywhere is not recorded at all. It 
 | [lobechat](observations/lobechat.json) | `api.openai.com` | none | 2 |
 | [mastra](observations/mastra.json) | `api.openai.com` | none | 2 |
 | [mem0](observations/mem0.json) | `api.openai.com` | `us.i.posthog.com` | 4 |
-| [nextchat](observations/nextchat.json) | `api.openai.com` | none | 2 |
+| [nextchat](observations/nextchat.json) (in a browser) | `api.openai.com` | `api.github.com`, `fastly.jsdelivr.net`, `fonts.googleapis.com`, `fonts.gstatic.com`, `www.google-analytics.com`, `www.googletagmanager.com` | 2 |
+| [open-generative-ai](observations/open-generative-ai.json) (in a browser) | `api.muapi.ai` | `cdn.muapi.ai`, `d3adwkbyhxyrtq.cloudfront.net`, `registry.npmjs.org` | 2 |
 | [open-webui](observations/open-webui.json) | `api.openai.com` | `cas-server.xethub.hf.co`, `huggingface.co`, `us.aws.cdn.hf.co` | 2 |
 | [openai-agents-sdk](observations/openai-agents-sdk.json) | `api.openai.com` | none | 3 |
 | [openai-codex-cli](observations/openai-codex-cli.json) | `api.openai.com`, `chatgpt.com` | `github.com` | 3 |
