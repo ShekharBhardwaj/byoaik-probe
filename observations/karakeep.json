@@ -34,7 +34,7 @@
       "requests": 18,
       "paths": [
         {
-          "path": "GET /ghostery/adblocker/master/packages/adblocker/assets/easylist/easylist.txt",
+          "path": "GET /ghostery/adblocker/master/packages/adblocker/assets/ublock-origin/unbreak.txt",
           "with_key": false
         },
         {
@@ -42,23 +42,7 @@
           "with_key": false
         },
         {
-          "path": "GET /ghostery/adblocker/master/packages/adblocker/assets/ublock-origin/filters-2021.txt",
-          "with_key": false
-        },
-        {
-          "path": "GET /ghostery/adblocker/master/packages/adblocker/assets/ublock-origin/filters-2020.txt",
-          "with_key": false
-        },
-        {
-          "path": "GET /ghostery/adblocker/master/packages/adblocker/assets/ublock-origin/filters-2022.txt",
-          "with_key": false
-        },
-        {
-          "path": "GET /ghostery/adblocker/master/packages/adblocker/assets/ublock-origin/filters-2023.txt",
-          "with_key": false
-        },
-        {
-          "path": "GET /ghostery/adblocker/master/packages/adblocker/assets/ublock-origin/filters.txt",
+          "path": "GET /ghostery/adblocker/master/packages/adblocker/assets/easylist/easyprivacy.txt",
           "with_key": false
         },
         {
@@ -66,7 +50,27 @@
           "with_key": false
         },
         {
-          "path": "GET /ghostery/adblocker/master/packages/adblocker/assets/ublock-origin/filters-2024.txt",
+          "path": "GET /ghostery/adblocker/master/packages/adblocker/assets/ublock-origin/annoyances-others.txt",
+          "with_key": false
+        },
+        {
+          "path": "GET /ghostery/adblocker/master/packages/adblocker/assets/ublock-origin/resources.json",
+          "with_key": false
+        },
+        {
+          "path": "GET /ghostery/adblocker/master/packages/adblocker/assets/ublock-origin/filters.txt",
+          "with_key": false
+        },
+        {
+          "path": "GET /ghostery/adblocker/master/packages/adblocker/assets/ublock-origin/filters-2022.txt",
+          "with_key": false
+        },
+        {
+          "path": "GET /ghostery/adblocker/master/packages/adblocker/assets/ublock-origin/filters-2020.txt",
+          "with_key": false
+        },
+        {
+          "path": "GET /ghostery/adblocker/master/packages/adblocker/assets/ublock-origin/resource-abuse.txt",
           "with_key": false
         },
         {
@@ -74,24 +78,34 @@
           "with_key": false
         },
         {
-          "path": "GET /ghostery/adblocker/master/packages/adblocker/assets/ublock-origin/unbreak.txt",
-          "with_key": false
-        },
-        {
-          "path": "GET /ghostery/adblocker/master/packages/adblocker/assets/ublock-origin/resource-abuse.txt",
+          "path": "GET /ghostery/adblocker/master/packages/adblocker/assets/ublock-origin/annoyances-cookies.txt",
           "with_key": false
         }
-      ]
+      ],
+      "what": "ad-blocker filter lists, loaded for its page crawler",
+      "what_source": "path"
     }
   ],
   "unread_hosts": [],
   "refused": [],
-  "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/48691136324",
+  "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/48691634869",
   "history": [
     {
       "ran_at": "2026-12-11",
       "version": "image ghcr.io/karakeep-app/karakeep (digest b6edd18580d4)",
       "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/48691136324",
+      "key_hosts": [
+        "api.openai.com"
+      ],
+      "other_hosts": [
+        "raw.githubusercontent.com"
+      ],
+      "unread_hosts": []
+    },
+    {
+      "ran_at": "2026-12-11",
+      "version": "image ghcr.io/karakeep-app/karakeep (digest b6edd18580d4)",
+      "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/48691634869",
       "key_hosts": [
         "api.openai.com"
       ],
