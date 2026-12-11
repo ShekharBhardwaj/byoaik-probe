@@ -218,5 +218,31 @@
       "what": "ad-blocker filter lists, loaded for its page crawler",
       "source": "path"
     }
+  },
+  "nextchat": {
+    "www.googletagmanager.com": {
+      "what": "Google Analytics, loaded by the page with the project's own measurement id unless the server sets GA_ID to another",
+      "source": "https://github.com/ChatGPTNextWeb/NextChat/blob/HEAD/app/config/server.ts"
+    },
+    "www.google-analytics.com": {
+      "what": "Google Analytics, loaded by the page with the project's own measurement id unless the server sets GA_ID to another",
+      "source": "https://github.com/ChatGPTNextWeb/NextChat/blob/HEAD/app/config/server.ts"
+    },
+    "fonts.googleapis.com": {
+      "what": "Google Fonts, for the page's typeface",
+      "source": "path"
+    },
+    "fonts.gstatic.com": {
+      "what": "Google Fonts, for the page's typeface",
+      "source": "path"
+    },
+    "api.github.com": {
+      "what": "check for a newer version",
+      "source": "path"
+    },
+    "fastly.jsdelivr.net": {
+      "what": "an emoji image from the jsDelivr CDN",
+      "source": "path"
+    }
   }
 }
