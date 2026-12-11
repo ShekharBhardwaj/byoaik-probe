@@ -1,5 +1,5 @@
 {
-  "_about": "One entry per tool the runtime probe runs. install runs with the network open and is not observed; run is the single command observed, with a made-up key in key_env. expect is the host the key should reach; it is recorded next to what was actually seen, never used to pass or fail a run. off_switch, where present, is the setting the project gives for turning its usage data off: env is added to the run's environment and before is run first, when the probe is started with off_switch on. stops lists the hosts (optionally with a path) that the setting is meant to silence; the result is filed under off-switch/, never used to pass or fail a run.",
+  "_about": "One entry per tool the runtime probe runs. install runs with the network open and is not observed; run is the single command observed, with a made-up key in key_env. expect is the host the key should reach; it is recorded next to what was actually seen, never used to pass or fail a run. off_switch, where present, is the setting the project gives for turning its usage data off: env is added to the run's environment and before is run first, when the probe is started with off_switch on. stops lists the hosts (optionally with a path) that the setting is meant to silence; the result is filed under off-switch/, never used to pass or fail a run. browser, where present, names the steps a recipe performs in a real browser (Chromium, from probe/browser), which runs on the watched network like the app.",
   "recipes": [
     {
       "slug": "llm",
@@ -518,11 +518,12 @@
       "version": "docker run --rm --entrypoint sh yidadaa/chatgpt-next-web -c 'ls /app' >/dev/null 2>&1; docker image inspect yidadaa/chatgpt-next-web --format '{{index .Config.Labels \"org.opencontainers.image.version\"}}'",
       "script": "recipes/nextchat.sh",
       "run": "bash nextchat.sh",
-      "timeout": 480,
+      "timeout": 300,
       "key_env": "OPENAI_API_KEY",
       "key_shape": "openai",
       "expect": "api.openai.com",
-      "note": "A web app, run from its Docker image with no key on the server. The steps are in recipes/nextchat.sh: send one message with the key the way the web page does, to the app's own server."
+      "note": "A web app, run from its Docker image with no key on the server and opened in a browser. The steps are in recipes/nextchat.sh and recipes/nextchat.browser.mjs: type the key into Settings, send one message.",
+      "browser": "recipes/nextchat.browser.mjs"
     },
     {
       "slug": "sillytavern",

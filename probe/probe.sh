@@ -17,7 +17,7 @@ SLUG="$1"
 HERE="$(cd "$(dirname "$0")" && pwd)"
 OUT="$PWD/runtime-out"; mkdir -p "$OUT"
 recipe() { node -e "const r=require('$HERE/../recipes.json').recipes.find(r=>r.slug===process.argv[1]);if(!r)process.exit(2);const v=r[process.argv[2]];process.stdout.write(v===undefined?'':typeof v==='string'?v:JSON.stringify(v))" "$SLUG" "$1"; }
-INSTALL="$(recipe install)"; RUN="$(recipe run)"; VERSION_CMD="$(recipe version)"; KEY_ENV="$(recipe key_env)"; KEY_SHAPE="$(recipe key_shape)"; EXTRA_ENV="$(recipe env)"; SCRIPT="$(recipe script)"; LIMIT="$(recipe timeout)"; LIMIT="${LIMIT:-150}"; DOCKER="$(recipe docker)"
+INSTALL="$(recipe install)"; RUN="$(recipe run)"; VERSION_CMD="$(recipe version)"; KEY_ENV="$(recipe key_env)"; KEY_SHAPE="$(recipe key_shape)"; EXTRA_ENV="$(recipe env)"; SCRIPT="$(recipe script)"; LIMIT="$(recipe timeout)"; LIMIT="${LIMIT:-150}"; DOCKER="$(recipe docker)"; BROWSER="$(recipe browser)"
 # With PROBE_OFF_SWITCH=1 the run is repeated with the project's own setting for
 # turning usage data off (the recipe's off_switch), to see whether it does.
 OFF_ENV=""; OFF_BEFORE=""
@@ -45,6 +45,8 @@ echo "::group::Install"
 if [ "$DOCKER" = "true" ]; then
   # A Docker recipe pulls its images as the runner; the containers are what is watched.
   mkdir -p "$HOME/work" && (cd "$HOME/work" && bash -c "$INSTALL")
+  # A recipe with browser steps also gets the browser image, built now while the network is open.
+  [ -z "$BROWSER" ] || docker build -q -t byoaik-probe-browser "$HERE/browser" > /dev/null
   VERSION="$(cd "$HOME/work" && { bash -c "$VERSION_CMD"; } 2>&1 | head -1 || true)"
 else
 as_probe bash -c "mkdir -p ~/work ~/.npm-global && cd ~/work && $INSTALL"
@@ -97,6 +99,7 @@ echo "::endgroup::"
 
 echo "::group::Run"
 # A recipe too long for one line keeps its steps in a script in this repository.
+[ -z "$BROWSER" ] || cp "$HERE/../$BROWSER" "$HOME/work/$(basename "$BROWSER")"
 if [ -n "$SCRIPT" ] && [ "$DOCKER" = "true" ]; then cp "$HERE/../$SCRIPT" "$HOME/work/$(basename "$SCRIPT")"
 elif [ -n "$SCRIPT" ]; then sudo install -o probe -m 0644 "$HERE/../$SCRIPT" "/home/probe/work/$(basename "$SCRIPT")"; fi
 ENV_ARGS=("$KEY_ENV=$KEY" "SSL_CERT_FILE=$CA" "REQUESTS_CA_BUNDLE=$CA" "CURL_CA_BUNDLE=$CA" "NODE_EXTRA_CA_CERTS=$CA" "TERM=dumb")
@@ -105,7 +108,7 @@ OFF_ARGS=(); if [ -n "$OFF_ENV" ]; then while IFS= read -r kv; do OFF_ARGS+=("$k
 [ -z "$OFF_BEFORE" ] || echo "off switch: $OFF_BEFORE"
 set +e
 if [ "$DOCKER" = "true" ]; then
-  (cd "$HOME/work" && env "$KEY_ENV=$KEY" "${OFF_ARGS[@]}" PROBE_NET=probe-net PROBE_CA="$CA" timeout "$LIMIT" bash -c "$RUN") < /dev/null > run.log 2>&1
+  (cd "$HOME/work" && env "$KEY_ENV=$KEY" "${OFF_ARGS[@]}" PROBE_NET=probe-net PROBE_CA="$CA" PROBE_BROWSER=byoaik-probe-browser timeout "$LIMIT" bash -c "$RUN") < /dev/null > run.log 2>&1
 else
 sudo -u probe -H env -i HOME=/home/probe USER=probe LOGNAME=probe LANG=C.UTF-8 PATH="$PROBE_PATH" "${ENV_ARGS[@]}" bash -c "cd ~/work && ${OFF_BEFORE:+$OFF_BEFORE && }timeout $LIMIT $RUN" < /dev/null > run.log 2>&1
 fi

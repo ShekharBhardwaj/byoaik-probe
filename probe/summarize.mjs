@@ -41,6 +41,7 @@ console.log(JSON.stringify({
   ran_at: new Date().toISOString().slice(0, 10),
   version: version || null,
   command: recipe.run,
+  ...(recipe.browser ? { browser: true } : {}),
   key_env: recipe.key_env,
   expected_host: recipe.expect,
   exit_code: Number(exitCode),
