@@ -621,6 +621,20 @@
       "key_shape": "openai",
       "expect": "api.muapi.ai",
       "note": "A web app, built from its repository with the project's own Dockerfile and opened in a browser. Its key is a Muapi key. The steps are in recipes/open-generative-ai.sh and recipes/open-generative-ai.browser.mjs."
+    },
+    {
+      "slug": "kiss-translator",
+      "docker": true,
+      "browser": "recipes/kiss-translator.browser.mjs",
+      "install": "curl -sSL -o kiss.zip \"$(curl -sS https://api.github.com/repos/fishjar/kiss-translator/releases/latest | grep -o 'https://[^\"]*_chrome.zip' | head -1)\" && mkdir -p kiss-ext && unzip -q -o kiss.zip -d kiss-ext && ls kiss-ext | head -5 && docker pull -q curlimages/curl:latest",
+      "version": "grep -o '\"version\": *\"[^\"]*\"' kiss-ext/manifest.json | grep -o '[0-9][0-9.]*'",
+      "script": "recipes/kiss-translator.sh",
+      "run": "bash kiss-translator.sh",
+      "timeout": 300,
+      "key_env": "OPENAI_API_KEY",
+      "key_shape": "openai",
+      "expect": "api.openai.com",
+      "note": "A browser extension: the Chrome build from the project's latest release, loaded into Chromium. The steps are in recipes/kiss-translator.browser.mjs."
     }
   ]
 }

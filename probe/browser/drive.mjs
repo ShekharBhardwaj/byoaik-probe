@@ -46,3 +46,34 @@ export async function run(path, steps) {
     await browser.close();
   }
 }
+
+// Loads an unpacked browser extension into Chromium and runs the steps against
+// it. Extensions need the full browser and a profile directory, so this uses
+// Chromium's own headless mode. The steps get a page and the extension's id,
+// from which its own pages (chrome-extension://<id>/...) can be opened.
+export async function runExtension(dir, steps) {
+  const context = await chromium.launchPersistentContext("/tmp/probe-profile", {
+    channel: "chromium",
+    headless: true,
+    ignoreHTTPSErrors: true,
+    locale: "en-US",
+    viewport: { width: 1280, height: 900 },
+    args: [`--disable-extensions-except=${dir}`, `--load-extension=${dir}`, "--disable-quic", "--ignore-certificate-errors"],
+  });
+  try {
+    const worker = context.serviceWorkers()[0] ?? context.backgroundPages()[0] ?? (await Promise.race([context.waitForEvent("serviceworker", { timeout: 30000 }), context.waitForEvent("backgroundpage", { timeout: 30000 })]));
+    const id = worker.url().split("/")[2];
+    log("extension loaded, id", id);
+    const page = await context.newPage();
+    page.on("pageerror", (e) => log("page error:", String(e).slice(0, 200)));
+    try {
+      await steps(page, id, context);
+    } catch (e) {
+      log("FAILED:", String(e).slice(0, 400));
+      await describe(page, "at failure").catch(() => {});
+      process.exitCode = 1;
+    }
+  } finally {
+    await context.close();
+  }
+}
