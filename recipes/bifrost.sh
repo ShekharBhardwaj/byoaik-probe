@@ -5,11 +5,11 @@
 # $PROBE_NET is the watched Docker network and $PROBE_CA the certificate bundle
 # a container needs in order to be read by the probe.
 set -u
-docker run -d --name bifrost --network "$PROBE_NET" -p 127.0.0.1:8080:8080 \
+docker run -d --name bifrost --network "$PROBE_NET" -p 127.0.0.1:8088:8080 \
   -e OPENAI_API_KEY="$OPENAI_API_KEY" \
   -v "$PROBE_CA:/probe-ca.crt:ro" -v "$PROBE_CA:/etc/ssl/certs/ca-certificates.crt:ro" -e SSL_CERT_FILE=/probe-ca.crt \
   maximhq/bifrost > /dev/null
-B=http://127.0.0.1:8080
+B=http://127.0.0.1:8088
 for _ in $(seq 1 60); do curl -sf -o /dev/null -m 5 "$B/health" && break; sleep 2; done
 curl -sS -o /dev/null -w "server: %{http_code}\n" -m 5 "$B/health" || { docker logs --tail 40 bifrost; exit 1; }
 curl -sS -m 20 -w "\nadd provider: %{http_code}\n" "$B/api/providers" -H 'Content-Type: application/json' \

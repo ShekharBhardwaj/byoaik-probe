@@ -13,7 +13,7 @@ MEILI="$(openssl rand -hex 24)"
 docker run -d --name meilisearch --network "$PROBE_NET" -e MEILI_NO_ANALYTICS=true -e MEILI_MASTER_KEY="$MEILI" getmeili/meilisearch:v1.55.0 > /dev/null
 docker run -d --name karakeep --network "$PROBE_NET" -p 127.0.0.1:3000:3000 \
   -e NEXTAUTH_SECRET="$(openssl rand -hex 32)" -e NEXTAUTH_URL=http://127.0.0.1:3000 -e MEILI_ADDR=http://meilisearch:7700 -e MEILI_MASTER_KEY="$MEILI" \
-  -e DATA_DIR=/data -e OPENAI_API_KEY="$OPENAI_API_KEY" -e INFERENCE_TEXT_MODEL=gpt-4o-mini \
+  -v karakeep-data:/data -e DATA_DIR=/data -e OPENAI_API_KEY="$OPENAI_API_KEY" -e INFERENCE_TEXT_MODEL=gpt-4o-mini \
   -v "$PROBE_CA:/probe-ca.crt:ro" -e NODE_EXTRA_CA_CERTS=/probe-ca.crt -e SSL_CERT_FILE=/probe-ca.crt \
   ghcr.io/karakeep-app/karakeep:release > /dev/null
 B=http://127.0.0.1:3000
