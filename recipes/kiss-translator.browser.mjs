@@ -8,5 +8,12 @@ log("manifest", JSON.stringify({ v: manifest.manifest_version, version: manifest
 await runExtension("/ext", async (page, id) => {
   await page.goto(`chrome-extension://${id}/${manifest.options_ui?.page ?? manifest.options_page ?? "options.html"}`);
   await page.waitForTimeout(5000);
-  await describe(page, "settings");
+  await page.getByRole("button", { name: "Service configuration" }).first().click();
+  await page.waitForTimeout(3000);
+  await describe(page, "services");
+  log("service text", (await page.locator("main").first().innerText().catch(() => "")).replace(/\s+/g, " ").slice(0, 1500));
+  await page.getByText("OpenAI", { exact: true }).first().click({ timeout: 10000 });
+  await page.waitForTimeout(3000);
+  await describe(page, "openai entry");
+  log("entry text", (await page.locator("main").first().innerText().catch(() => "")).replace(/\s+/g, " ").slice(0, 2500));
 });
