@@ -42,7 +42,9 @@
           "path": "GET /kiss-rules/kiss-rules-off_v2.json",
           "with_key": false
         }
-      ]
+      ],
+      "what": "the project's own site on GitHub Pages, asked for its lists of per-site translation rules",
+      "what_source": "path"
     },
     {
       "host": "kiss-translator.rayjar.com",
@@ -56,17 +58,32 @@
           "path": "GET /version.txt",
           "with_key": false
         }
-      ]
+      ],
+      "what": "the project's own site, asked for the latest version number",
+      "what_source": "path"
     }
   ],
   "unread_hosts": [],
   "refused": [],
-  "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/48702364336",
+  "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/48702682196",
   "history": [
     {
       "ran_at": "2026-12-11",
       "version": "2.2.8",
       "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/48702364336",
+      "key_hosts": [
+        "api.openai.com"
+      ],
+      "other_hosts": [
+        "fishjar.github.io",
+        "kiss-translator.rayjar.com"
+      ],
+      "unread_hosts": []
+    },
+    {
+      "ran_at": "2026-12-11",
+      "version": "2.2.8",
+      "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/48702682196",
       "key_hosts": [
         "api.openai.com"
       ],
