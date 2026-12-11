@@ -206,5 +206,17 @@
       "what": "its own update check on npm",
       "source": "path"
     }
+  },
+  "bifrost": {
+    "getbifrost.ai": {
+      "what": "Bifrost's own site, asked for its model datasheet and its list of MCP servers",
+      "source": "path"
+    }
+  },
+  "karakeep": {
+    "raw.githubusercontent.com": {
+      "what": "ad-blocker filter lists, loaded for its page crawler",
+      "source": "path"
+    }
   }
 }
