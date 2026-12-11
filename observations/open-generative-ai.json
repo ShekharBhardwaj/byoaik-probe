@@ -175,21 +175,6 @@
     {
       "ran_at": "2026-12-11",
       "version": "commit b00e826 (2026-12-10)",
-      "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/48695776371",
-      "key_hosts": [
-        "api.muapi.ai"
-      ],
-      "other_hosts": [
-        "d3adwkbyhxyrtq.cloudfront.net",
-        "registry.npmjs.org"
-      ],
-      "unread_hosts": [
-        "cdn.muapi.ai"
-      ]
-    },
-    {
-      "ran_at": "2026-12-11",
-      "version": "commit b00e826 (2026-12-10)",
       "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/48696641100",
       "key_hosts": [
         "api.muapi.ai"
