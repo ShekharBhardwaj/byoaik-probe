@@ -727,7 +727,7 @@
     },
     {
       "slug": "grok-cli",
-      "install": "npm install -g grok-dev",
+      "install": "npm install -g bun grok-dev",
       "version": "grok --version",
       "run": "grok --prompt 'Say hi'",
       "key_env": "GROK_API_KEY",
@@ -736,7 +736,7 @@
     },
     {
       "slug": "ra-aid",
-      "install": "pipx install uv > /dev/null && uv tool install -q --python 3.12 ra-aid",
+      "install": "pipx install uv > /dev/null && uv tool install -q --python 3.12 --with 'langgraph<0.3' --with 'langgraph-prebuilt<0.2' ra-aid",
       "version": "ra-aid --version",
       "run": "ra-aid -m 'Say hi' --research-only",
       "timeout": 240,
@@ -747,8 +747,8 @@
     {
       "slug": "trae-agent",
       "install": "pipx install uv > /dev/null && git clone -q --depth 1 https://github.com/bytedance/trae-agent.git ~/trae-agent && cd ~/trae-agent && uv sync -q --all-extras",
-      "version": "cd ~/trae-agent && git log -1 --format='commit %h (%cs)'",
-      "run": "cd ~/trae-agent && .venv/bin/trae-cli run 'Say hi' --provider openai --model gpt-4o",
+      "version": "git -C ~/trae-agent log -1 --format='commit %h (%cs)'",
+      "run": "bash -c \"cd ~/trae-agent && .venv/bin/trae-cli run 'Say hi' --provider openai --model gpt-4o\"",
       "timeout": 240,
       "key_env": "OPENAI_API_KEY",
       "key_shape": "openai",
@@ -763,19 +763,6 @@
       "key_env": "OPENAI_API_KEY",
       "key_shape": "openai",
       "expect": "api.openai.com"
-    },
-    {
-      "slug": "code-puppy",
-      "install": "pipx install uv > /dev/null && uv tool install -q --python 3.12 code-puppy",
-      "version": "uv tool list 2>/dev/null | grep code-puppy",
-      "run": "pup -p 'Say hi'",
-      "timeout": 240,
-      "key_env": "OPENAI_API_KEY",
-      "key_shape": "openai",
-      "expect": "api.openai.com",
-      "env": {
-        "CODE_PUPPY_NO_SPLASH": "1"
-      }
     }
   ]
 }
