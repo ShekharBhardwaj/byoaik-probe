@@ -764,6 +764,113 @@
       "key_env": "OPENAI_API_KEY",
       "key_shape": "openai",
       "expect": "api.openai.com"
+    },
+    {
+      "slug": "markitdown",
+      "install": "python3 -m venv ~/venv && ~/venv/bin/pip -q install 'markitdown[all]' openai pillow",
+      "version": "~/venv/bin/pip show markitdown 2>/dev/null | grep ^Version",
+      "run": "~/venv/bin/python -c \"from PIL import Image; Image.new('RGB',(64,64),'red').save('probe.png'); from markitdown import MarkItDown; from openai import OpenAI; print(MarkItDown(llm_client=OpenAI(), llm_model='gpt-4o').convert('probe.png').text_content)\"",
+      "key_env": "OPENAI_API_KEY",
+      "key_shape": "openai",
+      "expect": "api.openai.com",
+      "note": "MarkItDown uses a model only when asked to describe an image. This run converts one small image with an OpenAI client passed in, as its README shows."
+    },
+    {
+      "slug": "garak",
+      "install": "python3 -m venv ~/venv && ~/venv/bin/pip -q install garak",
+      "version": "~/venv/bin/pip show garak 2>/dev/null | grep ^Version",
+      "run": "~/venv/bin/garak --model_type openai --model_name gpt-4o-mini --probes test.Test",
+      "timeout": 400,
+      "key_env": "OPENAI_API_KEY",
+      "key_shape": "openai",
+      "expect": "api.openai.com"
+    },
+    {
+      "slug": "ragas",
+      "install": "python3 -m venv ~/venv && ~/venv/bin/pip -q install ragas langchain-openai",
+      "version": "~/venv/bin/pip show ragas 2>/dev/null | grep ^Version",
+      "run": "~/venv/bin/python -c \"import asyncio; from langchain_openai import ChatOpenAI; from ragas.llms import LangchainLLMWrapper; from ragas.metrics import AspectCritic; from ragas import SingleTurnSample; asyncio.run(AspectCritic(name='polite', definition='Is the response polite?', llm=LangchainLLMWrapper(ChatOpenAI(model='gpt-4o-mini'))).single_turn_ascore(SingleTurnSample(user_input='Say hi', response='Hello')))\"",
+      "key_env": "OPENAI_API_KEY",
+      "key_shape": "openai",
+      "expect": "api.openai.com"
+    },
+    {
+      "slug": "txtai",
+      "install": "python3 -m venv ~/venv && ~/venv/bin/pip -q install txtai litellm",
+      "version": "~/venv/bin/pip show txtai 2>/dev/null | grep ^Version",
+      "run": "~/venv/bin/python -c \"from txtai import LLM; print(LLM('gpt-4o-mini')('Say hi'))\"",
+      "timeout": 300,
+      "key_env": "OPENAI_API_KEY",
+      "key_shape": "openai",
+      "expect": "api.openai.com"
+    },
+    {
+      "slug": "paperqa2",
+      "install": "python3 -m venv ~/venv && ~/venv/bin/pip -q install paper-qa",
+      "version": "~/venv/bin/pip show paper-qa 2>/dev/null | grep ^Version",
+      "run": "~/venv/bin/python -c \"open('probe.txt','w').write('The sky is blue because air scatters blue light. '*40); from paperqa import Docs; d=Docs(); d.add('probe.txt', citation='Probe, 2026', docname='probe'); print(d.query('Why is the sky blue?'))\"",
+      "timeout": 300,
+      "key_env": "OPENAI_API_KEY",
+      "key_shape": "openai",
+      "expect": "api.openai.com"
+    },
+    {
+      "slug": "cognee",
+      "install": "python3 -m venv ~/venv && ~/venv/bin/pip -q install cognee",
+      "version": "~/venv/bin/pip show cognee 2>/dev/null | grep ^Version",
+      "run": "~/venv/bin/python -c \"import asyncio, cognee; asyncio.run(cognee.add('The sky is blue.')); asyncio.run(cognee.cognify())\"",
+      "timeout": 300,
+      "key_env": "LLM_API_KEY",
+      "key_shape": "openai",
+      "expect": "api.openai.com"
+    },
+    {
+      "slug": "lightrag",
+      "install": "python3 -m venv ~/venv && ~/venv/bin/pip -q install lightrag-hku openai",
+      "version": "~/venv/bin/pip show lightrag-hku 2>/dev/null | grep ^Version",
+      "run": "~/venv/bin/python -c \"import asyncio; from lightrag.llm.openai import gpt_4o_mini_complete; print(asyncio.run(gpt_4o_mini_complete('Say hi')))\"",
+      "key_env": "OPENAI_API_KEY",
+      "key_shape": "openai",
+      "expect": "api.openai.com",
+      "note": "Calls LightRAG's own OpenAI completion function once. No documents are indexed."
+    },
+    {
+      "slug": "nanobot",
+      "install": "python3 -m venv ~/venv && ~/venv/bin/pip -q install nanobot-ai",
+      "version": "~/venv/bin/pip show nanobot-ai 2>/dev/null | grep ^Version",
+      "run": "bash nanobot.sh",
+      "timeout": 240,
+      "key_env": "OPENAI_API_KEY",
+      "key_shape": "openai",
+      "expect": "api.openai.com",
+      "script": "recipes/nanobot.sh",
+      "note": "The steps are in recipes/nanobot.sh: its onboard command writes the config file, OpenAI and the test key are set in it, then one message is sent."
+    },
+    {
+      "slug": "continue",
+      "install": "npm install -g @continuedev/cli",
+      "version": "cn --version",
+      "run": "bash continue.sh",
+      "timeout": 240,
+      "key_env": "OPENAI_API_KEY",
+      "key_shape": "openai",
+      "expect": "api.openai.com",
+      "script": "recipes/continue.sh",
+      "note": "The command-line tool, not the editor extension. The steps are in recipes/continue.sh: a config file with OpenAI as the one provider, then one prompt in headless mode."
+    },
+    {
+      "slug": "openhands",
+      "install": "pipx install uv > /dev/null && uv tool install -q --python 3.12 openhands",
+      "version": "openhands --version",
+      "run": "openhands --headless --override-with-envs -t 'Say hi'",
+      "timeout": 300,
+      "env": {
+        "LLM_MODEL": "openai/gpt-4o"
+      },
+      "key_env": "LLM_API_KEY",
+      "key_shape": "openai",
+      "expect": "api.openai.com",
+      "note": "The command-line tool in headless mode, with the model and key taken from environment variables."
     }
   ]
 }
