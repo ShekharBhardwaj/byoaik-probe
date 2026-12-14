@@ -1,0 +1,72 @@
+{
+  "slug": "portkey-ai-gateway",
+  "ran_at": "2026-12-14",
+  "version": "└── @portkey-ai/gateway@1.15.2",
+  "command": "bash portkey-ai-gateway.sh",
+  "key_env": "OPENAI_API_KEY",
+  "expected_host": "api.openai.com",
+  "exit_code": 0,
+  "key_hosts": [
+    {
+      "host": "api.openai.com",
+      "requests": 1,
+      "key_in": [
+        "header authorization"
+      ],
+      "statuses": [
+        401
+      ],
+      "paths": [
+        {
+          "path": "POST /v1/chat/completions",
+          "with_key": true
+        }
+      ]
+    }
+  ],
+  "other_hosts": [
+    {
+      "host": "registry.npmjs.org",
+      "requests": 5,
+      "paths": [
+        {
+          "path": "GET /@portkey-ai%2fgateway",
+          "with_key": false
+        },
+        {
+          "path": "POST /-/npm/v1/security/advisories/bulk",
+          "with_key": false
+        },
+        {
+          "path": "GET /@hono/node-server/-/node-server-2.1.11.tgz",
+          "with_key": false
+        },
+        {
+          "path": "GET /zod",
+          "with_key": false
+        },
+        {
+          "path": "GET /@hono%2fnode-server",
+          "with_key": false
+        }
+      ]
+    }
+  ],
+  "unread_hosts": [],
+  "refused": [],
+  "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/49197520341",
+  "history": [
+    {
+      "ran_at": "2026-12-14",
+      "version": "└── @portkey-ai/gateway@1.15.2",
+      "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/49197520341",
+      "key_hosts": [
+        "api.openai.com"
+      ],
+      "other_hosts": [
+        "registry.npmjs.org"
+      ],
+      "unread_hosts": []
+    }
+  ]
+}

@@ -1,0 +1,108 @@
+{
+  "slug": "claude-code",
+  "ran_at": "2026-12-14",
+  "version": "2.1.346 (Claude Code)",
+  "command": "claude -p 'Say hi'",
+  "key_env": "ANTHROPIC_API_KEY",
+  "expected_host": "api.anthropic.com",
+  "exit_code": 1,
+  "key_hosts": [
+    {
+      "host": "api.anthropic.com",
+      "requests": 11,
+      "key_in": [
+        "header x-api-key"
+      ],
+      "statuses": [
+        200,
+        401
+      ],
+      "paths": [
+        {
+          "path": "HEAD /api/hello",
+          "with_key": false
+        },
+        {
+          "path": "GET /api/claude_code/policy_limits",
+          "with_key": true
+        },
+        {
+          "path": "GET /api/claude_code/settings",
+          "with_key": true
+        },
+        {
+          "path": "POST /api/eval/sdk-zAZezfDKGoZuXXKe",
+          "with_key": true
+        },
+        {
+          "path": "GET /api/claude_cli/bootstrap",
+          "with_key": true
+        },
+        {
+          "path": "GET /api/claude_code_penguin_mode",
+          "with_key": true
+        },
+        {
+          "path": "GET /api/directory/server-urls",
+          "with_key": false
+        },
+        {
+          "path": "POST /v1/messages",
+          "with_key": true
+        },
+        {
+          "path": "GET /api/claude_code/organizations/metrics_enabled",
+          "with_key": true
+        },
+        {
+          "path": "POST /api/event_logging/v2/batch",
+          "with_key": true
+        }
+      ]
+    }
+  ],
+  "other_hosts": [
+    {
+      "host": "downloads.claude.ai",
+      "requests": 2,
+      "paths": [
+        {
+          "path": "GET /model-catalog/v1/catalog.json",
+          "with_key": false
+        },
+        {
+          "path": "GET /model-catalog/v1/catalog.json.raw-sig.json",
+          "with_key": false
+        }
+      ]
+    },
+    {
+      "host": "http-intake.logs.us5.datadoghq.com",
+      "requests": 1,
+      "paths": [
+        {
+          "path": "POST /api/v2/logs",
+          "with_key": false
+        }
+      ]
+    }
+  ],
+  "unread_hosts": [],
+  "refused": [],
+  "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/49197520341",
+  "history": [
+    {
+      "ran_at": "2026-12-14",
+      "version": "2.1.346 (Claude Code)",
+      "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/49197520341",
+      "key_hosts": [
+        "api.anthropic.com"
+      ],
+      "other_hosts": [
+        "downloads.claude.ai",
+        "http-intake.logs.us5.datadoghq.com"
+      ],
+      "unread_hosts": []
+    }
+  ]
+}
