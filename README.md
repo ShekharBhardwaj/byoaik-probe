@@ -46,6 +46,7 @@ A run in which the key was never seen going anywhere is not recorded at all. It 
 | [beeai-framework](observations/beeai-framework.json) | `api.openai.com` | none | 2 |
 | [bifrost](observations/bifrost.json) | `api.openai.com` | `getbifrost.ai` | 3 |
 | [bilingual-book-maker](observations/bilingual-book-maker.json) | `api.openai.com` | none | 2 |
+| [bolt-diy](observations/bolt-diy.json) | `api.openai.com` | `openrouter.ai` | 2 |
 | [browser-use](observations/browser-use.json) | `api.openai.com` | `eu.i.posthog.com` | 2 |
 | [claude-code](observations/claude-code.json) | `api.anthropic.com` | `downloads.claude.ai`, `http-intake.logs.us5.datadoghq.com` | 2 |
 | [cline](observations/cline.json) | `api.anthropic.com` | `data.cline.bot` (2 of 3 runs), `otel.cline.bot`, `registry.npmjs.org` | 3 |
@@ -57,6 +58,7 @@ A run in which the key was never seen going anywhere is not recorded at all. It 
 | [crush](observations/crush.json) | `api.anthropic.com` | `api.github.com`, `catwalk.charm.land`, `data.charm.land`, `hyper.charm.land` | 4 |
 | [deep-research](observations/deep-research.json) | `api.openai.com` | none | 2 |
 | [deepeval](observations/deepeval.json) | `api.openai.com` | none | 2 |
+| [docsgpt](observations/docsgpt.json) | `api.openai.com` | none | 2 |
 | [dspy](observations/dspy.json) | `api.openai.com` | none | 3 |
 | [fabric](observations/fabric.json) | `api.openai.com` | none | 2 |
 | [forge](observations/forge.json) | `api.anthropic.com`, `api.forgecode.dev` (2 of 4 runs) | none; unread: `api.forgecode.dev` (1 of 4 runs), `us.i.posthog.com` | 4 |
@@ -78,6 +80,7 @@ A run in which the key was never seen going anywhere is not recorded at all. It 
 | [kilo-code](observations/kilo-code.json) | `api.anthropic.com` | `ai-gateway.kilo.ai`, `models.dev`, `us.i.posthog.com` | 3 |
 | [kiss-translator](observations/kiss-translator.json) (in a browser) | `api.openai.com` | `fishjar.github.io`, `kiss-translator.rayjar.com` | 2 |
 | [kong-ai-gateway](observations/kong-ai-gateway.json) | `api.openai.com` | none | 2 |
+| [kotaemon](observations/kotaemon.json) | `api.openai.com` | `api.github.com`, `api.gradio.app`, `huggingface.co`, `openaipublic.blob.core.windows.net`, `raw.githubusercontent.com` | 2 |
 | [kubectl-ai](observations/kubectl-ai.json) | `api.openai.com` | none | 2 |
 | [langchain](observations/langchain.json) | `api.openai.com` | none | 2 |
 | [langflow](observations/langflow.json) | `api.openai.com` | `api.segment.io`, `models.dev`, `pypi.org`, `raw.githubusercontent.com` | 2 |
@@ -93,6 +96,7 @@ A run in which the key was never seen going anywhere is not recorded at all. It 
 | [lobechat](observations/lobechat.json) | `api.openai.com` | none | 2 |
 | [markitdown](observations/markitdown.json) | `api.openai.com` | none | 2 |
 | [mastra](observations/mastra.json) | `api.openai.com` | none | 2 |
+| [maxkb](observations/maxkb.json) | `api.openai.com` | none | 2 |
 | [mem0](observations/mem0.json) | `api.openai.com` | `us.i.posthog.com` | 4 |
 | [microsoft-prompt-flow](observations/microsoft-prompt-flow.json) | `api.openai.com` | none | 2 |
 | [mini-swe-agent](observations/mini-swe-agent.json) | `api.openai.com` | `raw.githubusercontent.com` | 2 |
@@ -114,16 +118,20 @@ A run in which the key was never seen going anywhere is not recorded at all. It 
 | [openhands](observations/openhands.json) | `api.openai.com` | `github.com`, `pypi.org`, `raw.githubusercontent.com` | 3 |
 | [opik](observations/opik.json) | `api.openai.com` | `o168229.ingest.us.sentry.io`, `raw.githubusercontent.com`, `stats.comet.com`, `www.comet.com` | 2 |
 | [paperqa2](observations/paperqa2.json) | `api.openai.com` | `raw.githubusercontent.com` | 2 |
+| [perplexica](observations/perplexica.json) | `api.openai.com` | none | 2 |
 | [pi](observations/pi.json) | `api.anthropic.com` | none | 3 |
 | [pipecat](observations/pipecat.json) | `api.openai.com` | none | 2 |
+| [plano](observations/plano.json) | `api.openai.com` | `files.pythonhosted.org`, `pypi.org` | 2 |
 | [portkey-ai-gateway](observations/portkey-ai-gateway.json) | `api.openai.com` | `registry.npmjs.org` | 2 |
 | [praisonai](observations/praisonai.json) | `api.openai.com` | none | 2 |
 | [presenton](observations/presenton.json) | `api.openai.com` | `pypi.org`, `us.i.posthog.com` | 2 |
+| [privategpt](observations/privategpt.json) | `api.openai.com` | none | 2 |
 | [promptfoo](observations/promptfoo.json) | `api.openai.com` | `a.promptfoo.app`, `api.promptfoo.dev`, `r.promptfoo.app` | 4 |
 | [pydanticai](observations/pydanticai.json) | `api.anthropic.com` | none | 3 |
 | [qwen-code](observations/qwen-code.json) | `api.openai.com` | `models.dev`; unread: `gb4w8c3ygj-default-sea.rum.aliyuncs.com` | 4 |
 | [ra-aid](observations/ra-aid.json) | `api.anthropic.com` | `raw.githubusercontent.com` | 2 |
 | [ragas](observations/ragas.json) | `api.openai.com` | none | 2 |
+| [screenshot-to-code](observations/screenshot-to-code.json) | `api.openai.com` | none | 2 |
 | [shellgpt-sgpt](observations/shellgpt-sgpt.json) | `api.openai.com` | none | 2 |
 | [sillytavern](observations/sillytavern.json) | `api.openai.com` | `registry.npmjs.org` | 2 |
 | [smolagents](observations/smolagents.json) | `api.openai.com` | none | 3 |
