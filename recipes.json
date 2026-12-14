@@ -1022,6 +1022,86 @@
       "key_shape": "openai",
       "expect": "api.openai.com",
       "note": "Graphiti's OpenAI client is asked once. No graph database is started."
+    },
+    {
+      "slug": "kubectl-ai",
+      "install": "mkdir -p ~/.local/bin && curl -sSL https://github.com/GoogleCloudPlatform/kubectl-ai/releases/latest/download/kubectl-ai_Linux_x86_64.tar.gz | tar xz -C ~/.local/bin kubectl-ai",
+      "version": "kubectl-ai version 2>/dev/null | head -n 1",
+      "run": "kubectl-ai --llm-provider=openai --model=gpt-4o --quiet 'Say hi'",
+      "timeout": 240,
+      "key_env": "OPENAI_API_KEY",
+      "key_shape": "openai",
+      "expect": "api.openai.com",
+      "note": "Run with no Kubernetes cluster to talk to: one prompt in its quiet mode."
+    },
+    {
+      "slug": "pr-agent",
+      "install": "pipx install uv > /dev/null && uv venv -q --python 3.12 ~/venv && uv pip install -q --python ~/venv/bin/python 'pr-agent[github]'",
+      "version": "uv pip show --python ~/venv/bin/python pr-agent 2>/dev/null | grep ^Version",
+      "run": "~/venv/bin/pr-agent --pr_url https://github.com/octocat/Hello-World/pull/1 review",
+      "timeout": 300,
+      "key_env": "OPENAI__KEY",
+      "key_shape": "openai",
+      "expect": "api.openai.com",
+      "note": "Asked to review one public pull request, with no GitHub token."
+    },
+    {
+      "slug": "nanocoder",
+      "install": "npm install -g @nanocollective/nanocoder",
+      "version": "nanocoder --version",
+      "run": "bash nanocoder.sh",
+      "timeout": 240,
+      "key_env": "OPENAI_API_KEY",
+      "key_shape": "openai",
+      "expect": "api.openai.com",
+      "script": "recipes/nanocoder.sh",
+      "note": "The steps are in recipes/nanocoder.sh: its config file is written with OpenAI as the one provider, then one prompt is run in non-interactive mode."
+    },
+    {
+      "slug": "code-puppy",
+      "install": "pipx install uv > /dev/null && uv tool install -q --python 3.12 code-puppy",
+      "version": "pup --version 2>/dev/null | tail -n 1",
+      "run": "pup -p 'Say hi'",
+      "timeout": 240,
+      "key_env": "OPENAI_API_KEY",
+      "key_shape": "openai",
+      "expect": "api.openai.com"
+    },
+    {
+      "slug": "openmanus",
+      "install": "pipx install uv > /dev/null && git clone -q --depth 1 https://github.com/FoundationAgents/OpenManus.git ~/OpenManus && cd ~/OpenManus && uv venv -q --python 3.12 && uv pip install -q -r requirements.txt",
+      "version": "git -C ~/OpenManus log -1 --format='commit %h (%cs)'",
+      "run": "bash openmanus.sh",
+      "timeout": 300,
+      "key_env": "OPENAI_API_KEY",
+      "key_shape": "openai",
+      "expect": "api.openai.com",
+      "script": "recipes/openmanus.sh",
+      "note": "Installed from its repository, as its README describes. The steps are in recipes/openmanus.sh: its config file is written with OpenAI as the provider, then one prompt is run."
+    },
+    {
+      "slug": "babeldoc",
+      "install": "pipx install uv > /dev/null && uv tool install -q --python 3.12 BabelDOC && uv venv -q --python 3.12 ~/venv && uv pip install -q --python ~/venv/bin/python pymupdf",
+      "version": "babeldoc --version 2>/dev/null | tail -n 1",
+      "run": "bash babeldoc.sh",
+      "timeout": 500,
+      "key_env": "OPENAI_API_KEY",
+      "key_shape": "openai",
+      "expect": "api.openai.com",
+      "script": "recipes/babeldoc.sh",
+      "note": "The steps are in recipes/babeldoc.sh: a one-page PDF is made and translated with OpenAI."
+    },
+    {
+      "slug": "stagehand",
+      "install": "mkdir -p ~/stage && cd ~/stage && npm init -y > /dev/null && npm install --silent @browserbasehq/stagehand zod && npx --yes playwright install chromium > /dev/null 2>&1",
+      "version": "node -p \"require(process.env.HOME+'/stage/node_modules/@browserbasehq/stagehand/package.json').version\"",
+      "run": "bash stagehand.sh",
+      "timeout": 300,
+      "key_env": "OPENAI_API_KEY",
+      "key_shape": "openai",
+      "expect": "api.openai.com",
+      "script": "recipes/stagehand.sh",
+      "note": "The steps are in recipes/stagehand.sh: a local headless browser opens example.com and is given one instruction."
     }
   ]
 }
