@@ -736,7 +736,7 @@
     },
     {
       "slug": "ra-aid",
-      "install": "pipx install uv > /dev/null && uv tool install -q --python 3.12 --with 'langgraph<0.3' --with 'langgraph-prebuilt<0.2' ra-aid",
+      "install": "pipx install uv > /dev/null && uv tool install -q --python 3.12 --with 'langgraph<0.3' --with 'langgraph-prebuilt<0.2' ra-aid && uv tool install -q ripgrep",
       "version": "ra-aid --version",
       "run": "ra-aid -m 'Say hi' --research-only",
       "timeout": 240,
@@ -748,12 +748,13 @@
       "slug": "trae-agent",
       "install": "pipx install uv > /dev/null && git clone -q --depth 1 https://github.com/bytedance/trae-agent.git ~/trae-agent && cd ~/trae-agent && uv sync -q --all-extras",
       "version": "git -C ~/trae-agent log -1 --format='commit %h (%cs)'",
-      "run": "bash -c \"cd ~/trae-agent && .venv/bin/trae-cli run 'Say hi' --provider openai --model gpt-4o\"",
+      "run": "bash trae-agent.sh",
       "timeout": 240,
       "key_env": "OPENAI_API_KEY",
       "key_shape": "openai",
       "expect": "api.openai.com",
-      "note": "Installed from its repository, as its README describes."
+      "note": "Installed from its repository, as its README describes. The steps are in recipes/trae-agent.sh: write its config file with OpenAI as the provider, then run one task.",
+      "script": "recipes/trae-agent.sh"
     },
     {
       "slug": "neovate-code",
