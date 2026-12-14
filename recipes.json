@@ -871,6 +871,100 @@
       "key_shape": "openai",
       "expect": "api.openai.com",
       "note": "The command-line tool in headless mode, with the model and key taken from environment variables."
+    },
+    {
+      "slug": "metagpt",
+      "install": "pipx install uv > /dev/null && uv venv -q --python 3.11 ~/venv && uv pip install -q --python ~/venv/bin/python metagpt",
+      "version": "uv pip show --python ~/venv/bin/python metagpt 2>/dev/null | grep ^Version",
+      "run": "bash metagpt.sh",
+      "timeout": 240,
+      "key_env": "OPENAI_API_KEY",
+      "key_shape": "openai",
+      "expect": "api.openai.com",
+      "script": "recipes/metagpt.sh",
+      "note": "The steps are in recipes/metagpt.sh: its config file is written with OpenAI as the provider, then its own LLM class is asked one thing. No team of agents is run."
+    },
+    {
+      "slug": "gpt-researcher",
+      "install": "python3 -m venv ~/venv && ~/venv/bin/pip -q install gpt-researcher duckduckgo-search",
+      "version": "~/venv/bin/pip show gpt-researcher 2>/dev/null | grep ^Version",
+      "run": "~/venv/bin/python -c \"import asyncio; from gpt_researcher import GPTResearcher; r=GPTResearcher(query='Why is the sky blue?', report_type='research_report'); asyncio.run(r.conduct_research())\"",
+      "timeout": 300,
+      "env": {
+        "RETRIEVER": "duckduckgo"
+      },
+      "key_env": "OPENAI_API_KEY",
+      "key_shape": "openai",
+      "expect": "api.openai.com",
+      "note": "Web search is set to DuckDuckGo, which needs no key, so the only key in the run is the model provider's."
+    },
+    {
+      "slug": "graphrag",
+      "install": "python3 -m venv ~/venv && ~/venv/bin/pip -q install graphrag",
+      "version": "~/venv/bin/pip show graphrag 2>/dev/null | grep ^Version",
+      "run": "bash graphrag.sh",
+      "timeout": 400,
+      "key_env": "GRAPHRAG_API_KEY",
+      "key_shape": "openai",
+      "expect": "api.openai.com",
+      "script": "recipes/graphrag.sh",
+      "note": "The steps are in recipes/graphrag.sh: its init command makes a project, one small text file is added, and the index is built."
+    },
+    {
+      "slug": "microsoft-prompt-flow",
+      "install": "python3 -m venv ~/venv && ~/venv/bin/pip -q install promptflow promptflow-tools",
+      "version": "~/venv/bin/pip show promptflow 2>/dev/null | grep ^Version",
+      "run": "bash microsoft-prompt-flow.sh",
+      "timeout": 240,
+      "key_env": "OPENAI_API_KEY",
+      "key_shape": "openai",
+      "expect": "api.openai.com",
+      "script": "recipes/microsoft-prompt-flow.sh",
+      "note": "The steps are in recipes/microsoft-prompt-flow.sh: a one-message prompty file is run once."
+    },
+    {
+      "slug": "voltagent",
+      "install": "mkdir -p ~/volt && cd ~/volt && npm init -y > /dev/null && npm install --silent @voltagent/core @ai-sdk/openai ai zod",
+      "version": "node -p \"require(process.env.HOME+'/volt/node_modules/@voltagent/core/package.json').version\"",
+      "run": "bash voltagent.sh",
+      "timeout": 240,
+      "key_env": "OPENAI_API_KEY",
+      "key_shape": "openai",
+      "expect": "api.openai.com",
+      "script": "recipes/voltagent.sh",
+      "note": "The steps are in recipes/voltagent.sh: one agent with OpenAI as its model is asked one thing."
+    },
+    {
+      "slug": "browser-use",
+      "install": "python3 -m venv ~/venv && ~/venv/bin/pip -q install browser-use",
+      "version": "~/venv/bin/pip show browser-use 2>/dev/null | grep ^Version",
+      "run": "~/venv/bin/python -c \"import asyncio; from browser_use import Agent, ChatOpenAI; asyncio.run(Agent(task='Say hi', llm=ChatOpenAI(model='gpt-4o-mini')).run(max_steps=1))\"",
+      "timeout": 300,
+      "key_env": "OPENAI_API_KEY",
+      "key_shape": "openai",
+      "expect": "api.openai.com"
+    },
+    {
+      "slug": "livekit-agents",
+      "install": "python3 -m venv ~/venv && ~/venv/bin/pip -q install livekit-agents livekit-plugins-openai",
+      "version": "~/venv/bin/pip show livekit-agents 2>/dev/null | grep ^Version",
+      "run": "bash livekit-agents.sh",
+      "timeout": 240,
+      "key_env": "OPENAI_API_KEY",
+      "key_shape": "openai",
+      "expect": "api.openai.com",
+      "script": "recipes/livekit-agents.sh",
+      "note": "The steps are in recipes/livekit-agents.sh: its OpenAI plugin is asked for one chat reply. No voice session is started."
+    },
+    {
+      "slug": "prompttools",
+      "install": "python3 -m venv ~/venv && ~/venv/bin/pip -q install prompttools",
+      "version": "~/venv/bin/pip show prompttools 2>/dev/null | grep ^Version",
+      "run": "~/venv/bin/python -c \"from prompttools.experiment import OpenAIChatExperiment; OpenAIChatExperiment(['gpt-3.5-turbo'], [[{'role':'user','content':'Say hi'}]]).run()\"",
+      "timeout": 240,
+      "key_env": "OPENAI_API_KEY",
+      "key_shape": "openai",
+      "expect": "api.openai.com"
     }
   ]
 }

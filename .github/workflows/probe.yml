@@ -101,5 +101,7 @@ jobs:
             echo "No change."
           else
             git commit -m "Observations from run ${GITHUB_RUN_ID}"
-            git push
+            # Someone may have pushed a recipe while the probes ran.
+            git pull --rebase || true
+            git push || { sleep 20; git pull --rebase && git push; }
           fi

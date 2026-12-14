@@ -324,5 +324,33 @@
       "what": "LiteLLM's model price list",
       "source": "path"
     }
+  },
+  "continue": {
+    "api.continue.dev": {
+      "what": "the tool's own service, asked for version information (GET /cn/info)",
+      "source": "path"
+    }
+  },
+  "nanobot": {
+    "openaipublic.blob.core.windows.net": {
+      "what": "download of OpenAI's tokenizer file",
+      "source": "path"
+    }
+  },
+  "cognee": {
+    "raw.githubusercontent.com": {
+      "what": "LiteLLM's model price list",
+      "source": "path"
+    },
+    "openaipublic.blob.core.windows.net": {
+      "what": "download of OpenAI's tokenizer file",
+      "source": "path"
+    }
+  },
+  "txtai": {
+    "raw.githubusercontent.com": {
+      "what": "LiteLLM's model price list",
+      "source": "path"
+    }
   }
 }
