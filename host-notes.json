@@ -272,5 +272,51 @@
       "what": "a lookup the browser itself makes for encrypted connections, not the extension",
       "source": "path"
     }
+  },
+  "mistral-vibe": {
+    "chat.mistral.ai": {
+      "what": "Mistral's own host, asked for the managed configuration for Vibe",
+      "source": "path",
+      "same_provider": true
+    },
+    "console.mistral.ai": {
+      "what": "Mistral's own host, asked which account the key belongs to",
+      "source": "path",
+      "same_provider": true
+    },
+    "experiments.mistral.services": {
+      "what": "an experiments service on Mistral's own domain",
+      "source": "path"
+    }
+  },
+  "open-interpreter": {
+    "app.posthog.com": {
+      "what": "analytics",
+      "source": "path"
+    },
+    "openaipublic.blob.core.windows.net": {
+      "what": "download of OpenAI's tokenizer file",
+      "source": "path"
+    },
+    "raw.githubusercontent.com": {
+      "what": "LiteLLM's model price list",
+      "source": "path"
+    }
+  },
+  "claude-code": {
+    "downloads.claude.ai": {
+      "what": "download of the model catalog",
+      "source": "path"
+    },
+    "http-intake.logs.us5.datadoghq.com": {
+      "what": "log upload to Datadog",
+      "source": "path"
+    }
+  },
+  "mini-swe-agent": {
+    "raw.githubusercontent.com": {
+      "what": "LiteLLM's model price list",
+      "source": "path"
+    }
   }
 }
