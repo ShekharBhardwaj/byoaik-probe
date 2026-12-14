@@ -33,7 +33,9 @@
           "path": "GET /BerriAI/litellm/main/model_prices_and_context_window.json",
           "with_key": false
         }
-      ]
+      ],
+      "what": "LiteLLM's model price list",
+      "what_source": "path"
     },
     {
       "host": "openaipublic.blob.core.windows.net",
@@ -43,17 +45,32 @@
           "path": "GET /encodings/cl100k_base.tiktoken",
           "with_key": false
         }
-      ]
+      ],
+      "what": "download of OpenAI's tokenizer file",
+      "what_source": "path"
     }
   ],
   "unread_hosts": [],
   "refused": [],
-  "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/49373786236",
+  "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/49375686441",
   "history": [
     {
       "ran_at": "2026-12-14",
       "version": "Version: 1.6.13",
       "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/49373786236",
+      "key_hosts": [
+        "api.openai.com"
+      ],
+      "other_hosts": [
+        "openaipublic.blob.core.windows.net",
+        "raw.githubusercontent.com"
+      ],
+      "unread_hosts": []
+    },
+    {
+      "ran_at": "2026-12-14",
+      "version": "Version: 1.6.13",
+      "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/49375686441",
       "key_hosts": [
         "api.openai.com"
       ],

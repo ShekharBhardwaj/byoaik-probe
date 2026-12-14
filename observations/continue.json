@@ -33,17 +33,31 @@
           "path": "GET /cn/info",
           "with_key": false
         }
-      ]
+      ],
+      "what": "the tool's own service, asked for version information (GET /cn/info)",
+      "what_source": "path"
     }
   ],
   "unread_hosts": [],
   "refused": [],
-  "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/49373786236",
+  "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/49375686441",
   "history": [
     {
       "ran_at": "2026-12-14",
       "version": "1.5.47",
       "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/49373786236",
+      "key_hosts": [
+        "api.openai.com"
+      ],
+      "other_hosts": [
+        "api.continue.dev"
+      ],
+      "unread_hosts": []
+    },
+    {
+      "ran_at": "2026-12-14",
+      "version": "1.5.47",
+      "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/49375686441",
       "key_hosts": [
         "api.openai.com"
       ],
