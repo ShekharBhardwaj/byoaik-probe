@@ -352,5 +352,11 @@
       "what": "LiteLLM's model price list",
       "source": "path"
     }
+  },
+  "browser-use": {
+    "eu.i.posthog.com": {
+      "what": "analytics",
+      "source": "path"
+    }
   }
 }

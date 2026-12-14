@@ -11,6 +11,8 @@ model:
     type: openai
     model: gpt-4o-mini
     api_key: ${env:OPENAI_API_KEY}
+  parameters:
+    max_tokens: 64
 inputs:
   question:
     type: string

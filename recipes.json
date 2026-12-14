@@ -874,7 +874,7 @@
     },
     {
       "slug": "metagpt",
-      "install": "pipx install uv > /dev/null && uv venv -q --python 3.11 ~/venv && uv pip install -q --python ~/venv/bin/python metagpt",
+      "install": "pipx install uv > /dev/null && uv venv -q --python 3.10 ~/venv && uv pip install -q --python ~/venv/bin/python metagpt",
       "version": "uv pip show --python ~/venv/bin/python metagpt 2>/dev/null | grep ^Version",
       "run": "bash metagpt.sh",
       "timeout": 240,
@@ -900,8 +900,8 @@
     },
     {
       "slug": "graphrag",
-      "install": "python3 -m venv ~/venv && ~/venv/bin/pip -q install graphrag",
-      "version": "~/venv/bin/pip show graphrag 2>/dev/null | grep ^Version",
+      "install": "pipx install uv > /dev/null && uv venv -q --python 3.12 ~/venv && uv pip install -q --python ~/venv/bin/python graphrag",
+      "version": "uv pip show --python ~/venv/bin/python graphrag 2>/dev/null | grep ^Version",
       "run": "bash graphrag.sh",
       "timeout": 400,
       "key_env": "GRAPHRAG_API_KEY",
@@ -924,7 +924,7 @@
     },
     {
       "slug": "voltagent",
-      "install": "mkdir -p ~/volt && cd ~/volt && npm init -y > /dev/null && npm install --silent @voltagent/core @ai-sdk/openai ai zod",
+      "install": "mkdir -p ~/volt && cd ~/volt && npm init -y > /dev/null && npm install --silent @voltagent/core '@ai-sdk/openai@^2' 'ai@^5' zod",
       "version": "node -p \"require(process.env.HOME+'/volt/node_modules/@voltagent/core/package.json').version\"",
       "run": "bash voltagent.sh",
       "timeout": 240,
@@ -955,16 +955,6 @@
       "expect": "api.openai.com",
       "script": "recipes/livekit-agents.sh",
       "note": "The steps are in recipes/livekit-agents.sh: its OpenAI plugin is asked for one chat reply. No voice session is started."
-    },
-    {
-      "slug": "prompttools",
-      "install": "python3 -m venv ~/venv && ~/venv/bin/pip -q install prompttools",
-      "version": "~/venv/bin/pip show prompttools 2>/dev/null | grep ^Version",
-      "run": "~/venv/bin/python -c \"from prompttools.experiment import OpenAIChatExperiment; OpenAIChatExperiment(['gpt-3.5-turbo'], [[{'role':'user','content':'Say hi'}]]).run()\"",
-      "timeout": 240,
-      "key_env": "OPENAI_API_KEY",
-      "key_shape": "openai",
-      "expect": "api.openai.com"
     }
   ]
 }
