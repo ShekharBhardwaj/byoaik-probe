@@ -37,7 +37,9 @@
           "path": "GET /gradio-messaging/en",
           "with_key": false
         }
-      ]
+      ],
+      "what": "a notice check by Gradio, the library its page is built with",
+      "what_source": "path"
     },
     {
       "host": "raw.githubusercontent.com",
@@ -51,7 +53,9 @@
           "path": "GET /nltk/nltk_data/gh-pages/packages/tokenizers/punkt_tab.zip",
           "with_key": false
         }
-      ]
+      ],
+      "what": "a text-splitting data file (NLTK) it downloads",
+      "what_source": "path"
     },
     {
       "host": "openaipublic.blob.core.windows.net",
@@ -61,7 +65,9 @@
           "path": "GET /encodings/cl100k_base.tiktoken",
           "with_key": false
         }
-      ]
+      ],
+      "what": "a public tokenizer file, used to count tokens",
+      "what_source": "path"
     },
     {
       "host": "huggingface.co",
@@ -79,7 +85,9 @@
           "path": "GET /api/resolve-cache/models/mistralai/Mixtral-8x7B-v0.1/fc7ac94680e38d7348cfa806e51218e6273104b0/tokenizer.json",
           "with_key": false
         }
-      ]
+      ],
+      "what": "a public tokenizer file, used to count tokens",
+      "what_source": "path"
     },
     {
       "host": "api.github.com",
@@ -89,17 +97,35 @@
           "path": "GET /repos/Cinnamon/kotaemon/releases/tags/v0.0.1",
           "with_key": false
         }
-      ]
+      ],
+      "what": "a check for a newer version",
+      "what_source": "path"
     }
   ],
   "unread_hosts": [],
   "refused": [],
-  "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/49415408438",
+  "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/49416410060",
   "history": [
     {
       "ran_at": "2026-12-14",
       "version": "image ghcr.io/cinnamon/kotaemon (digest 29cffbc182dd)",
       "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/49415408438",
+      "key_hosts": [
+        "api.openai.com"
+      ],
+      "other_hosts": [
+        "api.github.com",
+        "api.gradio.app",
+        "huggingface.co",
+        "openaipublic.blob.core.windows.net",
+        "raw.githubusercontent.com"
+      ],
+      "unread_hosts": []
+    },
+    {
+      "ran_at": "2026-12-14",
+      "version": "image ghcr.io/cinnamon/kotaemon (digest 29cffbc182dd)",
+      "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/49416410060",
       "key_hosts": [
         "api.openai.com"
       ],
