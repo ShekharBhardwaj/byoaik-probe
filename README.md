@@ -118,6 +118,7 @@ A run in which the key was never seen going anywhere is not recorded at all. It 
 | [pipecat](observations/pipecat.json) | `api.openai.com` | none | 2 |
 | [portkey-ai-gateway](observations/portkey-ai-gateway.json) | `api.openai.com` | `registry.npmjs.org` | 2 |
 | [praisonai](observations/praisonai.json) | `api.openai.com` | none | 2 |
+| [presenton](observations/presenton.json) | `api.openai.com` | `pypi.org`, `us.i.posthog.com` | 1 |
 | [promptfoo](observations/promptfoo.json) | `api.openai.com` | `a.promptfoo.app`, `api.promptfoo.dev`, `r.promptfoo.app` | 4 |
 | [pydanticai](observations/pydanticai.json) | `api.anthropic.com` | none | 3 |
 | [qwen-code](observations/qwen-code.json) | `api.openai.com` | `models.dev`; unread: `gb4w8c3ygj-default-sea.rum.aliyuncs.com` | 4 |
