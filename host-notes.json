@@ -378,5 +378,67 @@
       "what": "LiteLLM's model price list",
       "source": "path"
     }
+  },
+  "voltagent": {
+    "models.dev": {
+      "what": "a public catalogue of models",
+      "source": "path"
+    }
+  },
+  "graphrag": {
+    "raw.githubusercontent.com": {
+      "what": "LiteLLM's model price list",
+      "source": "path"
+    }
+  },
+  "crawl4ai": {
+    "example.com": {
+      "what": "the page it was asked to crawl",
+      "source": "path"
+    },
+    "clients2.google.com": {
+      "what": "a time check made by the Chromium browser it drives",
+      "source": "path"
+    },
+    "www.google.com": {
+      "what": "contacted by the Chromium browser it drives",
+      "source": "path"
+    },
+    "raw.githubusercontent.com": {
+      "what": "LiteLLM's model price list",
+      "source": "path"
+    }
+  },
+  "giskard": {
+    "api-eu.mixpanel.com": {
+      "what": "analytics",
+      "source": "path"
+    },
+    "ip-api.com": {
+      "what": "a lookup of the machine's public IP address and location (GET /json)",
+      "source": "path"
+    },
+    "raw.githubusercontent.com": {
+      "what": "LiteLLM's model price list",
+      "source": "path"
+    }
+  },
+  "opik": {
+    "www.comet.com": {
+      "what": "Comet's hosted Opik service: a health check, then uploads of trace and span batches",
+      "source": "path"
+    },
+    "stats.comet.com": {
+      "what": "usage data sent to Comet",
+      "source": "path"
+    },
+    "o168229.ingest.us.sentry.io": {
+      "what": "error reporting to Sentry",
+      "source": "path"
+    },
+    "raw.githubusercontent.com": {
+      "what": "LiteLLM's model price list",
+      "source": "path"
+    }
   }
 }

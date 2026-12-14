@@ -969,21 +969,6 @@
       "note": "The steps are in recipes/pipecat.sh: its OpenAI service is asked for one reply. No voice pipeline is started."
     },
     {
-      "slug": "pdfmathtranslate",
-      "install": "pipx install uv > /dev/null && uv venv -q --python 3.12 ~/venv && uv pip install -q --python ~/venv/bin/python pdf2zh",
-      "version": "uv pip show --python ~/venv/bin/python pdf2zh 2>/dev/null | grep ^Version",
-      "run": "bash pdfmathtranslate.sh",
-      "timeout": 400,
-      "env": {
-        "OPENAI_MODEL": "gpt-4o-mini"
-      },
-      "key_env": "OPENAI_API_KEY",
-      "key_shape": "openai",
-      "expect": "api.openai.com",
-      "script": "recipes/pdfmathtranslate.sh",
-      "note": "The steps are in recipes/pdfmathtranslate.sh: a one-page PDF is made and translated with OpenAI as the translation service."
-    },
-    {
       "slug": "giskard",
       "install": "pipx install uv > /dev/null && uv venv -q --python 3.11 ~/venv && uv pip install -q --python ~/venv/bin/python 'giskard[llm]'",
       "version": "uv pip show --python ~/venv/bin/python giskard 2>/dev/null | grep ^Version",
