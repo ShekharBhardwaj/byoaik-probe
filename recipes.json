@@ -737,7 +737,7 @@
     {
       "slug": "ra-aid",
       "install": "pipx install uv > /dev/null && uv tool install -q --python 3.12 --with 'langgraph<0.3' --with 'langgraph-prebuilt<0.2' ra-aid && uv tool install -q ripgrep",
-      "version": "ra-aid --version",
+      "version": "ra-aid --version 2>/dev/null | tail -n 1",
       "run": "ra-aid -m 'Say hi' --research-only",
       "timeout": 240,
       "key_env": "ANTHROPIC_API_KEY",
