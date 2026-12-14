@@ -38,12 +38,24 @@
   ],
   "unread_hosts": [],
   "refused": [],
-  "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/49305367668",
+  "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/49306582663",
   "history": [
     {
       "ran_at": "2026-12-14",
       "version": "/home/probe/.local/share/uv/tools/ra-aid/lib/python3.12/site-packages/langgraph/checkpoint/base/__init__.py:18: LangChainPendingDeprecationWarning: The default value of `allowed_objects` will change in a future version. Pass an explicit value (e.g., allowed_objects='messages' or allowed_objects='core') to suppress this warning.",
       "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/49305367668",
+      "key_hosts": [
+        "api.anthropic.com"
+      ],
+      "other_hosts": [
+        "raw.githubusercontent.com"
+      ],
+      "unread_hosts": []
+    },
+    {
+      "ran_at": "2026-12-14",
+      "version": "/home/probe/.local/share/uv/tools/ra-aid/lib/python3.12/site-packages/langgraph/checkpoint/base/__init__.py:18: LangChainPendingDeprecationWarning: The default value of `allowed_objects` will change in a future version. Pass an explicit value (e.g., allowed_objects='messages' or allowed_objects='core') to suppress this warning.",
+      "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/49306582663",
       "key_hosts": [
         "api.anthropic.com"
       ],
