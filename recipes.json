@@ -1057,6 +1057,57 @@
       "expect": "api.openai.com",
       "script": "recipes/babeldoc.sh",
       "note": "The steps are in recipes/babeldoc.sh: a one-page PDF is made and translated with OpenAI."
+    },
+    {
+      "slug": "llama-swap",
+      "install": "mkdir -p ~/.local/bin && V=\"$(curl -sSLI -o /dev/null -w '%{url_effective}' https://github.com/mostlygeek/llama-swap/releases/latest | sed 's#.*/v##')\" && curl -sSfL \"https://github.com/mostlygeek/llama-swap/releases/download/v$V/llama-swap_${V}_linux_amd64.tar.gz\" | tar xz -C ~/.local/bin llama-swap",
+      "version": "llama-swap --version 2>&1 | head -n 1",
+      "script": "recipes/llama-swap.sh",
+      "run": "bash llama-swap.sh",
+      "timeout": 240,
+      "key_env": "OPENAI_API_KEY",
+      "key_shape": "openai",
+      "expect": "api.openai.com",
+      "note": "A local model switcher, run from its release binary. The steps are in recipes/llama-swap.sh: OpenAI is added as a remote peer with the key, the one place it handles a key, and one chat request is sent through it."
+    },
+    {
+      "slug": "kong-ai-gateway",
+      "docker": true,
+      "install": "docker pull -q kong:latest && docker pull -q curlimages/curl:latest",
+      "version": "docker run --rm kong:latest kong version 2>/dev/null | head -n 1",
+      "script": "recipes/kong-ai-gateway.sh",
+      "run": "bash kong-ai-gateway.sh",
+      "timeout": 300,
+      "key_env": "OPENAI_API_KEY",
+      "key_shape": "openai",
+      "expect": "api.openai.com",
+      "note": "A gateway, run from its Docker image without a database. The steps are in recipes/kong-ai-gateway.sh: the ai-proxy plugin is set on one route with OpenAI as the provider and the key in its settings, and one chat request is sent through it."
+    },
+    {
+      "slug": "hugging-face-chat-ui",
+      "docker": true,
+      "install": "docker pull -q ghcr.io/huggingface/chat-ui-db:latest && docker pull -q curlimages/curl:latest",
+      "version": "docker image inspect ghcr.io/huggingface/chat-ui-db:latest --format 'image {{index .RepoDigests 0}}' | sed 's/@sha256:\\(.\\{12\\}\\).*/ (digest \\1)/'",
+      "script": "recipes/hugging-face-chat-ui.sh",
+      "run": "bash hugging-face-chat-ui.sh",
+      "timeout": 420,
+      "key_env": "OPENAI_API_KEY",
+      "key_shape": "openai",
+      "expect": "api.openai.com",
+      "note": "A web app, run from its Docker image with the key in the server's environment. The steps are in recipes/hugging-face-chat-ui.sh: the server lists the provider's models, then one conversation is started and one message sent."
+    },
+    {
+      "slug": "new-api",
+      "docker": true,
+      "install": "docker pull -q calciumion/new-api:latest && docker pull -q curlimages/curl:latest",
+      "version": "docker image inspect calciumion/new-api:latest --format 'image {{index .RepoDigests 0}}' | sed 's/@sha256:\\(.\\{12\\}\\).*/ (digest \\1)/'",
+      "script": "recipes/new-api.sh",
+      "run": "bash new-api.sh",
+      "timeout": 360,
+      "key_env": "OPENAI_API_KEY",
+      "key_shape": "openai",
+      "expect": "api.openai.com",
+      "note": "A gateway, run from its Docker image. The steps are in recipes/new-api.sh: finish first-run setup, sign in, add an OpenAI channel with the key through the admin page's own API, and use its test-channel call."
     }
   ]
 }
