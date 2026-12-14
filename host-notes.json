@@ -462,5 +462,11 @@
       "what": "a Microsoft telemetry collector (POST /OneCollector/1.0)",
       "source": "path"
     }
+  },
+  "nanocoder": {
+    "models.dev": {
+      "what": "a public catalogue of models",
+      "source": "path"
+    }
   }
 }

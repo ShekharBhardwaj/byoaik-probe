@@ -42,6 +42,7 @@ A run in which the key was never seen going anywhere is not recorded at all. It 
 | [aider](observations/aider.json) | `api.anthropic.com` | `pypi.org`, `raw.githubusercontent.com`, `us.i.posthog.com` (1 of 3 runs) | 3 |
 | [anythingllm](observations/anythingllm.json) | `api.openai.com` | `app.posthog.com`, `models.dev`, `raw.githubusercontent.com` | 4 |
 | [autogen](observations/autogen.json) | `api.openai.com` | none | 2 |
+| [babeldoc](observations/babeldoc.json) | `api.openai.com` | `huggingface.co`, `mobile.events.data.microsoft.com`, `raw.githubusercontent.com`, `us.aws.cdn.hf.co`, `www.modelscope.cn` (1 of 2 runs); unread: `www.modelscope.cn` (1 of 2 runs) | 2 |
 | [beeai-framework](observations/beeai-framework.json) | `api.openai.com` | none | 2 |
 | [bifrost](observations/bifrost.json) | `api.openai.com` | `getbifrost.ai` | 3 |
 | [bilingual-book-maker](observations/bilingual-book-maker.json) | `api.openai.com` | none | 2 |
@@ -74,6 +75,7 @@ A run in which the key was never seen going anywhere is not recorded at all. It 
 | [karakeep](observations/karakeep.json) | `api.openai.com` | `raw.githubusercontent.com` | 2 |
 | [kilo-code](observations/kilo-code.json) | `api.anthropic.com` | `ai-gateway.kilo.ai`, `models.dev`, `us.i.posthog.com` | 3 |
 | [kiss-translator](observations/kiss-translator.json) (in a browser) | `api.openai.com` | `fishjar.github.io`, `kiss-translator.rayjar.com` | 2 |
+| [kubectl-ai](observations/kubectl-ai.json) | `api.openai.com` | none | 2 |
 | [langchain](observations/langchain.json) | `api.openai.com` | none | 2 |
 | [langgraph](observations/langgraph.json) | `api.openai.com` | none | 2 |
 | [letta](observations/letta.json) | `api.openai.com` | `api.letta.com`, `registry.npmjs.org` | 3 |
@@ -92,6 +94,7 @@ A run in which the key was never seen going anywhere is not recorded at all. It 
 | [mistral-vibe](observations/mistral-vibe.json) | `api.mistral.ai`, `chat.mistral.ai`, `console.mistral.ai` | `experiments.mistral.services` | 2 |
 | [mlflow](observations/mlflow.json) | `api.openai.com` | none | 2 |
 | [nanobot](observations/nanobot.json) | `api.openai.com` | `openaipublic.blob.core.windows.net` (1 of 2 runs) | 2 |
+| [nanocoder](observations/nanocoder.json) | `api.openai.com` | `models.dev` | 2 |
 | [neovate-code](observations/neovate-code.json) | `api.openai.com` | none | 2 |
 | [nextchat](observations/nextchat.json) (in a browser) | `api.openai.com` | `api.github.com`, `fastly.jsdelivr.net`, `fonts.googleapis.com`, `fonts.gstatic.com`, `www.google-analytics.com`, `www.googletagmanager.com` | 2 |
 | [open-generative-ai](observations/open-generative-ai.json) (in a browser) | `api.muapi.ai` | `cdn.muapi.ai`, `d3adwkbyhxyrtq.cloudfront.net`, `registry.npmjs.org` | 2 |

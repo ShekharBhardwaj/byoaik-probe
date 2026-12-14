@@ -1057,18 +1057,6 @@
       "expect": "api.openai.com",
       "script": "recipes/babeldoc.sh",
       "note": "The steps are in recipes/babeldoc.sh: a one-page PDF is made and translated with OpenAI."
-    },
-    {
-      "slug": "stagehand",
-      "install": "mkdir -p ~/stage && cd ~/stage && npm init -y > /dev/null && npm install --silent @browserbasehq/stagehand zod && npx --yes playwright install chromium > /dev/null 2>&1",
-      "version": "node -p \"require(process.env.HOME+'/stage/node_modules/@browserbasehq/stagehand/package.json').version\"",
-      "run": "bash stagehand.sh",
-      "timeout": 300,
-      "key_env": "OPENAI_API_KEY",
-      "key_shape": "openai",
-      "expect": "api.openai.com",
-      "script": "recipes/stagehand.sh",
-      "note": "The steps are in recipes/stagehand.sh: a local headless browser opens example.com and is given one instruction."
     }
   ]
 }
