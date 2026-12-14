@@ -1173,6 +1173,45 @@
       "key_shape": "openai",
       "expect": "api.openai.com",
       "note": "A web app, run from its Docker image with the key in its environment (LLM=openai, OPENAI_API_KEY, OPENAI_MODEL) and image generation switched off. The steps are in recipes/presenton.sh: create the first account, sign in, ask for a one-slide presentation through the app's own API. The community gallery the README says is on by default is left on."
+    },
+    {
+      "slug": "perplexica",
+      "docker": true,
+      "install": "docker pull -q itzcrazykns1337/vane:latest && docker pull -q curlimages/curl:latest",
+      "version": "docker image inspect itzcrazykns1337/vane:latest --format 'image {{index .RepoDigests 0}}' | sed 's/@sha256:\\(.\\{12\\}\\).*/ (digest \\1)/'",
+      "script": "recipes/perplexica.sh",
+      "run": "bash perplexica.sh",
+      "timeout": 600,
+      "key_env": "OPENAI_API_KEY",
+      "key_shape": "openai",
+      "expect": "api.openai.com",
+      "note": "A search app now named Vane, run from its Docker image, which includes its own SearxNG. The steps are in recipes/perplexica.sh: add OpenAI as a provider with the key through the app's own API, mark setup as done, send one search question."
+    },
+    {
+      "slug": "plano",
+      "docker": true,
+      "install": "docker pull -q katanemo/plano:0.4.40 && docker pull -q curlimages/curl:latest",
+      "version": "docker image inspect katanemo/plano:0.4.40 --format 'image {{index .RepoDigests 0}}' | sed 's/@sha256:\\(.\\{12\\}\\).*/ (digest \\1)/'",
+      "script": "recipes/plano.sh",
+      "run": "bash plano.sh",
+      "timeout": 420,
+      "key_env": "OPENAI_API_KEY",
+      "key_shape": "openai",
+      "expect": "api.openai.com",
+      "note": "A gateway, run from its Docker image with the key in its environment and a config file that names OpenAI as the model provider. The steps are in recipes/plano.sh: start the container the way the project's own planoai command does, send one chat request to the model listener on port 12000."
+    },
+    {
+      "slug": "maxkb",
+      "docker": true,
+      "install": "docker pull -q 1panel/maxkb:latest && docker pull -q curlimages/curl:latest",
+      "version": "docker image inspect 1panel/maxkb:latest --format 'image {{index .RepoDigests 0}}' | sed 's/@sha256:\\(.\\{12\\}\\).*/ (digest \\1)/'",
+      "script": "recipes/maxkb.sh",
+      "run": "bash maxkb.sh",
+      "timeout": 900,
+      "key_env": "OPENAI_API_KEY",
+      "key_shape": "openai",
+      "expect": "api.openai.com",
+      "note": "A web app, run from its single Docker image. The steps are in recipes/maxkb.sh: sign in with the documented default admin account, then add an OpenAI model with the key through the admin page's own API, which checks the key by sending one request to the provider."
     }
   ]
 }
