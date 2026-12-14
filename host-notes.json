@@ -358,5 +358,25 @@
       "what": "analytics",
       "source": "path"
     }
+  },
+  "openhands": {
+    "raw.githubusercontent.com": {
+      "what": "LiteLLM's model price list",
+      "source": "path"
+    },
+    "github.com": {
+      "what": "download of the project's own extensions repository",
+      "source": "path"
+    },
+    "pypi.org": {
+      "what": "version lookup on PyPI",
+      "source": "path"
+    }
+  },
+  "paperqa2": {
+    "raw.githubusercontent.com": {
+      "what": "LiteLLM's model price list",
+      "source": "path"
+    }
   }
 }
