@@ -1212,6 +1212,70 @@
       "key_shape": "openai",
       "expect": "api.openai.com",
       "note": "A web app, run from its single Docker image. The steps are in recipes/maxkb.sh: sign in with the documented default admin account, then add an OpenAI model with the key through the admin page's own API, which checks the key by sending one request to the provider."
+    },
+    {
+      "slug": "kotaemon",
+      "docker": true,
+      "install": "docker pull -q ghcr.io/cinnamon/kotaemon:main-lite && docker pull -q curlimages/curl:latest",
+      "version": "docker image inspect ghcr.io/cinnamon/kotaemon:main-lite --format 'image {{index .RepoDigests 0}}' | sed 's/@sha256:\\(.\\{12\\}\\).*/ (digest \\1)/'",
+      "script": "recipes/kotaemon.sh",
+      "run": "bash kotaemon.sh",
+      "timeout": 900,
+      "key_env": "OPENAI_API_KEY",
+      "key_shape": "openai",
+      "expect": "api.openai.com",
+      "note": "A web app (Gradio), run from its lite Docker image with the key in the server's environment as OPENAI_API_KEY. The steps are in recipes/kotaemon.sh: sign in as the default admin user, press the Test button for the openai model in Resources through the page's own queue calls, then send one chat message. No browser is used."
+    },
+    {
+      "slug": "privategpt",
+      "docker": true,
+      "install": "docker pull -q zylonai/private-gpt:latest && docker pull -q curlimages/curl:latest",
+      "version": "docker image inspect zylonai/private-gpt:latest --format 'image {{index .RepoDigests 0}}' | sed 's/@sha256:\\(.\\{12\\}\\).*/ (digest \\1)/'",
+      "script": "recipes/privategpt.sh",
+      "run": "bash privategpt.sh",
+      "timeout": 600,
+      "key_env": "OPENAI_API_KEY",
+      "key_shape": "openai",
+      "expect": "api.openai.com",
+      "note": "An API server, run from its Docker image. The steps are in recipes/privategpt.sh: the key is given in the documented OPENAI_API_KEY environment variable (the default provider address is api.openai.com), the server asks the provider for its model list on start, then one message is sent through the server's own /v1/messages API."
+    },
+    {
+      "slug": "docsgpt",
+      "docker": true,
+      "install": "docker pull -q arc53/docsgpt:latest && docker pull -q arc53/docsgpt-postgres:16-0.8.7 && docker pull -q redis:6-alpine && docker pull -q curlimages/curl:latest",
+      "version": "docker image inspect arc53/docsgpt:latest --format 'image {{index .RepoDigests 0}}' | sed 's/@sha256:\\(.\\{12\\}\\).*/ (digest \\1)/'",
+      "script": "recipes/docsgpt.sh",
+      "run": "bash docsgpt.sh",
+      "timeout": 900,
+      "key_env": "OPENAI_API_KEY",
+      "key_shape": "openai",
+      "expect": "api.openai.com",
+      "note": "A web app, run from its Docker image with the project's Postgres image and Redis. The steps are in recipes/docsgpt.sh: the key is given in the server's environment (LLM_PROVIDER=openai, LLM_NAME, API_KEY), as the project's .env file does, and one question is sent to the app's own /api/answer route with no documents."
+    },
+    {
+      "slug": "screenshot-to-code",
+      "install": "pipx install uv > /dev/null && uv tool install -q poetry && git clone -q --depth 1 https://github.com/abi/screenshot-to-code.git ~/screenshot-to-code && cd ~/screenshot-to-code/backend && uv venv -q --python 3.12 .venv && VIRTUAL_ENV=\"$PWD/.venv\" PATH=\"$PWD/.venv/bin:$PATH\" poetry install -q --only main --no-interaction",
+      "version": "git -C ~/screenshot-to-code log -1 --format='commit %h (%cs)'",
+      "script": "recipes/screenshot-to-code.sh",
+      "run": "bash screenshot-to-code.sh",
+      "timeout": 420,
+      "key_env": "OPENAI_API_KEY",
+      "key_shape": "openai",
+      "expect": "api.openai.com",
+      "note": "A web app, its backend installed from the repository and run as a local server with the key in OPENAI_API_KEY, as its README describes. The steps are in recipes/screenshot-to-code.sh: start the backend, then request one code generation from a tiny image over the WebSocket route its web page uses. The backend picks the OpenAI models itself."
+    },
+    {
+      "slug": "bolt-diy",
+      "docker": true,
+      "install": "docker pull -q ghcr.io/stackblitz-labs/bolt.diy:latest && docker pull -q curlimages/curl:latest",
+      "version": "docker image inspect ghcr.io/stackblitz-labs/bolt.diy:latest --format 'image {{index .RepoDigests 0}}' | sed 's/@sha256:\\(.\\{12\\}\\).*/ (digest \\1)/'",
+      "script": "recipes/bolt-diy.sh",
+      "run": "bash bolt-diy.sh",
+      "timeout": 600,
+      "key_env": "OPENAI_API_KEY",
+      "key_shape": "openai",
+      "expect": "api.openai.com",
+      "note": "A web app, run from the project's published Docker image. The steps are in recipes/bolt-diy.sh: the key is given in the container's environment and in the apiKeys cookie the web page uses, then the page's enhance-prompt call and the one-shot model call are made with OpenAI and gpt-4o-mini selected."
     }
   ]
 }
