@@ -468,5 +468,39 @@
       "what": "a public catalogue of models",
       "source": "path"
     }
+  },
+  "gpt-load": {
+    "models.dev": {
+      "what": "a public catalogue of models",
+      "source": "path"
+    },
+    "raw.githubusercontent.com": {
+      "what": "a public list of models, fetched from GitHub",
+      "source": "path"
+    }
+  },
+  "tabby": {
+    "app.tabbyml.com": {
+      "what": "the maker's usage reporting",
+      "source": "path"
+    }
+  },
+  "langflow": {
+    "api.segment.io": {
+      "what": "usage tracking sent to Segment",
+      "source": "path"
+    },
+    "models.dev": {
+      "what": "a public catalogue of models",
+      "source": "path"
+    },
+    "pypi.org": {
+      "what": "a check for a newer version",
+      "source": "path"
+    },
+    "raw.githubusercontent.com": {
+      "what": "LiteLLM's public list of model prices",
+      "source": "path"
+    }
   }
 }

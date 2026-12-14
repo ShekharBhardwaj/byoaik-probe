@@ -64,6 +64,7 @@ A run in which the key was never seen going anywhere is not recorded at all. It 
 | [gemini-cli](observations/gemini-cli.json) | `generativelanguage.googleapis.com` | `play.googleapis.com` | 4 |
 | [giskard](observations/giskard.json) | `api.openai.com` | `api-eu.mixpanel.com`, `ip-api.com`, `raw.githubusercontent.com` | 2 |
 | [goose](observations/goose.json) | `api.openai.com` | `models.dev` | 3 |
+| [gpt-load](observations/gpt-load.json) | `api.openai.com` | `models.dev`, `raw.githubusercontent.com` | 2 |
 | [gpt-researcher](observations/gpt-researcher.json) | `api.openai.com` | none | 2 |
 | [gptme](observations/gptme.json) | `api.openai.com` | `openaipublic.blob.core.windows.net` | 3 |
 | [graphiti](observations/graphiti.json) | `api.openai.com` | none | 2 |
@@ -79,6 +80,7 @@ A run in which the key was never seen going anywhere is not recorded at all. It 
 | [kong-ai-gateway](observations/kong-ai-gateway.json) | `api.openai.com` | none | 2 |
 | [kubectl-ai](observations/kubectl-ai.json) | `api.openai.com` | none | 2 |
 | [langchain](observations/langchain.json) | `api.openai.com` | none | 2 |
+| [langflow](observations/langflow.json) | `api.openai.com` | `api.segment.io`, `models.dev`, `pypi.org`, `raw.githubusercontent.com` | 2 |
 | [langgraph](observations/langgraph.json) | `api.openai.com` | none | 2 |
 | [letta](observations/letta.json) | `api.openai.com` | `api.letta.com`, `registry.npmjs.org` | 3 |
 | [librechat](observations/librechat.json) | `api.openai.com` | `registry.npmjs.org` | 2 |
@@ -96,6 +98,7 @@ A run in which the key was never seen going anywhere is not recorded at all. It 
 | [mini-swe-agent](observations/mini-swe-agent.json) | `api.openai.com` | `raw.githubusercontent.com` | 2 |
 | [mistral-vibe](observations/mistral-vibe.json) | `api.mistral.ai`, `chat.mistral.ai`, `console.mistral.ai` | `experiments.mistral.services` | 2 |
 | [mlflow](observations/mlflow.json) | `api.openai.com` | none | 2 |
+| [moneyprinterturbo](observations/moneyprinterturbo.json) | `api.openai.com` | none | 2 |
 | [nanobot](observations/nanobot.json) | `api.openai.com` | `openaipublic.blob.core.windows.net` (1 of 2 runs) | 2 |
 | [nanocoder](observations/nanocoder.json) | `api.openai.com` | `models.dev` | 2 |
 | [neovate-code](observations/neovate-code.json) | `api.openai.com` | none | 2 |
@@ -124,6 +127,7 @@ A run in which the key was never seen going anywhere is not recorded at all. It 
 | [sillytavern](observations/sillytavern.json) | `api.openai.com` | `registry.npmjs.org` | 2 |
 | [smolagents](observations/smolagents.json) | `api.openai.com` | none | 3 |
 | [summarize](observations/summarize.json) | `api.openai.com` | `example.com` | 2 |
+| [tabby](observations/tabby.json) | `api.openai.com` | `app.tabbyml.com` | 2 |
 | [trae-agent](observations/trae-agent.json) | `api.openai.com` | none | 2 |
 | [txtai](observations/txtai.json) | `api.openai.com` | `raw.githubusercontent.com` | 2 |
 | [voltagent](observations/voltagent.json) | `api.openai.com` | `models.dev` | 2 |

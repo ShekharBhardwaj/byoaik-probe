@@ -1149,19 +1149,6 @@
       "note": "A video maker, run from its Docker image as its API server with the key in config.toml. The steps are in recipes/moneyprinterturbo.sh: copy the example config out of the image, set OpenAI as the provider with the key, call the script-writing endpoint once. No video is made."
     },
     {
-      "slug": "flowise",
-      "docker": true,
-      "install": "docker pull -q flowiseai/flowise:latest && docker pull -q curlimages/curl:latest",
-      "version": "docker image inspect flowiseai/flowise:latest --format 'image {{index .RepoDigests 0}}' | sed 's/@sha256:\\(.\\{12\\}\\).*/ (digest \\1)/'",
-      "script": "recipes/flowise.sh",
-      "run": "bash flowise.sh",
-      "timeout": 420,
-      "key_env": "OPENAI_API_KEY",
-      "key_shape": "openai",
-      "expect": "api.openai.com",
-      "note": "A web app, run from its Docker image. The steps are in recipes/flowise.sh: create the first account, sign in, save the key as an OpenAI credential through the app's own API, save the built-in Conversation Chain template as a chatflow using that credential, and send one message to its prediction address."
-    },
-    {
       "slug": "langflow",
       "docker": true,
       "install": "docker pull -q langflowai/langflow:latest && docker pull -q curlimages/curl:latest",
@@ -1181,7 +1168,7 @@
       "version": "docker image inspect ghcr.io/presenton/presenton:latest --format 'image {{index .RepoDigests 0}}' | sed 's/@sha256:\\(.\\{12\\}\\).*/ (digest \\1)/'",
       "script": "recipes/presenton.sh",
       "run": "bash presenton.sh",
-      "timeout": 480,
+      "timeout": 900,
       "key_env": "OPENAI_API_KEY",
       "key_shape": "openai",
       "expect": "api.openai.com",
