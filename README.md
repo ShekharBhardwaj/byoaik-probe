@@ -71,10 +71,12 @@ A run in which the key was never seen going anywhere is not recorded at all. It 
 | [grok-cli](observations/grok-cli.json) | `api.x.ai` | none | 2 |
 | [guidance](observations/guidance.json) | `api.openai.com` | none | 2 |
 | [haystack](observations/haystack.json) | `api.openai.com` | none | 2 |
+| [hugging-face-chat-ui](observations/hugging-face-chat-ui.json) | `api.openai.com` | none | 2 |
 | [jupyter-ai](observations/jupyter-ai.json) | `api.openai.com` | none | 2 |
 | [karakeep](observations/karakeep.json) | `api.openai.com` | `raw.githubusercontent.com` | 2 |
 | [kilo-code](observations/kilo-code.json) | `api.anthropic.com` | `ai-gateway.kilo.ai`, `models.dev`, `us.i.posthog.com` | 3 |
 | [kiss-translator](observations/kiss-translator.json) (in a browser) | `api.openai.com` | `fishjar.github.io`, `kiss-translator.rayjar.com` | 2 |
+| [kong-ai-gateway](observations/kong-ai-gateway.json) | `api.openai.com` | none | 2 |
 | [kubectl-ai](observations/kubectl-ai.json) | `api.openai.com` | none | 2 |
 | [langchain](observations/langchain.json) | `api.openai.com` | none | 2 |
 | [langgraph](observations/langgraph.json) | `api.openai.com` | none | 2 |
@@ -83,6 +85,7 @@ A run in which the key was never seen going anywhere is not recorded at all. It 
 | [lightrag](observations/lightrag.json) | `api.openai.com` | none | 2 |
 | [litellm](observations/litellm.json) | `api.openai.com` | `raw.githubusercontent.com` | 3 |
 | [livekit-agents](observations/livekit-agents.json) | `api.openai.com` | none | 2 |
+| [llama-swap](observations/llama-swap.json) | `api.openai.com` | none | 2 |
 | [llamaindex](observations/llamaindex.json) | `api.openai.com` | none | 2 |
 | [llm](observations/llm.json) | `api.openai.com` | none | 3 |
 | [lobechat](observations/lobechat.json) | `api.openai.com` | none | 2 |
@@ -96,6 +99,7 @@ A run in which the key was never seen going anywhere is not recorded at all. It 
 | [nanobot](observations/nanobot.json) | `api.openai.com` | `openaipublic.blob.core.windows.net` (1 of 2 runs) | 2 |
 | [nanocoder](observations/nanocoder.json) | `api.openai.com` | `models.dev` | 2 |
 | [neovate-code](observations/neovate-code.json) | `api.openai.com` | none | 2 |
+| [new-api](observations/new-api.json) | `api.openai.com` | none | 2 |
 | [nextchat](observations/nextchat.json) (in a browser) | `api.openai.com` | `api.github.com`, `fastly.jsdelivr.net`, `fonts.googleapis.com`, `fonts.gstatic.com`, `www.google-analytics.com`, `www.googletagmanager.com` | 2 |
 | [open-generative-ai](observations/open-generative-ai.json) (in a browser) | `api.muapi.ai` | `cdn.muapi.ai`, `d3adwkbyhxyrtq.cloudfront.net`, `registry.npmjs.org` | 2 |
 | [open-interpreter](observations/open-interpreter.json) | `api.openai.com` | `app.posthog.com`, `openaipublic.blob.core.windows.net`, `raw.githubusercontent.com` | 2 |

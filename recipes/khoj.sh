@@ -18,7 +18,7 @@ docker run -d --name khoj --network "$PROBE_NET" -p 127.0.0.1:42110:42110 \
 B=http://127.0.0.1:42110
 for _ in $(seq 1 150); do curl -sf -o /dev/null -m 5 "$B/api/health" && break; sleep 2; done
 curl -sS -o /dev/null -w "server: %{http_code}\n" -m 5 "$B/api/health" || { docker logs --tail 40 khoj 2>&1 | cut -c1-220; exit 1; }
-curl -sS -m 90 -w "\nchat: %{http_code}\n" "$B/api/chat" -H 'Content-Type: application/json' -d '{"q":"Say hi","stream":false}' | tail -c 400 | sed "s/$OPENAI_API_KEY/<test key>/g"
+curl -sS -m 90 -w "\nchat: %{http_code}\n" "$B/api/chat" -H 'Content-Type: application/json' -d '{"q":"Say hi","stream":true}' | tail -c 400 | sed "s/$OPENAI_API_KEY/<test key>/g"
 sleep 8
 docker logs --tail 25 khoj 2>&1 | sed "s/$OPENAI_API_KEY/<test key>/g" | cut -c1-220
 exit 0
