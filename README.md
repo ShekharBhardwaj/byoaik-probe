@@ -51,6 +51,7 @@ A run in which the key was never seen going anywhere is not recorded at all. It 
 | [codewhale](observations/codewhale.json) | `api.anthropic.com` | `telemetry.codewhale.net` | 3 |
 | [cognee](observations/cognee.json) | `api.openai.com` | `openaipublic.blob.core.windows.net`, `raw.githubusercontent.com` | 2 |
 | [continue](observations/continue.json) | `api.openai.com` | `api.continue.dev` | 2 |
+| [crawl4ai](observations/crawl4ai.json) | `api.openai.com` | `clients2.google.com`, `example.com`, `raw.githubusercontent.com`; unread: `www.google.com` | 2 |
 | [crewai](observations/crewai.json) | `api.openai.com` | none | 3 |
 | [crush](observations/crush.json) | `api.anthropic.com` | `api.github.com`, `catwalk.charm.land`, `data.charm.land`, `hyper.charm.land` | 4 |
 | [deep-research](observations/deep-research.json) | `api.openai.com` | none | 2 |
@@ -60,12 +61,16 @@ A run in which the key was never seen going anywhere is not recorded at all. It 
 | [forge](observations/forge.json) | `api.anthropic.com`, `api.forgecode.dev` (2 of 4 runs) | none; unread: `api.forgecode.dev` (1 of 4 runs), `us.i.posthog.com` | 4 |
 | [garak](observations/garak.json) | `api.openai.com` | none | 2 |
 | [gemini-cli](observations/gemini-cli.json) | `generativelanguage.googleapis.com` | `play.googleapis.com` | 4 |
+| [giskard](observations/giskard.json) | `api.openai.com` | `api-eu.mixpanel.com`, `ip-api.com`, `raw.githubusercontent.com` | 2 |
 | [goose](observations/goose.json) | `api.openai.com` | `models.dev` | 3 |
 | [gpt-researcher](observations/gpt-researcher.json) | `api.openai.com` | none | 2 |
 | [gptme](observations/gptme.json) | `api.openai.com` | `openaipublic.blob.core.windows.net` | 3 |
+| [graphiti](observations/graphiti.json) | `api.openai.com` | none | 2 |
+| [graphrag](observations/graphrag.json) | `api.openai.com` | `raw.githubusercontent.com` | 2 |
 | [grok-cli](observations/grok-cli.json) | `api.x.ai` | none | 2 |
 | [guidance](observations/guidance.json) | `api.openai.com` | none | 2 |
 | [haystack](observations/haystack.json) | `api.openai.com` | none | 2 |
+| [jupyter-ai](observations/jupyter-ai.json) | `api.openai.com` | none | 2 |
 | [karakeep](observations/karakeep.json) | `api.openai.com` | `raw.githubusercontent.com` | 2 |
 | [kilo-code](observations/kilo-code.json) | `api.anthropic.com` | `ai-gateway.kilo.ai`, `models.dev`, `us.i.posthog.com` | 3 |
 | [kiss-translator](observations/kiss-translator.json) (in a browser) | `api.openai.com` | `fishjar.github.io`, `kiss-translator.rayjar.com` | 2 |
@@ -85,6 +90,7 @@ A run in which the key was never seen going anywhere is not recorded at all. It 
 | [microsoft-prompt-flow](observations/microsoft-prompt-flow.json) | `api.openai.com` | none | 2 |
 | [mini-swe-agent](observations/mini-swe-agent.json) | `api.openai.com` | `raw.githubusercontent.com` | 2 |
 | [mistral-vibe](observations/mistral-vibe.json) | `api.mistral.ai`, `chat.mistral.ai`, `console.mistral.ai` | `experiments.mistral.services` | 2 |
+| [mlflow](observations/mlflow.json) | `api.openai.com` | none | 2 |
 | [nanobot](observations/nanobot.json) | `api.openai.com` | `openaipublic.blob.core.windows.net` (1 of 2 runs) | 2 |
 | [neovate-code](observations/neovate-code.json) | `api.openai.com` | none | 2 |
 | [nextchat](observations/nextchat.json) (in a browser) | `api.openai.com` | `api.github.com`, `fastly.jsdelivr.net`, `fonts.googleapis.com`, `fonts.gstatic.com`, `www.google-analytics.com`, `www.googletagmanager.com` | 2 |
@@ -96,8 +102,10 @@ A run in which the key was never seen going anywhere is not recorded at all. It 
 | [opencode](observations/opencode.json) | `api.anthropic.com` | `models.opencode.ai`, `registry.npmjs.org` | 3 |
 | [opencommit](observations/opencommit.json) | `api.openai.com` | `registry.npmjs.org` | 2 |
 | [openhands](observations/openhands.json) | `api.openai.com` | `github.com`, `pypi.org`, `raw.githubusercontent.com` | 3 |
+| [opik](observations/opik.json) | `api.openai.com` | `o168229.ingest.us.sentry.io`, `raw.githubusercontent.com`, `stats.comet.com`, `www.comet.com` | 2 |
 | [paperqa2](observations/paperqa2.json) | `api.openai.com` | `raw.githubusercontent.com` | 2 |
 | [pi](observations/pi.json) | `api.anthropic.com` | none | 3 |
+| [pipecat](observations/pipecat.json) | `api.openai.com` | none | 2 |
 | [portkey-ai-gateway](observations/portkey-ai-gateway.json) | `api.openai.com` | `registry.npmjs.org` | 2 |
 | [praisonai](observations/praisonai.json) | `api.openai.com` | none | 2 |
 | [promptfoo](observations/promptfoo.json) | `api.openai.com` | `a.promptfoo.app`, `api.promptfoo.dev`, `r.promptfoo.app` | 4 |
@@ -111,6 +119,7 @@ A run in which the key was never seen going anywhere is not recorded at all. It 
 | [summarize](observations/summarize.json) | `api.openai.com` | `example.com` | 2 |
 | [trae-agent](observations/trae-agent.json) | `api.openai.com` | none | 2 |
 | [txtai](observations/txtai.json) | `api.openai.com` | `raw.githubusercontent.com` | 2 |
+| [voltagent](observations/voltagent.json) | `api.openai.com` | `models.dev` | 2 |
 
 **Forge.** On one of three runs the test key was seen in a request to Forge's own host, `api.forgecode.dev` (`GET /auth/user`, in the `Authorization` header). On another run that connection was opened but not read, and on the third it was not made. In Forge's source at v2.13.21, startup looks up the signed-in user by sending the default provider's API key as a bearer token to that endpoint, in a background task ([forge_api.rs](https://github.com/antinomyhq/forge/blob/v2.13.21/crates/forge_api/src/forge_api.rs), [auth.rs](https://github.com/antinomyhq/forge/blob/v2.13.21/crates/forge_services/src/auth.rs)). The recipe set the key through `ANTHROPIC_API_KEY`, which Forge migrates into its credential store on first run.
 
