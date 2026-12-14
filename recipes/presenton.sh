@@ -27,6 +27,8 @@ echo
 # First-run account, made up for this run only.
 ACCOUNT='{"username":"probe","password":"probe-Password-1"}'
 J="$(mktemp)"
+# The page answers before the server behind it has finished starting, so wait for that too.
+for _ in $(seq 1 45); do [ "$(curl -s -o /dev/null -w '%{http_code}' -m 10 "$B/auth/login" -H 'Content-Type: application/json' -d '{}')" != 502 ] && break; sleep 4; done
 curl -sS -o /dev/null -w "create first account: %{http_code}\n" "$B/auth/setup" -H 'Content-Type: application/json' -d "$ACCOUNT"
 curl -sS -o /dev/null -w "sign in: %{http_code}\n" -c "$J" "$B/auth/login" -H 'Content-Type: application/json' -d "$ACCOUNT"
 # One slide, default template. The server asks the model for the outline first;

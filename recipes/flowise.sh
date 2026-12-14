@@ -9,7 +9,6 @@
 # a container needs in order to be read by the probe.
 set -u
 docker run -d --name flowise --network "$PROBE_NET" -p 127.0.0.1:3000:3000 \
-  -e PORT=3000 -e SECURE_COOKIES=false \
   -v "$PROBE_CA:/probe-ca.crt:ro" -e NODE_EXTRA_CA_CERTS=/probe-ca.crt -e SSL_CERT_FILE=/probe-ca.crt \
   flowiseai/flowise:latest > /dev/null
 B=http://127.0.0.1:3000/api/v1
