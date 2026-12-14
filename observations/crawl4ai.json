@@ -33,7 +33,9 @@
           "path": "GET /time/1/current",
           "with_key": false
         }
-      ]
+      ],
+      "what": "a time check made by the Chromium browser it drives",
+      "what_source": "path"
     },
     {
       "host": "example.com",
@@ -47,7 +49,9 @@
           "path": "GET /s.js",
           "with_key": false
         }
-      ]
+      ],
+      "what": "the page it was asked to crawl",
+      "what_source": "path"
     },
     {
       "host": "raw.githubusercontent.com",
@@ -57,30 +61,50 @@
           "path": "GET /BerriAI/litellm/main/model_prices_and_context_window.json",
           "with_key": false
         }
-      ]
+      ],
+      "what": "LiteLLM's model price list",
+      "what_source": "path"
     }
   ],
   "unread_hosts": [
     {
-      "host": "www.google.com"
+      "host": "www.google.com",
+      "what": "contacted by the Chromium browser it drives",
+      "what_source": "path"
     }
   ],
   "refused": [
     {
-      "to": "142.251.155.119 UDP 443",
-      "count": 2
+      "to": "142.251.153.119 UDP 443",
+      "count": 1
     },
     {
-      "to": "104.20.23.154 UDP 443",
+      "to": "142.251.156.119 UDP 443",
       "count": 1
     }
   ],
-  "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/49392007797",
+  "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/49392629709",
   "history": [
     {
       "ran_at": "2026-12-14",
       "version": "Version: 0.9.6",
       "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/49392007797",
+      "key_hosts": [
+        "api.openai.com"
+      ],
+      "other_hosts": [
+        "clients2.google.com",
+        "example.com",
+        "raw.githubusercontent.com"
+      ],
+      "unread_hosts": [
+        "www.google.com"
+      ]
+    },
+    {
+      "ran_at": "2026-12-14",
+      "version": "Version: 0.9.6",
+      "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/49392629709",
       "key_hosts": [
         "api.openai.com"
       ],

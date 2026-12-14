@@ -33,7 +33,9 @@
           "path": "GET /BerriAI/litellm/main/model_prices_and_context_window.json",
           "with_key": false
         }
-      ]
+      ],
+      "what": "LiteLLM's model price list",
+      "what_source": "path"
     },
     {
       "host": "o168229.ingest.us.sentry.io",
@@ -43,7 +45,21 @@
           "path": "POST /api/4508620148441088/envelope/",
           "with_key": false
         }
-      ]
+      ],
+      "what": "error reporting to Sentry",
+      "what_source": "path"
+    },
+    {
+      "host": "stats.comet.com",
+      "requests": 1,
+      "paths": [
+        {
+          "path": "POST /notify/event/",
+          "with_key": false
+        }
+      ],
+      "what": "usage data sent to Comet",
+      "what_source": "path"
     },
     {
       "host": "www.comet.com",
@@ -61,27 +77,34 @@
           "path": "POST /opik/api/v1/private/traces/batch",
           "with_key": false
         }
-      ]
-    },
-    {
-      "host": "stats.comet.com",
-      "requests": 1,
-      "paths": [
-        {
-          "path": "POST /notify/event/",
-          "with_key": false
-        }
-      ]
+      ],
+      "what": "Comet's hosted Opik service: a health check, then uploads of trace and span batches",
+      "what_source": "path"
     }
   ],
   "unread_hosts": [],
   "refused": [],
-  "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/49392007797",
+  "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/49392629709",
   "history": [
     {
       "ran_at": "2026-12-14",
       "version": "Version: 2.4.21",
       "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/49392007797",
+      "key_hosts": [
+        "api.openai.com"
+      ],
+      "other_hosts": [
+        "o168229.ingest.us.sentry.io",
+        "raw.githubusercontent.com",
+        "stats.comet.com",
+        "www.comet.com"
+      ],
+      "unread_hosts": []
+    },
+    {
+      "ran_at": "2026-12-14",
+      "version": "Version: 2.4.21",
+      "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/49392629709",
       "key_hosts": [
         "api.openai.com"
       ],
