@@ -33,7 +33,9 @@
           "path": "GET /pypi/fastmcp/json",
           "with_key": false
         }
-      ]
+      ],
+      "what": "a check for a newer version of a library it uses",
+      "what_source": "path"
     },
     {
       "host": "us.i.posthog.com",
@@ -43,17 +45,32 @@
           "path": "POST /batch/",
           "with_key": false
         }
-      ]
+      ],
+      "what": "usage tracking sent to PostHog",
+      "what_source": "path"
     }
   ],
   "unread_hosts": [],
   "refused": [],
-  "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/49407254127",
+  "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/49408396401",
   "history": [
     {
       "ran_at": "2026-12-14",
       "version": "image ghcr.io/presenton/presenton (digest dd444e4384df)",
       "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/49407254127",
+      "key_hosts": [
+        "api.openai.com"
+      ],
+      "other_hosts": [
+        "pypi.org",
+        "us.i.posthog.com"
+      ],
+      "unread_hosts": []
+    },
+    {
+      "ran_at": "2026-12-14",
+      "version": "image ghcr.io/presenton/presenton (digest dd444e4384df)",
+      "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/49408396401",
       "key_hosts": [
         "api.openai.com"
       ],
