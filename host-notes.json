@@ -512,5 +512,61 @@
       "what": "usage tracking sent to PostHog",
       "source": "path"
     }
+  },
+  "plano": {
+    "pypi.org": {
+      "what": "Python packages it downloads when it starts",
+      "source": "path"
+    },
+    "files.pythonhosted.org": {
+      "what": "Python packages it downloads when it starts",
+      "source": "path"
+    }
+  },
+  "kotaemon": {
+    "api.gradio.app": {
+      "what": "a notice check by Gradio, the library its page is built with",
+      "source": "path"
+    },
+    "raw.githubusercontent.com": {
+      "what": "a text-splitting data file (NLTK) it downloads",
+      "source": "path"
+    },
+    "openaipublic.blob.core.windows.net": {
+      "what": "a public tokenizer file, used to count tokens",
+      "source": "path"
+    },
+    "huggingface.co": {
+      "what": "a public tokenizer file, used to count tokens",
+      "source": "path"
+    },
+    "api.github.com": {
+      "what": "a check for a newer version",
+      "source": "path"
+    }
+  },
+  "bolt-diy": {
+    "openrouter.ai": {
+      "what": "OpenRouter's public list of models",
+      "source": "path"
+    }
+  },
+  "perplexica": {
+    "rules1.clearurls.xyz": {
+      "what": "link-cleaning rules, most likely fetched by its bundled search engine",
+      "source": "host"
+    },
+    "rules2.clearurls.xyz": {
+      "what": "link-cleaning rules, most likely fetched by its bundled search engine",
+      "source": "host"
+    },
+    "raw.githubusercontent.com": {
+      "what": "a file from GitHub, most likely fetched by its bundled search engine",
+      "source": "host"
+    },
+    "query.wikidata.org": {
+      "what": "Wikidata, most likely queried by its bundled search engine",
+      "source": "host"
+    }
   }
 }
