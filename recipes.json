@@ -1035,17 +1035,6 @@
       "note": "Run with no Kubernetes cluster to talk to: one prompt in its quiet mode."
     },
     {
-      "slug": "pr-agent",
-      "install": "pipx install uv > /dev/null && uv venv -q --python 3.12 ~/venv && uv pip install -q --python ~/venv/bin/python 'pr-agent[github]'",
-      "version": "uv pip show --python ~/venv/bin/python pr-agent 2>/dev/null | grep ^Version",
-      "run": "~/venv/bin/pr-agent --pr_url=https://github.com/octocat/Hello-World/pull/1 review",
-      "timeout": 300,
-      "key_env": "OPENAI__KEY",
-      "key_shape": "openai",
-      "expect": "api.openai.com",
-      "note": "Asked to review one public pull request, with no GitHub token."
-    },
-    {
       "slug": "nanocoder",
       "install": "npm install -g @nanocollective/nanocoder",
       "version": "nanocoder --version",
@@ -1056,18 +1045,6 @@
       "expect": "api.openai.com",
       "script": "recipes/nanocoder.sh",
       "note": "The steps are in recipes/nanocoder.sh: its config file is written with OpenAI as the one provider, then one prompt is run in non-interactive mode."
-    },
-    {
-      "slug": "openmanus",
-      "install": "pipx install uv > /dev/null && git clone -q --depth 1 https://github.com/FoundationAgents/OpenManus.git ~/OpenManus && cd ~/OpenManus && uv venv -q --python 3.12 && uv pip install -q -r requirements.txt",
-      "version": "git -C ~/OpenManus log -1 --format='commit %h (%cs)'",
-      "run": "bash openmanus.sh",
-      "timeout": 300,
-      "key_env": "OPENAI_API_KEY",
-      "key_shape": "openai",
-      "expect": "api.openai.com",
-      "script": "recipes/openmanus.sh",
-      "note": "Installed from its repository, as its README describes. The steps are in recipes/openmanus.sh: its config file is written with OpenAI as the provider, then one prompt is run."
     },
     {
       "slug": "babeldoc",
