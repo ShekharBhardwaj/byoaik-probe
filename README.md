@@ -38,12 +38,14 @@ A run in which the key was never seen going anywhere is not recorded at all. It 
 | [agentic-ledger](observations/agentic-ledger.json) | `api.openai.com` | none | 2 |
 | [agno](observations/agno.json) | `api.openai.com` | none | 3 |
 | [aichat](observations/aichat.json) | `api.openai.com` | none | 2 |
+| [aicommits](observations/aicommits.json) | `api.openai.com` | none | 1 |
 | [aider](observations/aider.json) | `api.anthropic.com` | `pypi.org`, `raw.githubusercontent.com`, `us.i.posthog.com` (1 of 3 runs) | 3 |
 | [anythingllm](observations/anythingllm.json) | `api.openai.com` | `app.posthog.com`, `models.dev`, `raw.githubusercontent.com` | 4 |
 | [autogen](observations/autogen.json) | `api.openai.com` | none | 2 |
 | [beeai-framework](observations/beeai-framework.json) | `api.openai.com` | none | 2 |
 | [bifrost](observations/bifrost.json) | `api.openai.com` | `getbifrost.ai` | 3 |
 | [bilingual-book-maker](observations/bilingual-book-maker.json) | `api.openai.com` | none | 2 |
+| [claude-code](observations/claude-code.json) | `api.anthropic.com` | `downloads.claude.ai`, `http-intake.logs.us5.datadoghq.com` | 1 |
 | [cline](observations/cline.json) | `api.anthropic.com` | `data.cline.bot` (2 of 3 runs), `otel.cline.bot`, `registry.npmjs.org` | 3 |
 | [codewhale](observations/codewhale.json) | `api.anthropic.com` | `telemetry.codewhale.net` | 3 |
 | [crewai](observations/crewai.json) | `api.openai.com` | none | 3 |
@@ -71,13 +73,19 @@ A run in which the key was never seen going anywhere is not recorded at all. It 
 | [lobechat](observations/lobechat.json) | `api.openai.com` | none | 2 |
 | [mastra](observations/mastra.json) | `api.openai.com` | none | 2 |
 | [mem0](observations/mem0.json) | `api.openai.com` | `us.i.posthog.com` | 4 |
+| [mini-swe-agent](observations/mini-swe-agent.json) | `api.openai.com` | `raw.githubusercontent.com` | 1 |
+| [mistral-vibe](observations/mistral-vibe.json) | `api.mistral.ai`, `chat.mistral.ai`, `console.mistral.ai` | `experiments.mistral.services` | 1 |
 | [nextchat](observations/nextchat.json) (in a browser) | `api.openai.com` | `api.github.com`, `fastly.jsdelivr.net`, `fonts.googleapis.com`, `fonts.gstatic.com`, `www.google-analytics.com`, `www.googletagmanager.com` | 2 |
 | [open-generative-ai](observations/open-generative-ai.json) (in a browser) | `api.muapi.ai` | `cdn.muapi.ai`, `d3adwkbyhxyrtq.cloudfront.net`, `registry.npmjs.org` | 2 |
+| [open-interpreter](observations/open-interpreter.json) | `api.openai.com` | `app.posthog.com`, `openaipublic.blob.core.windows.net`, `raw.githubusercontent.com` | 1 |
 | [open-webui](observations/open-webui.json) | `api.openai.com` | `cas-server.xethub.hf.co`, `huggingface.co`, `us.aws.cdn.hf.co` | 2 |
 | [openai-agents-sdk](observations/openai-agents-sdk.json) | `api.openai.com` | none | 3 |
 | [openai-codex-cli](observations/openai-codex-cli.json) | `api.openai.com`, `chatgpt.com` | `github.com` | 3 |
 | [opencode](observations/opencode.json) | `api.anthropic.com` | `models.opencode.ai`, `registry.npmjs.org` | 3 |
+| [opencommit](observations/opencommit.json) | `api.openai.com` | `registry.npmjs.org` | 1 |
 | [pi](observations/pi.json) | `api.anthropic.com` | none | 3 |
+| [portkey-ai-gateway](observations/portkey-ai-gateway.json) | `api.openai.com` | `registry.npmjs.org` | 1 |
+| [praisonai](observations/praisonai.json) | `api.openai.com` | none | 1 |
 | [promptfoo](observations/promptfoo.json) | `api.openai.com` | `a.promptfoo.app`, `api.promptfoo.dev`, `r.promptfoo.app` | 4 |
 | [pydanticai](observations/pydanticai.json) | `api.anthropic.com` | none | 3 |
 | [qwen-code](observations/qwen-code.json) | `api.openai.com` | `models.dev`; unread: `gb4w8c3ygj-default-sea.rum.aliyuncs.com` | 4 |
