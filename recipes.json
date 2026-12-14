@@ -648,7 +648,7 @@
     },
     {
       "slug": "open-interpreter",
-      "install": "pipx install uv > /dev/null && uv venv -q --python 3.11 ~/venv && uv pip install -q --python ~/venv/bin/python open-interpreter",
+      "install": "pipx install uv > /dev/null && uv venv -q --python 3.11 ~/venv && uv pip install -q --python ~/venv/bin/python 'setuptools<81' open-interpreter",
       "version": "uv pip show --python ~/venv/bin/python open-interpreter 2>/dev/null | grep ^Version",
       "run": "~/venv/bin/python -c \"from interpreter import interpreter; interpreter.auto_run=True; interpreter.llm.model='gpt-4o-mini'; interpreter.chat('Say hi', display=False)\"",
       "timeout": 240,
@@ -710,7 +710,11 @@
       "key_env": "OPENAI_API_KEY",
       "key_shape": "openai",
       "expect": "api.openai.com",
-      "note": "Run in a new git repository with one staged file, asked to write the commit message."
+      "note": "Run in a new git repository with one staged file, asked to write the commit message.",
+      "env": {
+        "OPENAI_BASE_URL": "https://api.openai.com/v1",
+        "OPENAI_MODEL": "gpt-4o-mini"
+      }
     },
     {
       "slug": "mistral-vibe",
