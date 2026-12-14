@@ -502,5 +502,15 @@
       "what": "LiteLLM's public list of model prices",
       "source": "path"
     }
+  },
+  "presenton": {
+    "pypi.org": {
+      "what": "a check for a newer version of a library it uses",
+      "source": "path"
+    },
+    "us.i.posthog.com": {
+      "what": "usage tracking sent to PostHog",
+      "source": "path"
+    }
   }
 }
