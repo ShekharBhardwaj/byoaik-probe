@@ -1,0 +1,188 @@
+{
+  "slug": "babeldoc",
+  "ran_at": "2026-12-14",
+  "version": "babeldoc 0.8.2",
+  "command": "bash babeldoc.sh",
+  "key_env": "OPENAI_API_KEY",
+  "expected_host": "api.openai.com",
+  "exit_code": 0,
+  "key_hosts": [
+    {
+      "host": "api.openai.com",
+      "requests": 3,
+      "key_in": [
+        "header authorization"
+      ],
+      "statuses": [
+        401
+      ],
+      "paths": [
+        {
+          "path": "POST /v1/chat/completions",
+          "with_key": true
+        }
+      ]
+    }
+  ],
+  "other_hosts": [
+    {
+      "host": "huggingface.co",
+      "requests": 39,
+      "paths": [
+        {
+          "path": "GET /datasets/awwaawwa/BabelDOC-Assets/resolve/main/font_metadata.json",
+          "with_key": false
+        },
+        {
+          "path": "GET /api/resolve-cache/datasets/awwaawwa/BabelDOC-Assets/5f1a97ad776b502f1d967bfd9cc88860761e34fd/font_metadata.json",
+          "with_key": false
+        },
+        {
+          "path": "GET /wybxc/DocLayout-YOLO-DocStructBench-onnx/resolve/main/doclayout_yolo_docstructbench_imgsz1024.onnx",
+          "with_key": false
+        },
+        {
+          "path": "GET /datasets/awwaawwa/BabelDOC-Assets/resolve/main/fonts/NotoSerif-Regular.ttf",
+          "with_key": false
+        },
+        {
+          "path": "GET /datasets/awwaawwa/BabelDOC-Assets/resolve/main/fonts/NotoSerif-Bold.ttf",
+          "with_key": false
+        },
+        {
+          "path": "GET /datasets/awwaawwa/BabelDOC-Assets/resolve/main/fonts/NotoSans-Regular.ttf",
+          "with_key": false
+        },
+        {
+          "path": "GET /datasets/awwaawwa/BabelDOC-Assets/resolve/main/fonts/NotoSans-Bold.ttf",
+          "with_key": false
+        },
+        {
+          "path": "GET /datasets/awwaawwa/BabelDOC-Assets/resolve/main/fonts/SourceHanSerifCN-Bold.ttf",
+          "with_key": false
+        },
+        {
+          "path": "GET /datasets/awwaawwa/BabelDOC-Assets/resolve/main/fonts/SourceHanSerifCN-Regular.ttf",
+          "with_key": false
+        },
+        {
+          "path": "GET /datasets/awwaawwa/BabelDOC-Assets/resolve/main/fonts/SourceHanSansCN-Bold.ttf",
+          "with_key": false
+        },
+        {
+          "path": "GET /datasets/awwaawwa/BabelDOC-Assets/resolve/main/fonts/SourceHanSansCN-Regular.ttf",
+          "with_key": false
+        },
+        {
+          "path": "GET /datasets/awwaawwa/BabelDOC-Assets/resolve/main/fonts/SourceHanSerifTW-Bold.ttf",
+          "with_key": false
+        }
+      ]
+    },
+    {
+      "host": "www.modelscope.cn",
+      "requests": 2,
+      "paths": [
+        {
+          "path": "GET /datasets/awwaawwa/BabelDOCAssets/resolve/master/font_metadata.json",
+          "with_key": false
+        }
+      ]
+    },
+    {
+      "host": "us.aws.cdn.hf.co",
+      "requests": 35,
+      "paths": [
+        {
+          "path": "GET /xet-bridge-us/67407daa3ccfb67446c3d7ea/f591b1a4db81173f383a0fec2eeacfe5eace0b03f0cac02f79e33844caa8de6d",
+          "with_key": false
+        },
+        {
+          "path": "GET /xet-bridge-us/67c45d6bb4d83b8a09eff9e9/2d3b34982bcd56edb308141cec35648fa0067f932b1557a719ef086d0206c77b",
+          "with_key": false
+        },
+        {
+          "path": "GET /xet-bridge-us/67c45d6bb4d83b8a09eff9e9/b74b2936a6549ed95728ef1ab6e74f5b98b2e96638d6eed3f4ac548793923bde",
+          "with_key": false
+        },
+        {
+          "path": "GET /xet-bridge-us/67c45d6bb4d83b8a09eff9e9/758c3c0e807699d189998316a5ef8f9929b149130319a1a73bb8389737c4a99d",
+          "with_key": false
+        },
+        {
+          "path": "GET /xet-bridge-us/67c45d6bb4d83b8a09eff9e9/aa999026cd6e424280c7b76a61cb931d5eb25c986da67699ec55191a67dff41d",
+          "with_key": false
+        },
+        {
+          "path": "GET /xet-bridge-us/67c45d6bb4d83b8a09eff9e9/25d94f99dde58d09f6beaff70db38156ef2da8f7d43395911c7e8055075440f7",
+          "with_key": false
+        },
+        {
+          "path": "GET /xet-bridge-us/67c45d6bb4d83b8a09eff9e9/a408e037dccfdf4b50c5a57098d6ff9ddc714cd0b5b16cd73b4d43153b73504d",
+          "with_key": false
+        },
+        {
+          "path": "GET /xet-bridge-us/67c45d6bb4d83b8a09eff9e9/54bde36766ef951254c707954d88c4f3b5013946d3708f0ffdb30b3e502ef28d",
+          "with_key": false
+        },
+        {
+          "path": "GET /xet-bridge-us/67c45d6bb4d83b8a09eff9e9/563716caf40387d0848a33ec7474bf8ad1c6ba0af76380f5f0b2337541541d2a",
+          "with_key": false
+        },
+        {
+          "path": "GET /xet-bridge-us/67c45d6bb4d83b8a09eff9e9/6a32e44ca04a5845b4b9355bc1071155500182de4ba4964005245eb8f983255c",
+          "with_key": false
+        },
+        {
+          "path": "GET /xet-bridge-us/67c45d6bb4d83b8a09eff9e9/0472a6a98d5b8537b6049697845cd084506c561f5502f8baca2d9bc420fc1e92",
+          "with_key": false
+        },
+        {
+          "path": "GET /xet-bridge-us/67c45d6bb4d83b8a09eff9e9/d24eb3b8fd9ee94e3e42420ee8ec81b8fbf054fad994f4273581017c5e6fcc8e",
+          "with_key": false
+        }
+      ]
+    },
+    {
+      "host": "raw.githubusercontent.com",
+      "requests": 1,
+      "paths": [
+        {
+          "path": "GET /funstory-ai/BabelDOC-Assets/refs/heads/main/font_metadata.json",
+          "with_key": false
+        }
+      ]
+    },
+    {
+      "host": "mobile.events.data.microsoft.com",
+      "requests": 1,
+      "paths": [
+        {
+          "path": "POST /OneCollector/1.0",
+          "with_key": false
+        }
+      ]
+    }
+  ],
+  "unread_hosts": [],
+  "refused": [],
+  "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/49394099811",
+  "history": [
+    {
+      "ran_at": "2026-12-14",
+      "version": "babeldoc 0.8.2",
+      "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/49394099811",
+      "key_hosts": [
+        "api.openai.com"
+      ],
+      "other_hosts": [
+        "huggingface.co",
+        "mobile.events.data.microsoft.com",
+        "raw.githubusercontent.com",
+        "us.aws.cdn.hf.co",
+        "www.modelscope.cn"
+      ],
+      "unread_hosts": []
+    }
+  ]
+}
