@@ -706,11 +706,11 @@
       "slug": "aicommits",
       "install": "npm install -g aicommits",
       "version": "aicommits --version",
-      "run": "mkdir -p ~/repo && cd ~/repo && git init -q && git config user.email probe@example.invalid && git config user.name probe && echo hello > a.txt && git add a.txt && aicommits --yes",
+      "run": "mkdir -p ~/repo && cd ~/repo && git init -q && git config user.email probe@example.invalid && git config user.name probe && echo hello > a.txt && git add a.txt && aicommits config set provider=openai > /dev/null && aicommits --yes",
       "key_env": "OPENAI_API_KEY",
       "key_shape": "openai",
       "expect": "api.openai.com",
-      "note": "Run in a new git repository with one staged file, asked to write the commit message.",
+      "note": "Run in a new git repository with one staged file, asked to write the commit message. The provider is named first with the tool's own config command, which is what its setup step does.",
       "env": {
         "OPENAI_BASE_URL": "https://api.openai.com/v1",
         "OPENAI_MODEL": "gpt-4o-mini"
