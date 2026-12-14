@@ -1108,6 +1108,19 @@
       "key_shape": "openai",
       "expect": "api.openai.com",
       "note": "A gateway, run from its Docker image. The steps are in recipes/new-api.sh: finish first-run setup, sign in, add an OpenAI channel with the key through the admin page's own API, and use its test-channel call."
+    },
+    {
+      "slug": "khoj",
+      "docker": true,
+      "install": "docker pull -q ghcr.io/khoj-ai/khoj:latest && docker pull -q pgvector/pgvector:pg15 && docker pull -q curlimages/curl:latest",
+      "version": "docker image inspect ghcr.io/khoj-ai/khoj:latest --format 'image {{index .RepoDigests 0}}' | sed 's/@sha256:\\(.\\{12\\}\\).*/ (digest \\1)/'",
+      "script": "recipes/khoj.sh",
+      "run": "bash khoj.sh",
+      "timeout": 600,
+      "key_env": "OPENAI_API_KEY",
+      "key_shape": "openai",
+      "expect": "api.openai.com",
+      "note": "A web app, run from its Docker image with Postgres and the key in the server's environment. The steps are in recipes/khoj.sh: one chat message is sent through the app's own API. Its optional search, sandbox and computer-use containers are left out."
     }
   ]
 }
