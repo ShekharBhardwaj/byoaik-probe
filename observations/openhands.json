@@ -1,0 +1,82 @@
+{
+  "slug": "openhands",
+  "ran_at": "2026-12-14",
+  "version": "/home/probe/.local/share/uv/tools/openhands/lib/python3.12/site-packages/openhands/sdk/llm/auth/openai.py:25: AuthlibDeprecationWarning: authlib.jose module is deprecated, please use joserfc instead.",
+  "command": "openhands --headless --override-with-envs -t 'Say hi'",
+  "key_env": "LLM_API_KEY",
+  "expected_host": "api.openai.com",
+  "exit_code": 0,
+  "key_hosts": [
+    {
+      "host": "api.openai.com",
+      "requests": 1,
+      "key_in": [
+        "header authorization"
+      ],
+      "statuses": [
+        401
+      ],
+      "paths": [
+        {
+          "path": "POST /v1/chat/completions",
+          "with_key": true
+        }
+      ]
+    }
+  ],
+  "other_hosts": [
+    {
+      "host": "raw.githubusercontent.com",
+      "requests": 1,
+      "paths": [
+        {
+          "path": "GET /BerriAI/litellm/main/model_prices_and_context_window.json",
+          "with_key": false
+        }
+      ]
+    },
+    {
+      "host": "github.com",
+      "requests": 9,
+      "paths": [
+        {
+          "path": "GET /OpenHands/extensions/info/refs",
+          "with_key": false
+        },
+        {
+          "path": "POST /OpenHands/extensions/git-upload-pack",
+          "with_key": false
+        }
+      ]
+    },
+    {
+      "host": "pypi.org",
+      "requests": 1,
+      "paths": [
+        {
+          "path": "GET /pypi/openhands/json",
+          "with_key": false
+        }
+      ]
+    }
+  ],
+  "unread_hosts": [],
+  "refused": [],
+  "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/49375807041",
+  "history": [
+    {
+      "ran_at": "2026-12-14",
+      "version": "/home/probe/.local/share/uv/tools/openhands/lib/python3.12/site-packages/openhands/sdk/llm/auth/openai.py:25: AuthlibDeprecationWarning: authlib.jose module is deprecated, please use joserfc instead.",
+      "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/49375807041",
+      "key_hosts": [
+        "api.openai.com"
+      ],
+      "other_hosts": [
+        "github.com",
+        "pypi.org",
+        "raw.githubusercontent.com"
+      ],
+      "unread_hosts": []
+    }
+  ]
+}
