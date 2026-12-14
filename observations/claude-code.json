@@ -23,11 +23,11 @@
           "with_key": false
         },
         {
-          "path": "GET /api/claude_code/policy_limits",
+          "path": "GET /api/claude_code/settings",
           "with_key": true
         },
         {
-          "path": "GET /api/claude_code/settings",
+          "path": "GET /api/claude_code/policy_limits",
           "with_key": true
         },
         {
@@ -89,12 +89,25 @@
   ],
   "unread_hosts": [],
   "refused": [],
-  "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/49197520341",
+  "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/49198668184",
   "history": [
     {
       "ran_at": "2026-12-14",
       "version": "2.1.346 (Claude Code)",
       "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/49197520341",
+      "key_hosts": [
+        "api.anthropic.com"
+      ],
+      "other_hosts": [
+        "downloads.claude.ai",
+        "http-intake.logs.us5.datadoghq.com"
+      ],
+      "unread_hosts": []
+    },
+    {
+      "ran_at": "2026-12-14",
+      "version": "2.1.346 (Claude Code)",
+      "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/49198668184",
       "key_hosts": [
         "api.anthropic.com"
       ],

@@ -26,11 +26,11 @@
           "with_key": true
         },
         {
-          "path": "GET /v1/model-catalog",
+          "path": "GET /v1/users/me",
           "with_key": true
         },
         {
-          "path": "GET /v1/users/me",
+          "path": "GET /v1/model-catalog",
           "with_key": true
         },
         {
@@ -90,12 +90,26 @@
   ],
   "unread_hosts": [],
   "refused": [],
-  "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/49197520341",
+  "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/49198668184",
   "history": [
     {
       "ran_at": "2026-12-14",
       "version": "mistral-vibe v3.2.3",
       "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/49197520341",
+      "key_hosts": [
+        "api.mistral.ai",
+        "chat.mistral.ai",
+        "console.mistral.ai"
+      ],
+      "other_hosts": [
+        "experiments.mistral.services"
+      ],
+      "unread_hosts": []
+    },
+    {
+      "ran_at": "2026-12-14",
+      "version": "mistral-vibe v3.2.3",
+      "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/49198668184",
       "key_hosts": [
         "api.mistral.ai",
         "chat.mistral.ai",
