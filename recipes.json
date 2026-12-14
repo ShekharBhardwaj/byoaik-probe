@@ -924,7 +924,7 @@
     },
     {
       "slug": "voltagent",
-      "install": "mkdir -p ~/volt && cd ~/volt && npm init -y > /dev/null && npm install --silent @voltagent/core '@ai-sdk/openai@^2' 'ai@^5' zod",
+      "install": "mkdir -p ~/volt && cd ~/volt && npm init -y > /dev/null && npm install --silent --legacy-peer-deps @voltagent/core '@ai-sdk/openai@^2' zod",
       "version": "node -p \"require(process.env.HOME+'/volt/node_modules/@voltagent/core/package.json').version\"",
       "run": "bash voltagent.sh",
       "timeout": 240,
