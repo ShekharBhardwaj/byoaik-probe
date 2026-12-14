@@ -155,4 +155,6 @@ The jobs that run third-party tools have read-only access to this repository and
 
 ## License
 
-MIT. See [LICENSE](LICENSE). The observations are facts about public software; reuse them freely, with a link back if you can.
+The code (the probe scripts, the recipes and the workflow) is MIT. See [LICENSE](LICENSE).
+
+The results (everything in `observations/` and `off-switch/`, `host-notes.json` and the table above) are [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See [LICENSE-DATA](LICENSE-DATA). You can reuse them for any purpose if you credit BYOAIK and link to the record you used.
