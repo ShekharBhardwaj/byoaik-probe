@@ -27,12 +27,22 @@
   "other_hosts": [],
   "unread_hosts": [],
   "refused": [],
-  "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/49405147088",
+  "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/49406541540",
   "history": [
     {
       "ran_at": "2026-12-14",
       "version": "image ghcr.io/harry0703/moneyprinterturbo (digest 0b5a1e9497a3)",
       "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/49405147088",
+      "key_hosts": [
+        "api.openai.com"
+      ],
+      "other_hosts": [],
+      "unread_hosts": []
+    },
+    {
+      "ran_at": "2026-12-14",
+      "version": "image ghcr.io/harry0703/moneyprinterturbo (digest 0b5a1e9497a3)",
+      "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/49406541540",
       "key_hosts": [
         "api.openai.com"
       ],
