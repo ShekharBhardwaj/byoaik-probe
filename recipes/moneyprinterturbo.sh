@@ -20,11 +20,11 @@ sed -i.bak \
   "$D/config.toml"
 rm -f "$D/config.toml.bak"; chmod 666 "$D/config.toml"
 echo "config lines set: $(grep -c -E '^(llm_provider = "openai"|openai_api_key = "sk-|openai_model_name = "gpt-4o-mini")' "$D/config.toml") of 3"
-docker run -d --name mpt --network "$PROBE_NET" -p 127.0.0.1:8080:8080 \
+docker run -d --name mpt --network "$PROBE_NET" -p 127.0.0.1:8090:8080 \
   -v "$D/config.toml:/MoneyPrinterTurbo/config.toml" -v "$D/storage:/MoneyPrinterTurbo/storage" \
   -v "$PROBE_CA:/probe-ca.crt:ro" -e SSL_CERT_FILE=/probe-ca.crt -e REQUESTS_CA_BUNDLE=/probe-ca.crt \
   "$IMG" python3 main.py > /dev/null
-B=http://127.0.0.1:8080
+B=http://127.0.0.1:8090
 for _ in $(seq 1 90); do curl -sf -o /dev/null -m 5 "$B/ping" && break; sleep 2; done
 curl -sS -o /dev/null -w "server: %{http_code}\n" -m 5 "$B/ping" || { docker logs --tail 40 mpt 2>&1 | sed "s/$OPENAI_API_KEY/<test key>/g"; exit 1; }
 curl -sS -m 120 -w "\nscript: %{http_code}\n" "$B/api/v1/scripts" -H 'Content-Type: application/json' \

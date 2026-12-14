@@ -1147,6 +1147,45 @@
       "key_shape": "openai",
       "expect": "api.openai.com",
       "note": "A video maker, run from its Docker image as its API server with the key in config.toml. The steps are in recipes/moneyprinterturbo.sh: copy the example config out of the image, set OpenAI as the provider with the key, call the script-writing endpoint once. No video is made."
+    },
+    {
+      "slug": "flowise",
+      "docker": true,
+      "install": "docker pull -q flowiseai/flowise:latest && docker pull -q curlimages/curl:latest",
+      "version": "docker image inspect flowiseai/flowise:latest --format 'image {{index .RepoDigests 0}}' | sed 's/@sha256:\\(.\\{12\\}\\).*/ (digest \\1)/'",
+      "script": "recipes/flowise.sh",
+      "run": "bash flowise.sh",
+      "timeout": 420,
+      "key_env": "OPENAI_API_KEY",
+      "key_shape": "openai",
+      "expect": "api.openai.com",
+      "note": "A web app, run from its Docker image. The steps are in recipes/flowise.sh: create the first account, sign in, save the key as an OpenAI credential through the app's own API, save the built-in Conversation Chain template as a chatflow using that credential, and send one message to its prediction address."
+    },
+    {
+      "slug": "langflow",
+      "docker": true,
+      "install": "docker pull -q langflowai/langflow:latest && docker pull -q curlimages/curl:latest",
+      "version": "docker image inspect langflowai/langflow:latest --format 'image {{index .RepoDigests 0}}' | sed 's/@sha256:\\(.\\{12\\}\\).*/ (digest \\1)/'",
+      "script": "recipes/langflow.sh",
+      "run": "bash langflow.sh",
+      "timeout": 480,
+      "key_env": "OPENAI_API_KEY",
+      "key_shape": "openai",
+      "expect": "api.openai.com",
+      "note": "A flow builder, run from its Docker image with auto-login on and the key in its environment, which it stores as a global variable. The steps are in recipes/langflow.sh: sign in, make a Langflow API key, create a flow from the bundled Basic Prompting example with OpenAI gpt-4o-mini selected, run it once through the run endpoint."
+    },
+    {
+      "slug": "presenton",
+      "docker": true,
+      "install": "docker pull -q ghcr.io/presenton/presenton:latest && docker pull -q curlimages/curl:latest",
+      "version": "docker image inspect ghcr.io/presenton/presenton:latest --format 'image {{index .RepoDigests 0}}' | sed 's/@sha256:\\(.\\{12\\}\\).*/ (digest \\1)/'",
+      "script": "recipes/presenton.sh",
+      "run": "bash presenton.sh",
+      "timeout": 480,
+      "key_env": "OPENAI_API_KEY",
+      "key_shape": "openai",
+      "expect": "api.openai.com",
+      "note": "A web app, run from its Docker image with the key in its environment (LLM=openai, OPENAI_API_KEY, OPENAI_MODEL) and image generation switched off. The steps are in recipes/presenton.sh: create the first account, sign in, ask for a one-slide presentation through the app's own API. The community gallery the README says is on by default is left on."
     }
   ]
 }

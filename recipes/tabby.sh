@@ -24,10 +24,10 @@ model_name = "text-embedding-3-small"
 api_endpoint = "https://api.openai.com/v1"
 api_key = "$OPENAI_API_KEY"
 TOML
-docker run -d --name tabby --network "$PROBE_NET" -p 127.0.0.1:8080:8080 -v "$D:/data" \
+docker run -d --name tabby --network "$PROBE_NET" -p 127.0.0.1:8090:8080 -v "$D:/data" \
   -v "$PROBE_CA:/probe-ca.crt:ro" -v "$PROBE_CA:/etc/ssl/certs/ca-certificates.crt:ro" -e SSL_CERT_FILE=/probe-ca.crt \
   tabbyml/tabby serve --device cpu > /dev/null
-B=http://127.0.0.1:8080
+B=http://127.0.0.1:8090
 # /v1/health answers 401 until there is a token, so any HTTP answer means the server is up.
 for _ in $(seq 1 90); do
   [ "$(curl -s -o /dev/null -m 5 -w '%{http_code}' "$B/v1/health")" != "000" ] && break; sleep 2
