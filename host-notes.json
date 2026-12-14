@@ -440,5 +440,27 @@
       "what": "LiteLLM's model price list",
       "source": "path"
     }
+  },
+  "babeldoc": {
+    "huggingface.co": {
+      "what": "download of its font and layout-model files",
+      "source": "path"
+    },
+    "us.aws.cdn.hf.co": {
+      "what": "download of its font and layout-model files",
+      "source": "path"
+    },
+    "www.modelscope.cn": {
+      "what": "download of its font and layout-model files",
+      "source": "path"
+    },
+    "raw.githubusercontent.com": {
+      "what": "download of its font and layout-model files",
+      "source": "path"
+    },
+    "mobile.events.data.microsoft.com": {
+      "what": "a Microsoft telemetry collector (POST /OneCollector/1.0)",
+      "source": "path"
+    }
   }
 }

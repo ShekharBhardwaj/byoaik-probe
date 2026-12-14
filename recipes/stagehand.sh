@@ -7,6 +7,7 @@ cd "$HOME/stage"
 cat > probe.mjs <<'JS'
 import { Stagehand } from "@browserbasehq/stagehand";
 const s = new Stagehand({ env: "LOCAL", model: "openai/gpt-4o-mini", modelName: "openai/gpt-4o-mini", modelClientOptions: { apiKey: process.env.OPENAI_API_KEY }, localBrowserLaunchOptions: { headless: true }, verbose: 0 });
+console.log("methods:", Object.getOwnPropertyNames(Object.getPrototypeOf(s)).join(","));
 try {
   await s.init();
   const page = s.page ?? s.context.pages()[0];
