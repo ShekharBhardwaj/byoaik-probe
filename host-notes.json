@@ -318,5 +318,11 @@
       "what": "LiteLLM's model price list",
       "source": "path"
     }
+  },
+  "ra-aid": {
+    "raw.githubusercontent.com": {
+      "what": "LiteLLM's model price list",
+      "source": "path"
+    }
   }
 }
