@@ -919,6 +919,124 @@
       "expect": "api.openai.com",
       "script": "recipes/livekit-agents.sh",
       "note": "The steps are in recipes/livekit-agents.sh: its OpenAI plugin is asked for one chat reply. No voice session is started."
+    },
+    {
+      "slug": "voltagent",
+      "install": "mkdir -p ~/volt && cd ~/volt && npm init -y > /dev/null && npm install --silent --legacy-peer-deps @voltagent/core '@ai-sdk/openai@^2' 'ai@^5' zod",
+      "version": "node -p \"require(process.env.HOME+'/volt/node_modules/@voltagent/core/package.json').version\"",
+      "run": "bash voltagent.sh",
+      "timeout": 240,
+      "key_env": "OPENAI_API_KEY",
+      "key_shape": "openai",
+      "expect": "api.openai.com",
+      "script": "recipes/voltagent.sh",
+      "note": "The steps are in recipes/voltagent.sh: one agent with OpenAI as its model is asked one thing."
+    },
+    {
+      "slug": "graphrag",
+      "install": "pipx install uv > /dev/null && uv venv -q --python 3.12 ~/venv && uv pip install -q --python ~/venv/bin/python graphrag",
+      "version": "uv pip show --python ~/venv/bin/python graphrag 2>/dev/null | grep ^Version",
+      "run": "bash graphrag.sh",
+      "timeout": 400,
+      "key_env": "GRAPHRAG_API_KEY",
+      "key_shape": "openai",
+      "expect": "api.openai.com",
+      "script": "recipes/graphrag.sh",
+      "note": "The steps are in recipes/graphrag.sh: its init command makes a project, one small text file is added, and the index is built."
+    },
+    {
+      "slug": "crawl4ai",
+      "install": "pipx install uv > /dev/null && uv venv -q --python 3.12 ~/venv && uv pip install -q --python ~/venv/bin/python crawl4ai && ~/venv/bin/crawl4ai-setup > /dev/null 2>&1",
+      "version": "uv pip show --python ~/venv/bin/python crawl4ai 2>/dev/null | grep ^Version",
+      "run": "bash crawl4ai.sh",
+      "timeout": 300,
+      "key_env": "OPENAI_API_KEY",
+      "key_shape": "openai",
+      "expect": "api.openai.com",
+      "script": "recipes/crawl4ai.sh",
+      "note": "The steps are in recipes/crawl4ai.sh: one page, example.com, is crawled with its LLM extraction strategy set to OpenAI. A plain crawl uses no model and no key."
+    },
+    {
+      "slug": "pipecat",
+      "install": "pipx install uv > /dev/null && uv venv -q --python 3.12 ~/venv && uv pip install -q --python ~/venv/bin/python 'pipecat-ai[openai]'",
+      "version": "uv pip show --python ~/venv/bin/python pipecat-ai 2>/dev/null | grep ^Version",
+      "run": "bash pipecat.sh",
+      "timeout": 240,
+      "key_env": "OPENAI_API_KEY",
+      "key_shape": "openai",
+      "expect": "api.openai.com",
+      "script": "recipes/pipecat.sh",
+      "note": "The steps are in recipes/pipecat.sh: its OpenAI service is asked for one reply. No voice pipeline is started."
+    },
+    {
+      "slug": "pdfmathtranslate",
+      "install": "pipx install uv > /dev/null && uv venv -q --python 3.12 ~/venv && uv pip install -q --python ~/venv/bin/python pdf2zh",
+      "version": "uv pip show --python ~/venv/bin/python pdf2zh 2>/dev/null | grep ^Version",
+      "run": "bash pdfmathtranslate.sh",
+      "timeout": 400,
+      "env": {
+        "OPENAI_MODEL": "gpt-4o-mini"
+      },
+      "key_env": "OPENAI_API_KEY",
+      "key_shape": "openai",
+      "expect": "api.openai.com",
+      "script": "recipes/pdfmathtranslate.sh",
+      "note": "The steps are in recipes/pdfmathtranslate.sh: a one-page PDF is made and translated with OpenAI as the translation service."
+    },
+    {
+      "slug": "giskard",
+      "install": "pipx install uv > /dev/null && uv venv -q --python 3.11 ~/venv && uv pip install -q --python ~/venv/bin/python 'giskard[llm]'",
+      "version": "uv pip show --python ~/venv/bin/python giskard 2>/dev/null | grep ^Version",
+      "run": "~/venv/bin/python -c \"from giskard.llm.client import get_default_client; from giskard.llm.client.base import ChatMessage; print(get_default_client().complete([ChatMessage(role='user', content='Say hi')]))\"",
+      "timeout": 300,
+      "key_env": "OPENAI_API_KEY",
+      "key_shape": "openai",
+      "expect": "api.openai.com",
+      "note": "Giskard's own LLM client, the one its scans use, is asked once. No scan is run."
+    },
+    {
+      "slug": "mlflow",
+      "install": "pipx install uv > /dev/null && uv venv -q --python 3.12 ~/venv && uv pip install -q --python ~/venv/bin/python mlflow openai",
+      "version": "uv pip show --python ~/venv/bin/python mlflow 2>/dev/null | grep ^Version",
+      "run": "~/venv/bin/python -c \"from mlflow.metrics.genai.model_utils import score_model_on_payload; print(score_model_on_payload('openai:/gpt-4o-mini', 'Say hi'))\"",
+      "timeout": 300,
+      "key_env": "OPENAI_API_KEY",
+      "key_shape": "openai",
+      "expect": "api.openai.com",
+      "note": "MLflow calls a model when it scores output with an LLM judge. This run makes the one call a judge metric makes."
+    },
+    {
+      "slug": "opik",
+      "install": "pipx install uv > /dev/null && uv venv -q --python 3.12 ~/venv && uv pip install -q --python ~/venv/bin/python opik",
+      "version": "uv pip show --python ~/venv/bin/python opik 2>/dev/null | grep ^Version",
+      "run": "~/venv/bin/python -c \"from opik.evaluation.metrics import Hallucination; print(Hallucination(model='gpt-4o-mini').score(input='What colour is the sky?', output='Blue'))\"",
+      "timeout": 300,
+      "key_env": "OPENAI_API_KEY",
+      "key_shape": "openai",
+      "expect": "api.openai.com",
+      "note": "One of Opik's LLM-judged metrics is scored once."
+    },
+    {
+      "slug": "jupyter-ai",
+      "install": "pipx install uv > /dev/null && uv venv -q --python 3.12 ~/venv && uv pip install -q --python ~/venv/bin/python jupyter-ai-magics langchain-openai ipython",
+      "version": "uv pip show --python ~/venv/bin/python jupyter-ai-magics 2>/dev/null | grep ^Version",
+      "run": "~/venv/bin/ipython -c \"ip=get_ipython(); ip.run_line_magic('load_ext','jupyter_ai_magics'); ip.run_cell_magic('ai','openai-chat:gpt-4o-mini','Say hi')\"",
+      "timeout": 240,
+      "key_env": "OPENAI_API_KEY",
+      "key_shape": "openai",
+      "expect": "api.openai.com",
+      "note": "The %%ai magic is run once in IPython. The JupyterLab chat panel is not opened."
+    },
+    {
+      "slug": "graphiti",
+      "install": "pipx install uv > /dev/null && uv venv -q --python 3.12 ~/venv && uv pip install -q --python ~/venv/bin/python graphiti-core",
+      "version": "uv pip show --python ~/venv/bin/python graphiti-core 2>/dev/null | grep ^Version",
+      "run": "~/venv/bin/python -c \"import asyncio; from graphiti_core.llm_client import OpenAIClient; from graphiti_core.prompts.models import Message; print(asyncio.run(OpenAIClient().generate_response([Message(role='user', content='Say hi')])))\"",
+      "timeout": 240,
+      "key_env": "OPENAI_API_KEY",
+      "key_shape": "openai",
+      "expect": "api.openai.com",
+      "note": "Graphiti's OpenAI client is asked once. No graph database is started."
     }
   ]
 }
