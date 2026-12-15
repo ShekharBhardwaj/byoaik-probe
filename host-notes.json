@@ -592,7 +592,7 @@
   "fastgpt": {
     "version.rustfs.com": {
       "what": "a version check by its bundled file storage (RustFS)",
-      "source": "host"
+      "source": "path"
     }
   },
   "dify": {

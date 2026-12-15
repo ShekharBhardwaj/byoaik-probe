@@ -62,7 +62,7 @@ A run in which the key was never seen going anywhere is not recorded at all. It 
 | [docsgpt](observations/docsgpt.json) | `api.openai.com` | none | 2 |
 | [dspy](observations/dspy.json) | `api.openai.com` | none | 3 |
 | [fabric](observations/fabric.json) | `api.openai.com` | none | 2 |
-| [fastgpt](observations/fastgpt.json) | `api.openai.com` | none | 2 |
+| [fastgpt](observations/fastgpt.json) | `api.openai.com` | `version.rustfs.com` | 2 |
 | [forge](observations/forge.json) | `api.anthropic.com`, `api.forgecode.dev` (2 of 4 runs) | none; unread: `api.forgecode.dev` (1 of 4 runs), `us.i.posthog.com` | 4 |
 | [garak](observations/garak.json) | `api.openai.com` | none | 2 |
 | [gemini-cli](observations/gemini-cli.json) | `generativelanguage.googleapis.com` | `play.googleapis.com` | 4 |
