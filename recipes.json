@@ -1310,7 +1310,7 @@
       "version": "docker image inspect higress-registry.us-west-1.cr.aliyuncs.com/higress/all-in-one:latest --format 'image {{index .RepoDigests 0}}' | sed 's/@sha256:\\(.\\{12\\}\\).*/ (digest \\1)/'",
       "script": "recipes/higress.sh",
       "run": "bash higress.sh",
-      "timeout": 600,
+      "timeout": 900,
       "key_env": "OPENAI_API_KEY",
       "key_shape": "openai",
       "expect": "api.openai.com",

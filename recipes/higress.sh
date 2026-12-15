@@ -74,7 +74,7 @@ chat() {
 # are loaded. Keep asking until the provider's own answer comes back (401 for
 # the made-up key).
 code=000
-for i in $(seq 1 120); do
+for i in $(seq 1 220); do
   code=$(chat)
   case "$code" in 000|404|502|503|504) sleep 3 ;; *) break ;; esac
 done
