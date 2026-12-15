@@ -64,7 +64,9 @@ docker run -d --name fastgpt-mongo "${N[@]}" \
 docker run -d --name fastgpt-redis "${N[@]}" "$R/redis:7.2-alpine" \
   redis-server --requirepass mypassword --loglevel warning --maxclients 10000 \
   --appendonly yes --save 60 10 --maxmemory 1gb --maxmemory-policy noeviction > /dev/null
+# The file storage makes a version check of its own, so it gets the certificate too.
 docker run -d --name fastgpt-rustfs "${N[@]}" -v fastgpt-rustfs:/data \
+  -v "$PROBE_CA:/probe-ca.crt:ro" -v "$PROBE_CA:/etc/ssl/certs/ca-certificates.crt:ro" -e SSL_CERT_FILE=/probe-ca.crt \
   -e RUSTFS_ACCESS_KEY=rustfsadmin -e RUSTFS_SECRET_KEY=rustfsadmin -e RUSTFS_VOLUMES=/data \
   -e RUSTFS_ADDRESS=:9000 -e RUSTFS_CONSOLE_ADDRESS=:9001 -e RUSTFS_CONSOLE_ENABLE=true \
   -e RUSTFS_OBS_LOGGER_LEVEL=error -e RUSTFS_OBS_LOG_DIRECTORY=/logs \

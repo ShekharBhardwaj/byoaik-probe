@@ -568,5 +568,61 @@
       "what": "Wikidata, most likely queried by its bundled search engine",
       "source": "host"
     }
+  },
+  "onyx": {
+    "telemetry.onyx.app": {
+      "what": "usage reporting sent to Onyx",
+      "source": "path"
+    },
+    "disposable.github.io": {
+      "what": "a public list of throwaway email domains, used to check sign-ups",
+      "source": "path"
+    },
+    "raw.githubusercontent.com": {
+      "what": "public model price lists",
+      "source": "path"
+    }
+  },
+  "langfuse": {
+    "eu.posthog.com": {
+      "what": "usage tracking sent to PostHog",
+      "source": "path"
+    }
+  },
+  "fastgpt": {
+    "version.rustfs.com": {
+      "what": "a version check by its bundled file storage (RustFS)",
+      "source": "host"
+    }
+  },
+  "dify": {
+    "marketplace.dify.ai": {
+      "what": "Dify's plugin marketplace: looks up and downloads the OpenAI plugin",
+      "source": "path"
+    },
+    "dify-plugin-saas.305dbc7da819eb47bb3f3f3bc8927046.r2.cloudflarestorage.com": {
+      "what": "the OpenAI plugin package download",
+      "source": "path"
+    },
+    "otel.dify.ai": {
+      "what": "usage events sent to Dify",
+      "source": "path"
+    },
+    "pypi.org": {
+      "what": "a check of the Python package index before installing the plugin",
+      "source": "path"
+    },
+    "mirrors.aliyun.com": {
+      "what": "a check of a Python package mirror",
+      "source": "path"
+    },
+    "pypi.tuna.tsinghua.edu.cn": {
+      "what": "a check of a Python package mirror",
+      "source": "path"
+    },
+    "files.pythonhosted.org": {
+      "what": "Python packages the plugin needs",
+      "source": "path"
+    }
   }
 }

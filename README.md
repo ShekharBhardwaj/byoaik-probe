@@ -58,9 +58,11 @@ A run in which the key was never seen going anywhere is not recorded at all. It 
 | [crush](observations/crush.json) | `api.anthropic.com` | `api.github.com`, `catwalk.charm.land`, `data.charm.land`, `hyper.charm.land` | 4 |
 | [deep-research](observations/deep-research.json) | `api.openai.com` | none | 2 |
 | [deepeval](observations/deepeval.json) | `api.openai.com` | none | 2 |
+| [dify](observations/dify.json) | `api.openai.com` | `pypi.org`, `mirrors.aliyun.com`, `pypi.tuna.tsinghua.edu.cn`, `otel.dify.ai`, `marketplace.dify.ai`, `dify-plugin-saas.305dbc7da819eb47bb3f3f3bc8927046.r2.cloudflarestorage.com`, `files.pythonhosted.org` | 2 |
 | [docsgpt](observations/docsgpt.json) | `api.openai.com` | none | 2 |
 | [dspy](observations/dspy.json) | `api.openai.com` | none | 3 |
 | [fabric](observations/fabric.json) | `api.openai.com` | none | 2 |
+| [fastgpt](observations/fastgpt.json) | `api.openai.com` | none | 2 |
 | [forge](observations/forge.json) | `api.anthropic.com`, `api.forgecode.dev` (2 of 4 runs) | none; unread: `api.forgecode.dev` (1 of 4 runs), `us.i.posthog.com` | 4 |
 | [garak](observations/garak.json) | `api.openai.com` | none | 2 |
 | [gemini-cli](observations/gemini-cli.json) | `generativelanguage.googleapis.com` | `play.googleapis.com` | 4 |
@@ -84,6 +86,7 @@ A run in which the key was never seen going anywhere is not recorded at all. It 
 | [kubectl-ai](observations/kubectl-ai.json) | `api.openai.com` | none | 2 |
 | [langchain](observations/langchain.json) | `api.openai.com` | none | 2 |
 | [langflow](observations/langflow.json) | `api.openai.com` | `api.segment.io`, `models.dev`, `pypi.org`, `raw.githubusercontent.com` | 2 |
+| [langfuse](observations/langfuse.json) | `api.openai.com` | `eu.posthog.com` | 2 |
 | [langgraph](observations/langgraph.json) | `api.openai.com` | none | 2 |
 | [letta](observations/letta.json) | `api.openai.com` | `api.letta.com`, `registry.npmjs.org` | 3 |
 | [librechat](observations/librechat.json) | `api.openai.com` | `registry.npmjs.org` | 2 |
@@ -108,6 +111,7 @@ A run in which the key was never seen going anywhere is not recorded at all. It 
 | [neovate-code](observations/neovate-code.json) | `api.openai.com` | none | 2 |
 | [new-api](observations/new-api.json) | `api.openai.com` | none | 2 |
 | [nextchat](observations/nextchat.json) (in a browser) | `api.openai.com` | `api.github.com`, `fastly.jsdelivr.net`, `fonts.googleapis.com`, `fonts.gstatic.com`, `www.google-analytics.com`, `www.googletagmanager.com` | 2 |
+| [onyx](observations/onyx.json) | `api.openai.com` | `telemetry.onyx.app`, `disposable.github.io`, `raw.githubusercontent.com` | 2 |
 | [open-generative-ai](observations/open-generative-ai.json) (in a browser) | `api.muapi.ai` | `cdn.muapi.ai`, `d3adwkbyhxyrtq.cloudfront.net`, `registry.npmjs.org` | 2 |
 | [open-interpreter](observations/open-interpreter.json) | `api.openai.com` | `app.posthog.com`, `openaipublic.blob.core.windows.net`, `raw.githubusercontent.com` | 2 |
 | [open-webui](observations/open-webui.json) | `api.openai.com` | `cas-server.xethub.hf.co`, `huggingface.co`, `us.aws.cdn.hf.co` | 2 |
@@ -131,6 +135,7 @@ A run in which the key was never seen going anywhere is not recorded at all. It 
 | [qwen-code](observations/qwen-code.json) | `api.openai.com` | `models.dev`; unread: `gb4w8c3ygj-default-sea.rum.aliyuncs.com` | 4 |
 | [ra-aid](observations/ra-aid.json) | `api.anthropic.com` | `raw.githubusercontent.com` | 2 |
 | [ragas](observations/ragas.json) | `api.openai.com` | none | 2 |
+| [ragflow](observations/ragflow.json) | `api.openai.com` | none | 2 |
 | [screenshot-to-code](observations/screenshot-to-code.json) | `api.openai.com` | none | 2 |
 | [shellgpt-sgpt](observations/shellgpt-sgpt.json) | `api.openai.com` | none | 2 |
 | [sillytavern](observations/sillytavern.json) | `api.openai.com` | `registry.npmjs.org` | 2 |

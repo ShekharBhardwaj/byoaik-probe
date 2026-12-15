@@ -9,9 +9,12 @@
 # $PROBE_NET is the watched Docker network and $PROBE_CA the certificate bundle
 # a container needs in order to be read by the probe.
 set -u
+# The bundled search engine (SearxNG, Python) runs in the same container, so
+# the certificate is also given as the system bundle and to Python.
 docker run -d --name vane --network "$PROBE_NET" -p 127.0.0.1:3000:3000 \
   -v vane-data:/home/vane/data \
   -v "$PROBE_CA:/probe-ca.crt:ro" -e NODE_EXTRA_CA_CERTS=/probe-ca.crt -e SSL_CERT_FILE=/probe-ca.crt \
+  -v "$PROBE_CA:/etc/ssl/certs/ca-certificates.crt:ro" -e REQUESTS_CA_BUNDLE=/probe-ca.crt -e CURL_CA_BUNDLE=/probe-ca.crt \
   itzcrazykns1337/vane:latest > /dev/null
 B=http://127.0.0.1:3000/api; H='Content-Type: application/json'
 # The container starts SearxNG first and only then the app, so wait on an API

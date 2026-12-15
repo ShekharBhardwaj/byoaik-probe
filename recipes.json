@@ -1304,19 +1304,6 @@
       "note": "An observability web app, run from its Docker image with Postgres, ClickHouse, Redis and MinIO next to it (the background worker is left out). The steps are in recipes/langfuse.sh: first-run setup through the documented LANGFUSE_INIT_* variables, the key saved as an OpenAI LLM connection through the app's public API, sign-in as the first user, and one message sent through the playground's own route."
     },
     {
-      "slug": "higress",
-      "docker": true,
-      "install": "docker pull -q higress-registry.us-west-1.cr.aliyuncs.com/higress/all-in-one:latest && docker pull -q curlimages/curl:latest",
-      "version": "docker image inspect higress-registry.us-west-1.cr.aliyuncs.com/higress/all-in-one:latest --format 'image {{index .RepoDigests 0}}' | sed 's/@sha256:\\(.\\{12\\}\\).*/ (digest \\1)/'",
-      "script": "recipes/higress.sh",
-      "run": "bash higress.sh",
-      "timeout": 900,
-      "key_env": "OPENAI_API_KEY",
-      "key_shape": "openai",
-      "expect": "api.openai.com",
-      "note": "A gateway, run from the project's all-in-one Docker image the way its get-ai-gateway.sh installer does, with the key in the container's env file. The steps are in recipes/higress.sh: the image writes the ai-proxy plugin settings for OpenAI from that key on first start, and one chat request is sent to the gateway without a key."
-    },
-    {
       "slug": "fastgpt",
       "docker": true,
       "install": "docker pull -q ghcr.io/labring/fastgpt:v4.18.1 && docker pull -q ghcr.io/labring/fastgpt-plugin:v1.3.1 && docker pull -q ghcr.io/labring/aiproxy:v0.8.1 && docker pull -q ghcr.io/labring/fastgpt-pg:0.8.7-pg18 && docker pull -q ghcr.io/rustfs/rustfs:1.0.4 && docker pull -q public.ecr.aws/docker/library/postgres:18.7 && docker pull -q public.ecr.aws/docker/library/mongo:8.3.17 && docker pull -q public.ecr.aws/docker/library/redis:7.2-alpine && docker pull -q curlimages/curl:latest",
