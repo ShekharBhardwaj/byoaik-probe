@@ -1,6 +1,6 @@
 {
   "slug": "perplexica",
-  "ran_at": "2026-12-14",
+  "ran_at": "2026-12-15",
   "version": "image itzcrazykns1337/vane (digest a8555014a50e)",
   "command": "bash perplexica.sh",
   "key_env": "OPENAI_API_KEY",
@@ -27,20 +27,28 @@
   "other_hosts": [],
   "unread_hosts": [
     {
-      "host": "rules1.clearurls.xyz"
+      "host": "rules1.clearurls.xyz",
+      "what": "link-cleaning rules, most likely fetched by its bundled search engine",
+      "what_source": "host"
     },
     {
-      "host": "rules2.clearurls.xyz"
+      "host": "rules2.clearurls.xyz",
+      "what": "link-cleaning rules, most likely fetched by its bundled search engine",
+      "what_source": "host"
     },
     {
-      "host": "raw.githubusercontent.com"
+      "host": "raw.githubusercontent.com",
+      "what": "a file from GitHub, most likely fetched by its bundled search engine",
+      "what_source": "host"
     },
     {
-      "host": "query.wikidata.org"
+      "host": "query.wikidata.org",
+      "what": "Wikidata, most likely queried by its bundled search engine",
+      "what_source": "host"
     }
   ],
   "refused": [],
-  "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/49415408438",
+  "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/49441105752",
   "history": [
     {
       "ran_at": "2026-12-14",
@@ -61,6 +69,21 @@
       "ran_at": "2026-12-14",
       "version": "image itzcrazykns1337/vane (digest a8555014a50e)",
       "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/49415408438",
+      "key_hosts": [
+        "api.openai.com"
+      ],
+      "other_hosts": [],
+      "unread_hosts": [
+        "query.wikidata.org",
+        "raw.githubusercontent.com",
+        "rules1.clearurls.xyz",
+        "rules2.clearurls.xyz"
+      ]
+    },
+    {
+      "ran_at": "2026-12-15",
+      "version": "image itzcrazykns1337/vane (digest a8555014a50e)",
+      "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/49441105752",
       "key_hosts": [
         "api.openai.com"
       ],

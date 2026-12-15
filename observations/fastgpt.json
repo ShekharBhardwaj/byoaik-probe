@@ -24,14 +24,23 @@
       ]
     }
   ],
-  "other_hosts": [],
-  "unread_hosts": [
+  "other_hosts": [
     {
-      "host": "version.rustfs.com"
+      "host": "version.rustfs.com",
+      "requests": 1,
+      "paths": [
+        {
+          "path": "GET /latest.json",
+          "with_key": false
+        }
+      ],
+      "what": "a version check by its bundled file storage (RustFS)",
+      "what_source": "host"
     }
   ],
+  "unread_hosts": [],
   "refused": [],
-  "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/49438608719",
+  "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/49441105752",
   "history": [
     {
       "ran_at": "2026-12-15",
@@ -56,6 +65,18 @@
       "unread_hosts": [
         "version.rustfs.com"
       ]
+    },
+    {
+      "ran_at": "2026-12-15",
+      "version": "image ghcr.io/labring/fastgpt (digest ad7691ae7890)",
+      "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/49441105752",
+      "key_hosts": [
+        "api.openai.com"
+      ],
+      "other_hosts": [
+        "version.rustfs.com"
+      ],
+      "unread_hosts": []
     }
   ]
 }
