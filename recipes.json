@@ -1276,6 +1276,19 @@
       "key_shape": "openai",
       "expect": "api.openai.com",
       "note": "A web app, run from the project's published Docker image. The steps are in recipes/bolt-diy.sh: the key is given in the container's environment and in the apiKeys cookie the web page uses, then the page's enhance-prompt call and the one-shot model call are made with OpenAI and gpt-4o-mini selected."
+    },
+    {
+      "slug": "onyx",
+      "docker": true,
+      "install": "docker pull -q onyxdotapp/onyx-backend:latest && docker pull -q postgres:15.2-alpine && docker pull -q curlimages/curl:latest",
+      "version": "docker image inspect onyxdotapp/onyx-backend:latest --format 'image {{index .RepoDigests 0}}' | sed 's/@sha256:\\(.\\{12\\}\\).*/ (digest \\1)/'",
+      "script": "recipes/onyx.sh",
+      "run": "bash onyx.sh",
+      "timeout": 900,
+      "key_env": "OPENAI_API_KEY",
+      "key_shape": "openai",
+      "expect": "api.openai.com",
+      "note": "A web app, run from its backend Docker image with Postgres in the project's own Onyx Lite layout (no vector database, Redis or model servers). The steps are in recipes/onyx.sh: register the first user, who becomes the admin, sign in, and use the admin page's test-LLM-provider call with OpenAI and the key."
     }
   ]
 }
