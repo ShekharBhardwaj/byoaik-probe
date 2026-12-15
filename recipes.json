@@ -1289,6 +1289,71 @@
       "key_shape": "openai",
       "expect": "api.openai.com",
       "note": "A web app, run from its backend Docker image with Postgres in the project's own Onyx Lite layout (no vector database, Redis or model servers). The steps are in recipes/onyx.sh: register the first user, who becomes the admin, sign in, and use the admin page's test-LLM-provider call with OpenAI and the key."
+    },
+    {
+      "slug": "langfuse",
+      "docker": true,
+      "install": "docker pull -q langfuse/langfuse:4 && docker pull -q postgres:17 && docker pull -q redis:7 && docker pull -q clickhouse/clickhouse-server:26.3.62.3 && docker pull -q cgr.dev/chainguard/minio && docker pull -q curlimages/curl:latest",
+      "version": "docker image inspect langfuse/langfuse:4 --format 'image {{index .RepoDigests 0}}' | sed 's/@sha256:\\(.\\{12\\}\\).*/ (digest \\1)/'",
+      "script": "recipes/langfuse.sh",
+      "run": "bash langfuse.sh",
+      "timeout": 900,
+      "key_env": "OPENAI_API_KEY",
+      "key_shape": "openai",
+      "expect": "api.openai.com",
+      "note": "An observability web app, run from its Docker image with Postgres, ClickHouse, Redis and MinIO next to it (the background worker is left out). The steps are in recipes/langfuse.sh: first-run setup through the documented LANGFUSE_INIT_* variables, the key saved as an OpenAI LLM connection through the app's public API, sign-in as the first user, and one message sent through the playground's own route."
+    },
+    {
+      "slug": "higress",
+      "docker": true,
+      "install": "docker pull -q higress-registry.us-west-1.cr.aliyuncs.com/higress/all-in-one:latest && docker pull -q curlimages/curl:latest",
+      "version": "docker image inspect higress-registry.us-west-1.cr.aliyuncs.com/higress/all-in-one:latest --format 'image {{index .RepoDigests 0}}' | sed 's/@sha256:\\(.\\{12\\}\\).*/ (digest \\1)/'",
+      "script": "recipes/higress.sh",
+      "run": "bash higress.sh",
+      "timeout": 600,
+      "key_env": "OPENAI_API_KEY",
+      "key_shape": "openai",
+      "expect": "api.openai.com",
+      "note": "A gateway, run from the project's all-in-one Docker image the way its get-ai-gateway.sh installer does, with the key in the container's env file. The steps are in recipes/higress.sh: the image writes the ai-proxy plugin settings for OpenAI from that key on first start, and one chat request is sent to the gateway without a key."
+    },
+    {
+      "slug": "fastgpt",
+      "docker": true,
+      "install": "docker pull -q ghcr.io/labring/fastgpt:v4.18.1 && docker pull -q ghcr.io/labring/fastgpt-plugin:v1.3.1 && docker pull -q ghcr.io/labring/aiproxy:v0.8.1 && docker pull -q ghcr.io/labring/fastgpt-pg:0.8.7-pg18 && docker pull -q ghcr.io/rustfs/rustfs:1.0.4 && docker pull -q public.ecr.aws/docker/library/postgres:18.7 && docker pull -q public.ecr.aws/docker/library/mongo:8.3.17 && docker pull -q public.ecr.aws/docker/library/redis:7.2-alpine && docker pull -q curlimages/curl:latest",
+      "version": "docker image inspect ghcr.io/labring/fastgpt:v4.18.1 --format 'image {{index .RepoDigests 0}}' | sed 's/@sha256:\\(.\\{12\\}\\).*/ (digest \\1)/'",
+      "script": "recipes/fastgpt.sh",
+      "run": "bash fastgpt.sh",
+      "timeout": 900,
+      "key_env": "OPENAI_API_KEY",
+      "key_shape": "openai",
+      "expect": "api.openai.com",
+      "note": "A web app, run from its published Docker images following its own compose file (app, plugin service, AI Proxy, MongoDB, Redis, RustFS and two Postgres databases). The steps are in recipes/fastgpt.sh: sign in as root, add an OpenAI channel with the key through the model page's own API, and use its test-model call. The request to the provider is sent by FastGPT's AI Proxy container, which is where the app stores the key."
+    },
+    {
+      "slug": "ragflow",
+      "docker": true,
+      "install": "docker pull -q infiniflow/ragflow:v1.1.0 && docker pull -q infiniflow/infinity:v0.7.5-x64-v3 && docker pull -q mysql:8.0.40 && docker pull -q pgsty/silo:RELEASE.2026-08-06T00-00-00Z && docker pull -q apache/kvrocks:2.16.0 && docker pull -q nats:2.14.2 && docker pull -q curlimages/curl:latest",
+      "version": "docker image inspect infiniflow/ragflow:v1.1.0 --format 'image {{index .RepoDigests 0}}' | sed 's/@sha256:\\(.\\{12\\}\\).*/ (digest \\1)/'",
+      "script": "recipes/ragflow.sh",
+      "run": "bash ragflow.sh",
+      "timeout": 900,
+      "key_env": "OPENAI_API_KEY",
+      "key_shape": "openai",
+      "expect": "api.openai.com",
+      "note": "A web app, run from its Docker image with the five services its compose file starts next to it (MySQL, object store, Kvrocks, NATS and the Infinity document engine). The steps are in recipes/ragflow.sh: register an account, then give the key through the model settings page's own API. Its check-connection call sends one short chat request to the provider, and the key is then saved and used for one question."
+    },
+    {
+      "slug": "dify",
+      "docker": true,
+      "install": "docker pull -q langgenius/dify-api:1.21.0 && docker pull -q langgenius/dify-plugin-daemon:0.6.17-local && docker pull -q postgres:15-alpine && docker pull -q redis:6-alpine && docker pull -q curlimages/curl:latest",
+      "version": "docker image inspect langgenius/dify-api:1.21.0 --format 'image {{index .RepoDigests 0}}' | sed 's/@sha256:\\(.\\{12\\}\\).*/ (digest \\1)/'",
+      "script": "recipes/dify.sh",
+      "run": "bash dify.sh",
+      "timeout": 900,
+      "key_env": "OPENAI_API_KEY",
+      "key_shape": "openai",
+      "expect": "api.openai.com",
+      "note": "A web app, run from its published Docker images (API server and plugin daemon) with Postgres and Redis. The steps are in recipes/dify.sh: finish first-run setup, sign in, install the OpenAI plugin from the Dify marketplace (in this version model providers are plugins downloaded at run time), then save the key on the model provider through the console's own API, which checks the key by sending one request to the provider."
     }
   ]
 }
