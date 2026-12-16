@@ -28,5 +28,6 @@ curl -sS -m 120 -w "\nchat: %{http_code}\n" "$B/api/chat?client=web" -H 'Content
 # Khoj's source uploads usage data on a two-minute timer, so stay long enough
 # to see whether it does.
 sleep 200
+docker logs khoj 2>&1 | grep -i telemetry | cut -c1-220 | tail -n 12
 docker logs --tail 25 khoj 2>&1 | sed "s/$OPENAI_API_KEY/<test key>/g" | cut -c1-220
 exit 0
