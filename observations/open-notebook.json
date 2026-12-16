@@ -1,7 +1,7 @@
 {
   "slug": "open-notebook",
   "ran_at": "2026-12-16",
-  "version": "version = \"1.16.0\"",
+  "version": "1.16.0",
   "command": "bash open-notebook.sh",
   "key_env": "OPENAI_API_KEY",
   "expected_host": "api.openai.com",
@@ -27,11 +27,13 @@
   "other_hosts": [],
   "unread_hosts": [
     {
-      "host": "download.surrealdb.com"
+      "host": "download.surrealdb.com",
+      "what": "a SurrealDB address. We could not read the connection; Open Notebook's own source does not mention the address, and its database, SurrealDB, runs next to it",
+      "what_source": "host name"
     }
   ],
   "refused": [],
-  "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/49914114791",
+  "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/49915944137",
   "history": [
     {
       "ran_at": "2026-12-16",
@@ -49,6 +51,18 @@
       "ran_at": "2026-12-16",
       "version": "version = \"1.16.0\"",
       "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/49914114791",
+      "key_hosts": [
+        "api.openai.com"
+      ],
+      "other_hosts": [],
+      "unread_hosts": [
+        "download.surrealdb.com"
+      ]
+    },
+    {
+      "ran_at": "2026-12-16",
+      "version": "1.16.0",
+      "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/49915944137",
       "key_hosts": [
         "api.openai.com"
       ],
