@@ -65,12 +65,26 @@
   ],
   "unread_hosts": [],
   "refused": [],
-  "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/49915944137",
+  "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/49917453372",
   "history": [
     {
       "ran_at": "2026-12-16",
       "version": "v2.1.4",
       "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/49915944137",
+      "key_hosts": [
+        "api.openai.com"
+      ],
+      "other_hosts": [
+        "big-agi.com",
+        "www.google-analytics.com",
+        "www.googletagmanager.com"
+      ],
+      "unread_hosts": []
+    },
+    {
+      "ran_at": "2026-12-16",
+      "version": "v2.1.4",
+      "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/49917453372",
       "key_hosts": [
         "api.openai.com"
       ],
