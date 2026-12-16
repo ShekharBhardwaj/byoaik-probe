@@ -9,7 +9,9 @@ set -u
 echo 'server { listen 3000; root /usr/share/nginx/html; location / { try_files $uri $uri/ /index.html; } }' > airi.conf
 docker run -d --name airi --network "$PROBE_NET" -v "$PWD/airi.conf:/etc/nginx/conf.d/default.conf:ro" -v "$PWD/airi/apps/stage-web/dist:/usr/share/nginx/html:ro" nginx:stable-alpine > /dev/null
 sleep 3
-docker run --rm --network "$PROBE_NET" -e APP=http://airi:3000 -e PROBE_KEY="$OPENAI_API_KEY" \
+# The page only starts on a secure origin, so the browser shares the web
+# server's network and opens it as localhost, as a person running it would.
+docker run --rm --network container:airi -e APP=http://localhost:3000 -e PROBE_KEY="$OPENAI_API_KEY" \
   -v "$PWD/airi.browser.mjs:/probe/steps.mjs:ro" "$PROBE_BROWSER" node steps.mjs
 docker logs --tail 5 airi 2>&1 | cut -c1-200
 exit 0

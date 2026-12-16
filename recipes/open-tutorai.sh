@@ -8,11 +8,11 @@
 # $PROBE_NET is the watched Docker network and $PROBE_CA the certificate bundle
 # a container needs in order to be read by the probe.
 set -u
-docker run -d --name tutorai --network "$PROBE_NET" -p 127.0.0.1:8080:8080 \
+docker run -d --name tutorai --network "$PROBE_NET" -p 127.0.0.1:18080:8080 \
   -e SECRET_KEY="$(openssl rand -hex 32)" \
   -v "$PROBE_CA:/probe-ca.crt:ro" -e SSL_CERT_FILE=/probe-ca.crt -e REQUESTS_CA_BUNDLE=/probe-ca.crt \
   probe-open-tutorai > /dev/null
-B=http://127.0.0.1:8080
+B=http://127.0.0.1:18080
 for _ in $(seq 1 150); do curl -sf -o /dev/null -m 5 "$B/health" && break; sleep 2; done
 curl -sS -o /dev/null -w "health: %{http_code}\n" -m 10 "$B/health" || { docker logs --tail 60 tutorai; exit 1; }
 J='Content-Type: application/json'
