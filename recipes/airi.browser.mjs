@@ -1,24 +1,27 @@
-// AIRI's web app in a browser: go through its first-run setup, choose OpenAI,
-// type the key, press Next, which checks the key with the provider.
+// AIRI's web app in a browser: close the announcements, choose "Setup with your
+// provider" in the first-run window, choose OpenAI, type the key, press Next,
+// which checks the key with the provider.
 import { run, describe, log, KEY } from "./drive.mjs";
 
+const press = async (page, text) => {
+  await page.locator("button", { hasText: text }).filter({ visible: true }).last().click({ timeout: 10000 });
+  log("pressed", String(text));
+  await page.waitForTimeout(3000);
+};
+
 await run("/", async (page) => {
-  await page.waitForTimeout(15000);
-  await describe(page, "first visit");
+  await page.waitForTimeout(12000);
+  await page.locator('button[aria-label="Close announcements"], button[title="Close announcements"]').first().click({ timeout: 8000 }).catch(() => log("no announcements to close"));
+  await page.waitForTimeout(1500);
+  await press(page, "Setup with your provider");
+  await describe(page, "providers");
+  await page.locator('label:has(input[value="openai"]), label[for="openai"], #openai').first().click({ timeout: 10000 });
+  log("chose OpenAI");
+  await press(page, /^\s*Next\s*$/);
   const key = page.locator('input[type="password"]').first();
-  for (let i = 0; i < 6 && !(await key.isVisible().catch(() => false)); i += 1) {
-    const openai = page.locator('#openai, input[value="openai"]').first();
-    if (await openai.count()) {
-      await page.locator('label[for="openai"], label:has(input[value="openai"])').first().click({ timeout: 5000 }).catch(() => openai.click({ force: true }));
-      log("chose OpenAI");
-    }
-    await page.getByRole("button", { name: /next|start|continue|set ?up|api key|own/i }).last().click({ timeout: 5000 }).catch((e) => log("no button:", String(e).slice(0, 120)));
-    await page.waitForTimeout(3000);
-    await describe(page, `step ${i + 1}`);
-  }
   await key.fill(KEY, { timeout: 10000 });
   log("typed the key");
-  await page.getByRole("button", { name: /next/i }).last().click({ timeout: 10000 });
-  await page.waitForTimeout(15000);
+  await press(page, /^\s*Next\s*$/);
+  await page.waitForTimeout(12000);
   await describe(page, "after the key");
 });

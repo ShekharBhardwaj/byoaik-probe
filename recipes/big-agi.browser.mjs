@@ -6,7 +6,7 @@ import { run, describe, log, KEY } from "./drive.mjs";
 await run("/", async (page) => {
   await page.waitForTimeout(8000);
   await describe(page, "first visit");
-  await page.getByRole("button", { name: "I have a key" }).click({ timeout: 10000 });
+  await page.locator("button", { hasText: "I have a key" }).click({ timeout: 10000 });
   log("pressed: I have a key");
   await page.waitForTimeout(3000);
   await describe(page, "model setup");
@@ -14,7 +14,7 @@ await run("/", async (page) => {
   await field.waitFor({ timeout: 20000 });
   await field.fill(KEY);
   log("typed the key into the OpenAI field");
-  await page.getByRole("button", { name: "Save", exact: true }).first().click();
+  await page.locator("button", { hasText: /^Save$/ }).first().click();
   log("pressed Save");
   await page.waitForTimeout(15000);
   await describe(page, "after saving");

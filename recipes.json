@@ -1359,7 +1359,7 @@
       "slug": "open-notebook",
       "docker": true,
       "install": "docker pull -q lfnovo/open_notebook:v1-latest && docker pull -q surrealdb/surrealdb:v2 && docker pull -q curlimages/curl:latest",
-      "version": "docker run --rm --entrypoint sh lfnovo/open_notebook:v1-latest -c \"grep -m1 '^version' /app/pyproject.toml\"",
+      "version": "docker run --rm --entrypoint sh lfnovo/open_notebook:v1-latest -c \"sed -n 's/^version *= *.\\([0-9.]*\\).*/\\1/p' /app/pyproject.toml\"",
       "script": "recipes/open-notebook.sh",
       "run": "bash open-notebook.sh",
       "timeout": 600,
