@@ -171,10 +171,13 @@
       "slug": "crewai",
       "install": "pipx install uv > /dev/null && uv venv -q --python 3.12 ~/venv && uv pip install -q --python ~/venv/bin/python crewai",
       "version": "uv pip show --python ~/venv/bin/python crewai 2>/dev/null | grep ^Version",
-      "run": "~/venv/bin/python -c \"from crewai import LLM; LLM(model='gpt-4o-mini').call('Say hi')\"",
+      "run": "bash crewai.sh",
       "key_env": "OPENAI_API_KEY",
       "key_shape": "openai",
-      "expect": "api.openai.com"
+      "expect": "api.openai.com",
+      "script": "recipes/crewai.sh",
+      "timeout": 300,
+      "note": "The steps are in recipes/crewai.sh: CrewAI, used the way its quickstart does: one agent, one task, one crew."
     },
     {
       "slug": "qwen-code",
@@ -280,10 +283,13 @@
       "slug": "deepeval",
       "install": "python3 -m venv ~/venv && ~/venv/bin/pip -q install deepeval",
       "version": "~/venv/bin/pip show deepeval 2>/dev/null | grep ^Version",
-      "run": "~/venv/bin/python -c \"from deepeval.models import GPTModel; GPTModel(model='gpt-4o-mini').generate('Say hi')\"",
+      "run": "bash deepeval.sh",
       "key_env": "OPENAI_API_KEY",
       "key_shape": "openai",
-      "expect": "api.openai.com"
+      "expect": "api.openai.com",
+      "script": "recipes/deepeval.sh",
+      "timeout": 300,
+      "note": "The steps are in recipes/deepeval.sh: DeepEval, used the way its quickstart does: one test case, one metric."
     },
     {
       "slug": "shellgpt-sgpt",
@@ -445,10 +451,13 @@
       "slug": "haystack",
       "install": "python3 -m venv ~/venv && ~/venv/bin/pip -q install haystack-ai",
       "version": "~/venv/bin/pip show haystack-ai 2>/dev/null | grep ^Version",
-      "run": "~/venv/bin/python -c \"from haystack.components.generators.chat import OpenAIChatGenerator; from haystack.dataclasses import ChatMessage; OpenAIChatGenerator(model='gpt-4o-mini').run([ChatMessage.from_user('Say hi')])\"",
+      "run": "bash haystack.sh",
       "key_env": "OPENAI_API_KEY",
       "key_shape": "openai",
-      "expect": "api.openai.com"
+      "expect": "api.openai.com",
+      "script": "recipes/haystack.sh",
+      "timeout": 300,
+      "note": "The steps are in recipes/haystack.sh: Haystack, used the way its quickstart does: one generator in a pipeline."
     },
     {
       "slug": "open-webui",
@@ -983,12 +992,13 @@
       "slug": "mlflow",
       "install": "pipx install uv > /dev/null && uv venv -q --python 3.12 ~/venv && uv pip install -q --python ~/venv/bin/python mlflow openai",
       "version": "uv pip show --python ~/venv/bin/python mlflow 2>/dev/null | grep ^Version",
-      "run": "~/venv/bin/python -c \"from mlflow.metrics.genai.model_utils import score_model_on_payload; print(score_model_on_payload('openai:/gpt-4o-mini', 'Say hi'))\"",
+      "run": "bash mlflow.sh",
       "timeout": 300,
       "key_env": "OPENAI_API_KEY",
       "key_shape": "openai",
       "expect": "api.openai.com",
-      "note": "MLflow calls a model when it scores output with an LLM judge. This run makes the one call a judge metric makes."
+      "note": "The steps are in recipes/mlflow.sh: MLflow: one tracked run with one metric, kept in a local file, and the one model call an LLM-judge metric makes.",
+      "script": "recipes/mlflow.sh"
     },
     {
       "slug": "opik",
@@ -1016,12 +1026,13 @@
       "slug": "graphiti",
       "install": "pipx install uv > /dev/null && uv venv -q --python 3.12 ~/venv && uv pip install -q --python ~/venv/bin/python graphiti-core",
       "version": "uv pip show --python ~/venv/bin/python graphiti-core 2>/dev/null | grep ^Version",
-      "run": "~/venv/bin/python -c \"import asyncio; from graphiti_core.llm_client import OpenAIClient; from graphiti_core.prompts.models import Message; print(asyncio.run(OpenAIClient().generate_response([Message(role='user', content='Say hi')])))\"",
-      "timeout": 240,
+      "run": "bash graphiti.sh",
+      "timeout": 300,
       "key_env": "OPENAI_API_KEY",
       "key_shape": "openai",
       "expect": "api.openai.com",
-      "note": "Graphiti's OpenAI client is asked once. No graph database is started."
+      "note": "The steps are in recipes/graphiti.sh: Graphiti, created the way its README does, then its model client is asked once. No graph database is running, so nothing is stored.",
+      "script": "recipes/graphiti.sh"
     },
     {
       "slug": "kubectl-ai",
