@@ -624,5 +624,53 @@
       "what": "Python packages the plugin needs",
       "source": "path"
     }
+  },
+  "khoj": {
+    "huggingface.co": {
+      "what": "download of its default search model",
+      "source": "path"
+    },
+    "cas-server.xethub.hf.co": {
+      "what": "Hugging Face's file storage, for the same download",
+      "source": "path"
+    },
+    "us.aws.cdn.hf.co": {
+      "what": "Hugging Face's CDN, for the same download",
+      "source": "path"
+    },
+    "openaipublic.blob.core.windows.net": {
+      "what": "OpenAI's public tokenizer file",
+      "source": "path"
+    },
+    "khoj.beta.haletic.com": {
+      "what": "Khoj's own usage telemetry, on by default; KHOJ_TELEMETRY_DISABLE turns it off",
+      "source": "https://github.com/khoj-ai/khoj/blob/HEAD/src/khoj/utils/constants.py"
+    }
+  },
+  "open-notebook": {
+    "download.surrealdb.com": {
+      "what": "a SurrealDB address. We could not read the connection; Open Notebook's own source does not mention the address, and its database, SurrealDB, runs next to it",
+      "source": "host name"
+    }
+  },
+  "manga-image-translator": {
+    "mobile.events.data.microsoft.com": {
+      "what": "a Microsoft telemetry collector (POST /OneCollector/1.0)",
+      "source": "path"
+    }
+  },
+  "big-agi": {
+    "www.googletagmanager.com": {
+      "what": "Google Analytics, loaded by the page in the published Docker image",
+      "source": "https://github.com/enricoros/big-AGI/blob/HEAD/src/common/components/3rdparty/GoogleAnalytics.tsx"
+    },
+    "www.google-analytics.com": {
+      "what": "Google Analytics, loaded by the page in the published Docker image",
+      "source": "https://github.com/enricoros/big-AGI/blob/HEAD/src/common/components/3rdparty/GoogleAnalytics.tsx"
+    },
+    "big-agi.com": {
+      "what": "the project's news feed, shown in the app",
+      "source": "https://github.com/enricoros/big-AGI/blob/HEAD/src/modules/news/news.feed.ts"
+    }
   }
 }

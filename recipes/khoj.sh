@@ -25,6 +25,8 @@ for _ in $(seq 1 240); do curl -sf -o /dev/null -m 5 "$B/api/health" && break; s
 curl -sS -o /dev/null -w "health: %{http_code}\n" -m 10 "$B/api/health" || { docker logs --tail 60 khoj 2>&1 | sed "s/$OPENAI_API_KEY/<test key>/g"; exit 1; }
 curl -sS -m 120 -w "\nchat: %{http_code}\n" "$B/api/chat?client=web" -H 'Content-Type: application/json' \
   -d '{"q":"/general Say hi","stream":false}' | sed "s/$OPENAI_API_KEY/<test key>/g" | tail -c 500
-sleep 10
+# Khoj's source uploads usage data on a two-minute timer, so stay long enough
+# to see whether it does.
+sleep 200
 docker logs --tail 25 khoj 2>&1 | sed "s/$OPENAI_API_KEY/<test key>/g" | cut -c1-220
 exit 0
