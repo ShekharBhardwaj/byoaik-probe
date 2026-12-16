@@ -1,0 +1,64 @@
+{
+  "slug": "deepeval",
+  "off_switch": {
+    "setting": "DEEPEVAL_TELEMETRY_OPT_OUT=1",
+    "stops": [
+      "us.i.posthog.com"
+    ],
+    "partial": false,
+    "says": "The source reads DEEPEVAL_TELEMETRY_OPT_OUT as opting out of telemetry.",
+    "source": "https://github.com/confident-ai/deepeval/blob/HEAD/deepeval/config/settings.py"
+  },
+  "ran_at": "2026-12-16",
+  "version": "Version: 4.3.7",
+  "command": "bash deepeval.sh",
+  "key_env": "OPENAI_API_KEY",
+  "expected_host": "api.openai.com",
+  "exit_code": 0,
+  "key_hosts": [
+    {
+      "host": "api.openai.com",
+      "requests": 1,
+      "key_in": [
+        "header authorization"
+      ],
+      "statuses": [
+        401
+      ],
+      "paths": [
+        {
+          "path": "POST /v1/chat/completions",
+          "with_key": true
+        }
+      ]
+    }
+  ],
+  "other_hosts": [],
+  "unread_hosts": [],
+  "refused": [],
+  "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/49922316571",
+  "results": [
+    {
+      "host": "us.i.posthog.com",
+      "still_contacted": false
+    }
+  ],
+  "history": [
+    {
+      "ran_at": "2026-12-16",
+      "version": "Version: 4.3.7",
+      "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/49922316571",
+      "key_hosts": [
+        "api.openai.com"
+      ],
+      "other_hosts": [],
+      "unread_hosts": [],
+      "results": [
+        {
+          "host": "us.i.posthog.com",
+          "still_contacted": false
+        }
+      ]
+    }
+  ]
+}
