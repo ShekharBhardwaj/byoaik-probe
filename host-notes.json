@@ -672,5 +672,65 @@
       "what": "the project's news feed, shown in the app",
       "source": "https://github.com/enricoros/big-AGI/blob/HEAD/src/modules/news/news.feed.ts"
     }
+  },
+  "haystack": {
+    "eu.i.posthog.com": {
+      "what": "usage telemetry, on by default, sent when a pipeline runs",
+      "source": "https://github.com/deepset-ai/haystack/blob/HEAD/haystack/telemetry/_telemetry.py"
+    }
+  },
+  "graphiti": {
+    "us.i.posthog.com": {
+      "what": "usage telemetry, on by default, sent when Graphiti is created",
+      "source": "https://github.com/getzep/graphiti/blob/HEAD/graphiti_core/telemetry/telemetry.py"
+    }
+  },
+  "deepeval": {
+    "us.i.posthog.com": {
+      "what": "usage telemetry, on by default, sent when an evaluation runs",
+      "source": "https://github.com/confident-ai/deepeval/blob/HEAD/deepeval/telemetry/client.py"
+    }
+  },
+  "mlflow": {
+    "config.mlflow-telemetry.io": {
+      "what": "the settings for MLflow's usage telemetry",
+      "source": "https://github.com/mlflow/mlflow/blob/HEAD/mlflow/telemetry/constant.py"
+    },
+    "api.mlflow-telemetry.io": {
+      "what": "usage telemetry, on by default",
+      "source": "path"
+    }
+  },
+  "microsoft-prompt-flow": {
+    "pypi.org": {
+      "what": "check for a newer version",
+      "source": "path"
+    },
+    "dc.services.visualstudio.com": {
+      "what": "Azure Application Insights, Microsoft's usage telemetry, on by default",
+      "source": "https://github.com/microsoft/promptflow/blob/HEAD/src/promptflow-devkit/promptflow/_sdk/_telemetry/telemetry.py"
+    },
+    "eastus-8.in.applicationinsights.azure.com": {
+      "what": "Azure Application Insights, Microsoft's usage telemetry, on by default",
+      "source": "https://github.com/microsoft/promptflow/blob/HEAD/src/promptflow-devkit/promptflow/_sdk/_telemetry/telemetry.py"
+    },
+    "settings.sdk.monitor.azure.com": {
+      "what": "settings for Azure's monitoring library",
+      "source": "path"
+    }
+  },
+  "airi": {
+    "cloud.airi.build": {
+      "what": "the project's own service, asked for feature flags and announcements",
+      "source": "path"
+    },
+    "cdn.jsdelivr.net": {
+      "what": "fonts for the page",
+      "source": "path"
+    },
+    "t.airi.build": {
+      "what": "usage analytics (PostHog, through the project's own address)",
+      "source": "https://github.com/moeru-ai/airi/blob/HEAD/packages/stage-ui/src/libs/product-signals/posthog.ts"
+    }
   }
 }

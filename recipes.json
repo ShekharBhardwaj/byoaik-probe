@@ -177,7 +177,17 @@
       "expect": "api.openai.com",
       "script": "recipes/crewai.sh",
       "timeout": 300,
-      "note": "The steps are in recipes/crewai.sh: CrewAI, used the way its quickstart does: one agent, one task, one crew."
+      "note": "The steps are in recipes/crewai.sh: CrewAI, used the way its quickstart does: one agent, one task, one crew.",
+      "off_switch": {
+        "env": {
+          "CREWAI_DISABLE_TELEMETRY": "true"
+        },
+        "stops": [
+          "telemetry.crewai.com"
+        ],
+        "says": "The source turns telemetry off when CREWAI_DISABLE_TELEMETRY is true.",
+        "source": "https://github.com/crewAIInc/crewAI/blob/HEAD/lib/crewai-core/src/crewai_core/telemetry.py"
+      }
     },
     {
       "slug": "qwen-code",
@@ -289,7 +299,17 @@
       "expect": "api.openai.com",
       "script": "recipes/deepeval.sh",
       "timeout": 300,
-      "note": "The steps are in recipes/deepeval.sh: DeepEval, used the way its quickstart does: one test case, one metric."
+      "note": "The steps are in recipes/deepeval.sh: DeepEval, used the way its quickstart does: one test case, one metric.",
+      "off_switch": {
+        "env": {
+          "DEEPEVAL_TELEMETRY_OPT_OUT": "1"
+        },
+        "stops": [
+          "us.i.posthog.com"
+        ],
+        "says": "The source reads DEEPEVAL_TELEMETRY_OPT_OUT as opting out of telemetry.",
+        "source": "https://github.com/confident-ai/deepeval/blob/HEAD/deepeval/config/settings.py"
+      }
     },
     {
       "slug": "shellgpt-sgpt",
@@ -457,7 +477,17 @@
       "expect": "api.openai.com",
       "script": "recipes/haystack.sh",
       "timeout": 300,
-      "note": "The steps are in recipes/haystack.sh: Haystack, used the way its quickstart does: one generator in a pipeline."
+      "note": "The steps are in recipes/haystack.sh: Haystack, used the way its quickstart does: one generator in a pipeline.",
+      "off_switch": {
+        "env": {
+          "HAYSTACK_TELEMETRY_ENABLED": "False"
+        },
+        "stops": [
+          "eu.i.posthog.com"
+        ],
+        "says": "The project documents HAYSTACK_TELEMETRY_ENABLED as the variable for opting out.",
+        "source": "https://github.com/deepset-ai/haystack/blob/HEAD/haystack/telemetry/_telemetry.py"
+      }
     },
     {
       "slug": "open-webui",
@@ -905,7 +935,17 @@
       "key_shape": "openai",
       "expect": "api.openai.com",
       "script": "recipes/microsoft-prompt-flow.sh",
-      "note": "The steps are in recipes/microsoft-prompt-flow.sh: a one-message prompty file is run once."
+      "note": "The steps are in recipes/microsoft-prompt-flow.sh: a one-message prompty file is run once.",
+      "off_switch": {
+        "before": "~/venv/bin/pf config set telemetry.enabled=false > /dev/null",
+        "setting": "pf config set telemetry.enabled=false",
+        "stops": [
+          "dc.services.visualstudio.com",
+          "eastus-8.in.applicationinsights.azure.com"
+        ],
+        "says": "The source says telemetry is on by default and is turned off with pf config set telemetry.enabled=false.",
+        "source": "https://github.com/microsoft/promptflow/blob/HEAD/src/promptflow-devkit/promptflow/_sdk/_telemetry/telemetry.py"
+      }
     },
     {
       "slug": "browser-use",
@@ -998,7 +1038,18 @@
       "key_shape": "openai",
       "expect": "api.openai.com",
       "note": "The steps are in recipes/mlflow.sh: MLflow: one tracked run with one metric, kept in a local file, and the one model call an LLM-judge metric makes.",
-      "script": "recipes/mlflow.sh"
+      "script": "recipes/mlflow.sh",
+      "off_switch": {
+        "env": {
+          "MLFLOW_DISABLE_TELEMETRY": "true"
+        },
+        "stops": [
+          "config.mlflow-telemetry.io",
+          "api.mlflow-telemetry.io"
+        ],
+        "says": "The source turns telemetry off when MLFLOW_DISABLE_TELEMETRY is true.",
+        "source": "https://github.com/mlflow/mlflow/blob/HEAD/mlflow/telemetry/utils.py"
+      }
     },
     {
       "slug": "opik",
@@ -1032,7 +1083,17 @@
       "key_shape": "openai",
       "expect": "api.openai.com",
       "note": "The steps are in recipes/graphiti.sh: Graphiti, created the way its README does, then its model client is asked once. No graph database is running, so nothing is stored.",
-      "script": "recipes/graphiti.sh"
+      "script": "recipes/graphiti.sh",
+      "off_switch": {
+        "env": {
+          "GRAPHITI_TELEMETRY_ENABLED": "false"
+        },
+        "stops": [
+          "us.i.posthog.com"
+        ],
+        "says": "The source turns telemetry off when GRAPHITI_TELEMETRY_ENABLED is false.",
+        "source": "https://github.com/getzep/graphiti/blob/HEAD/graphiti_core/telemetry/telemetry.py"
+      }
     },
     {
       "slug": "kubectl-ai",
