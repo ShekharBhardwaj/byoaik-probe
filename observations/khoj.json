@@ -77,7 +77,9 @@
           "path": "HEAD /thenlper/gte-small/resolve/main/config.json",
           "with_key": false
         }
-      ]
+      ],
+      "what": "download of its default search model",
+      "what_source": "path"
     },
     {
       "host": "cas-server.xethub.hf.co",
@@ -95,7 +97,9 @@
           "path": "GET /reconstruction/ceef70ee5c068f2e8ec2ea787d1566d2f5846b612f0e0a3879edffa246dc91cf",
           "with_key": false
         }
-      ]
+      ],
+      "what": "Hugging Face's file storage, for the same download",
+      "what_source": "path"
     },
     {
       "host": "us.aws.cdn.hf.co",
@@ -110,18 +114,20 @@
           "with_key": false
         },
         {
-          "path": "GET /xorbs/default/7cb2d9e0a5daeb3e9676ae875cd12937a888719e224c273be602ca47c6f136a6",
+          "path": "GET /xorbs/default/21750224f7250273a2a3650138d9256ffa0f7072649cacf5e4a8c91c0414b19a",
           "with_key": false
         },
         {
-          "path": "GET /xorbs/default/21750224f7250273a2a3650138d9256ffa0f7072649cacf5e4a8c91c0414b19a",
+          "path": "GET /xorbs/default/7cb2d9e0a5daeb3e9676ae875cd12937a888719e224c273be602ca47c6f136a6",
           "with_key": false
         },
         {
           "path": "GET /xorbs/default/851cbb78e46175f4b9535bcb5dbe09b8589c6f988ce9e43720f9a15be53c9344",
           "with_key": false
         }
-      ]
+      ],
+      "what": "Hugging Face's CDN, for the same download",
+      "what_source": "path"
     },
     {
       "host": "openaipublic.blob.core.windows.net",
@@ -131,12 +137,14 @@
           "path": "GET /encodings/o200k_base.tiktoken",
           "with_key": false
         }
-      ]
+      ],
+      "what": "OpenAI's public tokenizer file",
+      "what_source": "path"
     }
   ],
   "unread_hosts": [],
   "refused": [],
-  "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/49914114791",
+  "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/49916038447",
   "history": [
     {
       "ran_at": "2026-12-16",
@@ -157,6 +165,21 @@
       "ran_at": "2026-12-16",
       "version": "1.42.10",
       "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/49914114791",
+      "key_hosts": [
+        "api.openai.com"
+      ],
+      "other_hosts": [
+        "cas-server.xethub.hf.co",
+        "huggingface.co",
+        "openaipublic.blob.core.windows.net",
+        "us.aws.cdn.hf.co"
+      ],
+      "unread_hosts": []
+    },
+    {
+      "ran_at": "2026-12-16",
+      "version": "1.42.10",
+      "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/49916038447",
       "key_hosts": [
         "api.openai.com"
       ],
