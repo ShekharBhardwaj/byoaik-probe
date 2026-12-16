@@ -937,8 +937,8 @@
       "script": "recipes/microsoft-prompt-flow.sh",
       "note": "The steps are in recipes/microsoft-prompt-flow.sh: a one-message prompty file is run once.",
       "off_switch": {
-        "before": "~/venv/bin/pf config set telemetry.enabled=false > /dev/null",
-        "setting": "pf config set telemetry.enabled=false",
+        "before": "mkdir -p ~/.promptflow && printf 'telemetry:\\n  enabled: false\\n' > ~/.promptflow/pf.yaml",
+        "setting": "telemetry.enabled: false in ~/.promptflow/pf.yaml",
         "stops": [
           "dc.services.visualstudio.com",
           "eastus-8.in.applicationinsights.azure.com"
