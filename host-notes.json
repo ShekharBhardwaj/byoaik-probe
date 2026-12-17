@@ -639,6 +639,10 @@
     "api.open-meteo.com": {
       "what": "the weather shown on the page",
       "source": "path"
+    },
+    "www.bing.com": {
+      "what": "Bing, most likely queried by its bundled search engine",
+      "source": "host"
     }
   },
   "onyx": {
@@ -876,6 +880,10 @@
     },
     "api.cr-relay.com": {
       "what": "visitor analytics sent by the console page",
+      "source": "path"
+    },
+    "www.google.ca": {
+      "what": "Google's advertising audiences, an analytics request made by the console page",
       "source": "path"
     }
   },
