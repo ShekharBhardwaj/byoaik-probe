@@ -435,6 +435,9 @@
         ],
         "says": "The project documents CLINE_TELEMETRY_DISABLED=1 as treating telemetry as off.",
         "source": "https://github.com/cline/cline/blob/HEAD/docs/enterprise-solutions/monitoring/telemetry.mdx"
+      },
+      "env": {
+        "CLINE_TRUST_WORKSPACE": "1"
       }
     },
     {
@@ -1234,9 +1237,7 @@
       "key_env": "OPENAI_API_KEY",
       "key_shape": "openai",
       "expect": "api.openai.com",
-      "note": "A web app, run from its Docker image with the key in the server's environment. The steps are in recipes/hugging-face-chat-ui.sh: the server lists the provider's models, then one conversation is started and one message sent.",
-      "page": "http://localhost:3000/",
-      "page_in": "container:chatui"
+      "note": "A web app, run from its Docker image with the key in the server's environment. The steps are in recipes/hugging-face-chat-ui.sh: the server lists the provider's models, then one conversation is started and one message sent."
     },
     {
       "slug": "new-api",

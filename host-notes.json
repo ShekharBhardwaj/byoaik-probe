@@ -555,6 +555,30 @@
     "api.github.com": {
       "what": "a check for a newer version",
       "source": "path"
+    },
+    "cdnjs.cloudflare.com": {
+      "what": "scripts for the page, from a CDN",
+      "source": "path"
+    },
+    "cdn.jsdelivr.net": {
+      "what": "scripts for the page, from a CDN",
+      "source": "path"
+    },
+    "cdn.skypack.dev": {
+      "what": "a PDF viewer for the page, from a CDN",
+      "source": "path"
+    },
+    "unpkg.com": {
+      "what": "a script for the page, from a CDN",
+      "source": "path"
+    },
+    "fonts.googleapis.com": {
+      "what": "Google Fonts, for the page",
+      "source": "path"
+    },
+    "fonts.gstatic.com": {
+      "what": "Google Fonts, for the page",
+      "source": "path"
     }
   },
   "bolt-diy": {
@@ -832,6 +856,26 @@
     },
     "buttons.github.io": {
       "what": "the GitHub button on the console page",
+      "source": "path"
+    },
+    "api.github.com": {
+      "what": "the star count shown on the console page",
+      "source": "path"
+    },
+    "analytics.google.com": {
+      "what": "Google Analytics, on the gateway's own console page",
+      "source": "path"
+    },
+    "stats.g.doubleclick.net": {
+      "what": "Google's advertising domain, sent analytics by the console page",
+      "source": "path"
+    },
+    "cdn.cr-relay.com": {
+      "what": "a visitor-analytics script on the console page",
+      "source": "path"
+    },
+    "api.cr-relay.com": {
+      "what": "visitor analytics sent by the console page",
       "source": "path"
     }
   },

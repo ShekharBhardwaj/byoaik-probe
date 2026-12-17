@@ -109,8 +109,10 @@ OFF_ARGS=(); if [ -n "$OFF_ENV" ]; then while IFS= read -r kv; do OFF_ARGS+=("$k
 set +e
 if [ "$DOCKER" = "true" ]; then
   (cd "$HOME/work" && env "$KEY_ENV=$KEY" "${OFF_ARGS[@]}" PROBE_NET=probe-net PROBE_CA="$CA" PROBE_BROWSER=byoaik-probe-browser timeout "$LIMIT" bash -c "$RUN") < /dev/null > run.log 2>&1
+  RUN_EXIT=$?
   # The app's own page, opened once in a browser without typing a key.
   [ -z "$PAGE" ] || timeout 120 docker run --rm --network "${PAGE_IN:-probe-net}" -e APP="${PAGE%/}" -e PROBE_KEY="$KEY" -v "$HERE/browser/page.mjs:/probe/steps.mjs:ro" byoaik-probe-browser node steps.mjs >> run.log 2>&1
+  (exit $RUN_EXIT)
 else
 sudo -u probe -H env -i HOME=/home/probe USER=probe LOGNAME=probe LANG=C.UTF-8 PATH="$PROBE_PATH" "${ENV_ARGS[@]}" bash -c "cd ~/work && ${OFF_BEFORE:+$OFF_BEFORE && }timeout $LIMIT $RUN" < /dev/null > run.log 2>&1
 fi
