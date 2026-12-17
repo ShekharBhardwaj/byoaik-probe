@@ -355,7 +355,7 @@
       "source": "path"
     },
     "test.prometh.ai": {
-      "what": "usage telemetry, on by default. Per its source it includes an ID calculated from your API key, not the key itself",
+      "what": "usage telemetry, on by default. It includes an ID calculated from your API key, which is not the key itself",
       "source": "https://github.com/topoteretes/cognee/blob/HEAD/cognee/shared/utils.py"
     }
   },
