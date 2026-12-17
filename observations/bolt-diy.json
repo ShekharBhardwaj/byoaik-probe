@@ -71,18 +71,6 @@
       "what_source": "path"
     },
     {
-      "host": "cdn.simpleicons.org",
-      "requests": 1,
-      "paths": [
-        {
-          "path": "GET /supabase",
-          "with_key": false
-        }
-      ],
-      "what": "an icon shown on the page",
-      "what_source": "path"
-    },
-    {
       "host": "w-credentialless-staticblitz.com",
       "requests": 9,
       "paths": [
@@ -131,6 +119,18 @@
       "what_source": "path"
     },
     {
+      "host": "cdn.simpleicons.org",
+      "requests": 1,
+      "paths": [
+        {
+          "path": "GET /supabase",
+          "with_key": false
+        }
+      ],
+      "what": "an icon shown on the page",
+      "what_source": "path"
+    },
+    {
       "host": "k03e2io1v3fx9wvj0vr8qd5q58o56n-fkdo.w-credentialless-staticblitz.com",
       "requests": 13,
       "paths": [
@@ -173,7 +173,7 @@
   ],
   "unread_hosts": [],
   "refused": [],
-  "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/49946561054",
+  "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/49959264944",
   "history": [
     {
       "ran_at": "2026-12-14",
@@ -234,6 +234,25 @@
       "ran_at": "2026-12-17",
       "version": "image ghcr.io/stackblitz-labs/bolt.diy (digest 6a4b8048b0f3)",
       "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/49946561054",
+      "key_hosts": [
+        "api.openai.com"
+      ],
+      "other_hosts": [
+        "c.staticblitz.com",
+        "cdn.simpleicons.org",
+        "fonts.googleapis.com",
+        "k03e2io1v3fx9wvj0vr8qd5q58o56n-fkdo.w-credentialless-staticblitz.com",
+        "local.webcontainer.io",
+        "openrouter.ai",
+        "stackblitz.com",
+        "w-credentialless-staticblitz.com"
+      ],
+      "unread_hosts": []
+    },
+    {
+      "ran_at": "2026-12-17",
+      "version": "image ghcr.io/stackblitz-labs/bolt.diy (digest 6a4b8048b0f3)",
+      "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/49959264944",
       "key_hosts": [
         "api.openai.com"
       ],
