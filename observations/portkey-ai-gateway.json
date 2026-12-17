@@ -34,7 +34,9 @@
           "path": "GET /npm",
           "with_key": false
         }
-      ]
+      ],
+      "what": "npm's own update check",
+      "what_source": "path"
     },
     {
       "host": "cdnjs.cloudflare.com",
@@ -44,7 +46,9 @@
           "path": "GET /ajax/libs/highlight.js/11.9.0/highlight.min.js",
           "with_key": false
         }
-      ]
+      ],
+      "what": "a script for the console page, from a CDN",
+      "what_source": "path"
     },
     {
       "host": "unpkg.com",
@@ -62,7 +66,9 @@
           "path": "GET /lucide@1.93.0/dist/umd/lucide.min.js",
           "with_key": false
         }
-      ]
+      ],
+      "what": "styles and icons for the console page, from a CDN",
+      "what_source": "path"
     },
     {
       "host": "cdn.jsdelivr.net",
@@ -72,7 +78,9 @@
           "path": "GET /npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js",
           "with_key": false
         }
-      ]
+      ],
+      "what": "a script for the console page, from a CDN",
+      "what_source": "path"
     },
     {
       "host": "media.dev.to",
@@ -82,7 +90,9 @@
           "path": "GET /dynamic/image/width=320,height=320,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Forganization%2Fprofile_image%2F",
           "with_key": false
         }
-      ]
+      ],
+      "what": "a picture on the console page",
+      "what_source": "path"
     },
     {
       "host": "buttons.github.io",
@@ -92,7 +102,9 @@
           "path": "GET /buttons.js",
           "with_key": false
         }
-      ]
+      ],
+      "what": "the GitHub button on the console page",
+      "what_source": "path"
     },
     {
       "host": "www.googletagmanager.com",
@@ -106,7 +118,9 @@
           "path": "GET /gtag/js",
           "with_key": false
         }
-      ]
+      ],
+      "what": "Google Tag Manager, an analytics loader, on the gateway's own console page",
+      "what_source": "https://github.com/Portkey-AI/gateway/blob/HEAD/src/public/index.html"
     },
     {
       "host": "api.github.com",
@@ -129,11 +143,11 @@
       ]
     },
     {
-      "host": "api.cr-relay.com",
-      "requests": 2,
+      "host": "analytics.google.com",
+      "requests": 1,
       "paths": [
         {
-          "path": "POST /v1/site/7a2d4988-bd6f-4c86-b9bd-30c5e1cf2019/batch",
+          "path": "POST /g/collect",
           "with_key": false
         }
       ]
@@ -149,21 +163,11 @@
       ]
     },
     {
-      "host": "analytics.google.com",
-      "requests": 1,
+      "host": "api.cr-relay.com",
+      "requests": 2,
       "paths": [
         {
-          "path": "POST /g/collect",
-          "with_key": false
-        }
-      ]
-    },
-    {
-      "host": "www.google.ca",
-      "requests": 1,
-      "paths": [
-        {
-          "path": "GET /ads/ga-audiences",
+          "path": "POST /v1/site/7a2d4988-bd6f-4c86-b9bd-30c5e1cf2019/batch",
           "with_key": false
         }
       ]
@@ -171,7 +175,7 @@
   ],
   "unread_hosts": [],
   "refused": [],
-  "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/49943827331",
+  "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/49945667069",
   "history": [
     {
       "ran_at": "2026-12-14",
@@ -217,6 +221,29 @@
         "stats.g.doubleclick.net",
         "unpkg.com",
         "www.google.ca",
+        "www.googletagmanager.com"
+      ],
+      "unread_hosts": []
+    },
+    {
+      "ran_at": "2026-12-17",
+      "version": "  \"version\": \"1.15.2\",",
+      "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/49945667069",
+      "key_hosts": [
+        "api.openai.com"
+      ],
+      "other_hosts": [
+        "analytics.google.com",
+        "api.cr-relay.com",
+        "api.github.com",
+        "buttons.github.io",
+        "cdn.cr-relay.com",
+        "cdn.jsdelivr.net",
+        "cdnjs.cloudflare.com",
+        "media.dev.to",
+        "registry.npmjs.org",
+        "stats.g.doubleclick.net",
+        "unpkg.com",
         "www.googletagmanager.com"
       ],
       "unread_hosts": []

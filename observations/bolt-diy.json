@@ -32,7 +32,7 @@
   "other_hosts": [
     {
       "host": "openrouter.ai",
-      "requests": 1,
+      "requests": 3,
       "paths": [
         {
           "path": "GET /api/v1/models",
@@ -41,11 +41,125 @@
       ],
       "what": "OpenRouter's public list of models",
       "what_source": "path"
+    },
+    {
+      "host": "fonts.googleapis.com",
+      "requests": 1,
+      "paths": [
+        {
+          "path": "GET /css2",
+          "with_key": false
+        }
+      ]
+    },
+    {
+      "host": "stackblitz.com",
+      "requests": 2,
+      "paths": [
+        {
+          "path": "GET /headless",
+          "with_key": false
+        },
+        {
+          "path": "GET /.localservice@preview.shared_worker.9d3f0376.js",
+          "with_key": false
+        }
+      ]
+    },
+    {
+      "host": "c.staticblitz.com",
+      "requests": 2,
+      "paths": [
+        {
+          "path": "GET /assets/vite/headless-siO4QJGT.js",
+          "with_key": false
+        },
+        {
+          "path": "GET /assets/vite/semver-Zyv2pDaP.js",
+          "with_key": false
+        }
+      ]
+    },
+    {
+      "host": "w-credentialless-staticblitz.com",
+      "requests": 9,
+      "paths": [
+        {
+          "path": "GET /webcontainer.9d3f0376.js",
+          "with_key": false
+        },
+        {
+          "path": "GET /fetch.worker.9d3f0376.js",
+          "with_key": false
+        },
+        {
+          "path": "GET /full_bin_index.9d3f0376",
+          "with_key": false
+        },
+        {
+          "path": "GET /fs_bg.9d3f0376.wasm",
+          "with_key": false
+        },
+        {
+          "path": "GET /internal_bindings_bg.9d3f0376.wasm",
+          "with_key": false
+        },
+        {
+          "path": "GET /storage_slab_bg.9d3f0376.wasm",
+          "with_key": false
+        }
+      ]
+    },
+    {
+      "host": "cdn.simpleicons.org",
+      "requests": 1,
+      "paths": [
+        {
+          "path": "GET /supabase",
+          "with_key": false
+        }
+      ]
+    },
+    {
+      "host": "k03e2io1v3fx9wvj0vr8qd5q58o56n-fkdo.w-credentialless-staticblitz.com",
+      "requests": 13,
+      "paths": [
+        {
+          "path": "GET /iframe.9d3f0376.html",
+          "with_key": false
+        },
+        {
+          "path": "GET /iframe.main.9d3f0376.js",
+          "with_key": false
+        },
+        {
+          "path": "GET /filesystem-worker.9d3f0376.js",
+          "with_key": false
+        },
+        {
+          "path": "GET /blitz.9d3f0376.js",
+          "with_key": false
+        },
+        {
+          "path": "GET /builtins.538dbde9.js",
+          "with_key": false
+        }
+      ]
+    },
+    {
+      "host": "local.webcontainer.io",
+      "requests": 1,
+      "paths": [
+        {
+          "path": "GET /.localservice@preview.shared_worker.9d3f0376.js",
+          "with_key": false
+        }
+      ]
     }
   ],
   "unread_hosts": [],
   "refused": [],
-  "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/49943827331",
+  "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/49945667069",
   "history": [
     {
       "ran_at": "2026-12-14",
@@ -80,6 +194,25 @@
       ],
       "other_hosts": [
         "openrouter.ai"
+      ],
+      "unread_hosts": []
+    },
+    {
+      "ran_at": "2026-12-17",
+      "version": "image ghcr.io/stackblitz-labs/bolt.diy (digest 6a4b8048b0f3)",
+      "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/49945667069",
+      "key_hosts": [
+        "api.openai.com"
+      ],
+      "other_hosts": [
+        "c.staticblitz.com",
+        "cdn.simpleicons.org",
+        "fonts.googleapis.com",
+        "k03e2io1v3fx9wvj0vr8qd5q58o56n-fkdo.w-credentialless-staticblitz.com",
+        "local.webcontainer.io",
+        "openrouter.ai",
+        "stackblitz.com",
+        "w-credentialless-staticblitz.com"
       ],
       "unread_hosts": []
     }
