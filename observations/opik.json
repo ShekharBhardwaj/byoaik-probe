@@ -1,7 +1,7 @@
 {
   "slug": "opik",
-  "ran_at": "2026-12-14",
-  "version": "Version: 2.4.21",
+  "ran_at": "2026-12-17",
+  "version": "Version: 2.4.26",
   "command": "~/venv/bin/python -c \"from opik.evaluation.metrics import Hallucination; print(Hallucination(model='gpt-4o-mini').score(input='What colour is the sky?', output='Blue'))\"",
   "key_env": "OPENAI_API_KEY",
   "expected_host": "api.openai.com",
@@ -50,18 +50,6 @@
       "what_source": "path"
     },
     {
-      "host": "stats.comet.com",
-      "requests": 1,
-      "paths": [
-        {
-          "path": "POST /notify/event/",
-          "with_key": false
-        }
-      ],
-      "what": "usage data sent to Comet",
-      "what_source": "path"
-    },
-    {
       "host": "www.comet.com",
       "requests": 3,
       "paths": [
@@ -80,11 +68,23 @@
       ],
       "what": "Comet's hosted Opik service: a health check, then uploads of trace and span batches",
       "what_source": "path"
+    },
+    {
+      "host": "stats.comet.com",
+      "requests": 1,
+      "paths": [
+        {
+          "path": "POST /notify/event/",
+          "with_key": false
+        }
+      ],
+      "what": "usage data sent to Comet",
+      "what_source": "path"
     }
   ],
   "unread_hosts": [],
   "refused": [],
-  "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/49392629709",
+  "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/49946561054",
   "history": [
     {
       "ran_at": "2026-12-14",
@@ -105,6 +105,21 @@
       "ran_at": "2026-12-14",
       "version": "Version: 2.4.21",
       "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/49392629709",
+      "key_hosts": [
+        "api.openai.com"
+      ],
+      "other_hosts": [
+        "o168229.ingest.us.sentry.io",
+        "raw.githubusercontent.com",
+        "stats.comet.com",
+        "www.comet.com"
+      ],
+      "unread_hosts": []
+    },
+    {
+      "ran_at": "2026-12-17",
+      "version": "Version: 2.4.26",
+      "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/49946561054",
       "key_hosts": [
         "api.openai.com"
       ],

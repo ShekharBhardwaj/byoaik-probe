@@ -1,6 +1,6 @@
 {
   "slug": "paperqa2",
-  "ran_at": "2026-12-14",
+  "ran_at": "2026-12-17",
   "version": "Version: 2026.8.12",
   "command": "~/venv/bin/python -c \"import asyncio; open('probe.txt','w').write('The sky is blue because air scatters blue light. '*40); from paperqa import Docs; d=Docs(); asyncio.run(d.aadd('probe.txt', citation='Probe, 2026', docname='probe')); print(asyncio.run(d.aquery('Why is the sky blue?')))\"",
   "key_env": "OPENAI_API_KEY",
@@ -33,12 +33,14 @@
           "path": "GET /BerriAI/litellm/main/model_prices_and_context_window.json",
           "with_key": false
         }
-      ]
+      ],
+      "what": "LiteLLM's model price list",
+      "what_source": "path"
     }
   ],
   "unread_hosts": [],
   "refused": [],
-  "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/49378079136",
+  "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/49946561054",
   "history": [
     {
       "ran_at": "2026-12-14",
@@ -56,6 +58,18 @@
       "ran_at": "2026-12-14",
       "version": "Version: 2026.8.12",
       "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/49378079136",
+      "key_hosts": [
+        "api.openai.com"
+      ],
+      "other_hosts": [
+        "raw.githubusercontent.com"
+      ],
+      "unread_hosts": []
+    },
+    {
+      "ran_at": "2026-12-17",
+      "version": "Version: 2026.8.12",
+      "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/49946561054",
       "key_hosts": [
         "api.openai.com"
       ],

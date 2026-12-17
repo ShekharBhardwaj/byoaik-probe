@@ -35,31 +35,7 @@
       "requests": 18,
       "paths": [
         {
-          "path": "GET /ghostery/adblocker/master/packages/adblocker/assets/ublock-origin/filters-2021.txt",
-          "with_key": false
-        },
-        {
-          "path": "GET /ghostery/adblocker/master/packages/adblocker/assets/ublock-origin/quick-fixes.txt",
-          "with_key": false
-        },
-        {
-          "path": "GET /ghostery/adblocker/master/packages/adblocker/assets/easylist/easyprivacy.txt",
-          "with_key": false
-        },
-        {
-          "path": "GET /ghostery/adblocker/master/packages/adblocker/assets/ublock-origin/annoyances-cookies.txt",
-          "with_key": false
-        },
-        {
-          "path": "GET /ghostery/adblocker/master/packages/adblocker/assets/ublock-origin/resources.json",
-          "with_key": false
-        },
-        {
-          "path": "GET /ghostery/adblocker/master/packages/adblocker/assets/peter-lowe/serverlist.txt",
-          "with_key": false
-        },
-        {
-          "path": "GET /ghostery/adblocker/master/packages/adblocker/assets/ublock-origin/filters-2023.txt",
+          "path": "GET /ghostery/adblocker/master/packages/adblocker/assets/easylist/easylist.txt",
           "with_key": false
         },
         {
@@ -67,7 +43,11 @@
           "with_key": false
         },
         {
-          "path": "GET /ghostery/adblocker/master/packages/adblocker/assets/ublock-origin/unbreak.txt",
+          "path": "GET /ghostery/adblocker/master/packages/adblocker/assets/peter-lowe/serverlist.txt",
+          "with_key": false
+        },
+        {
+          "path": "GET /ghostery/adblocker/master/packages/adblocker/assets/ublock-origin/filters-2020.txt",
           "with_key": false
         },
         {
@@ -75,11 +55,31 @@
           "with_key": false
         },
         {
-          "path": "GET /ghostery/adblocker/master/packages/adblocker/assets/ublock-origin/annoyances-others.txt",
+          "path": "GET /ghostery/adblocker/master/packages/adblocker/assets/ublock-origin/filters-2023.txt",
           "with_key": false
         },
         {
-          "path": "GET /ghostery/adblocker/master/packages/adblocker/assets/easylist/easylist.txt",
+          "path": "GET /ghostery/adblocker/master/packages/adblocker/assets/ublock-origin/quick-fixes.txt",
+          "with_key": false
+        },
+        {
+          "path": "GET /ghostery/adblocker/master/packages/adblocker/assets/ublock-origin/resource-abuse.txt",
+          "with_key": false
+        },
+        {
+          "path": "GET /ghostery/adblocker/master/packages/adblocker/assets/ublock-origin/filters-2021.txt",
+          "with_key": false
+        },
+        {
+          "path": "GET /ghostery/adblocker/master/packages/adblocker/assets/ublock-origin/filters.txt",
+          "with_key": false
+        },
+        {
+          "path": "GET /ghostery/adblocker/master/packages/adblocker/assets/ublock-origin/filters-2024.txt",
+          "with_key": false
+        },
+        {
+          "path": "GET /ghostery/adblocker/master/packages/adblocker/assets/ublock-origin/unbreak.txt",
           "with_key": false
         }
       ],
@@ -89,7 +89,7 @@
   ],
   "unread_hosts": [],
   "refused": [],
-  "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/49943827331",
+  "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/49946561054",
   "history": [
     {
       "ran_at": "2026-12-11",
@@ -119,6 +119,18 @@
       "ran_at": "2026-12-17",
       "version": "image ghcr.io/karakeep-app/karakeep (digest b6edd18580d4)",
       "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/49943827331",
+      "key_hosts": [
+        "api.openai.com"
+      ],
+      "other_hosts": [
+        "raw.githubusercontent.com"
+      ],
+      "unread_hosts": []
+    },
+    {
+      "ran_at": "2026-12-17",
+      "version": "image ghcr.io/karakeep-app/karakeep (digest b6edd18580d4)",
+      "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/49946561054",
       "key_hosts": [
         "api.openai.com"
       ],

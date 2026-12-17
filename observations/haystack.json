@@ -1,6 +1,6 @@
 {
   "slug": "haystack",
-  "ran_at": "2026-12-16",
+  "ran_at": "2026-12-17",
   "version": "Version: 3.6.0",
   "command": "bash haystack.sh",
   "key_env": "OPENAI_API_KEY",
@@ -33,12 +33,14 @@
           "path": "POST /i/v1/analytics/events",
           "with_key": false
         }
-      ]
+      ],
+      "what": "usage telemetry, on by default, sent when a pipeline runs",
+      "what_source": "https://github.com/deepset-ai/haystack/blob/HEAD/haystack/telemetry/_telemetry.py"
     }
   ],
   "unread_hosts": [],
   "refused": [],
-  "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/49919730575",
+  "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/49946561054",
   "history": [
     {
       "ran_at": "2026-12-10",
@@ -64,6 +66,18 @@
       "ran_at": "2026-12-16",
       "version": "Version: 3.6.0",
       "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/49919730575",
+      "key_hosts": [
+        "api.openai.com"
+      ],
+      "other_hosts": [
+        "eu.i.posthog.com"
+      ],
+      "unread_hosts": []
+    },
+    {
+      "ran_at": "2026-12-17",
+      "version": "Version: 3.6.0",
+      "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/49946561054",
       "key_hosts": [
         "api.openai.com"
       ],

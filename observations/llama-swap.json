@@ -1,7 +1,7 @@
 {
   "slug": "llama-swap",
-  "ran_at": "2026-12-14",
-  "version": "version: v282 (d7950a9), built at 2026-12-12T06:45:30Z",
+  "ran_at": "2026-12-17",
+  "version": "version: v283 (e1bd8cb), built at 2026-12-15T05:34:18Z",
   "command": "bash llama-swap.sh",
   "key_env": "OPENAI_API_KEY",
   "expected_host": "api.openai.com",
@@ -28,7 +28,7 @@
   "other_hosts": [],
   "unread_hosts": [],
   "refused": [],
-  "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/49400648932",
+  "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/49946561054",
   "history": [
     {
       "ran_at": "2026-12-14",
@@ -44,6 +44,16 @@
       "ran_at": "2026-12-14",
       "version": "version: v282 (d7950a9), built at 2026-12-12T06:45:30Z",
       "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/49400648932",
+      "key_hosts": [
+        "api.openai.com"
+      ],
+      "other_hosts": [],
+      "unread_hosts": []
+    },
+    {
+      "ran_at": "2026-12-17",
+      "version": "version: v283 (e1bd8cb), built at 2026-12-15T05:34:18Z",
+      "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/49946561054",
       "key_hosts": [
         "api.openai.com"
       ],

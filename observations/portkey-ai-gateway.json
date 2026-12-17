@@ -95,18 +95,6 @@
       "what_source": "path"
     },
     {
-      "host": "buttons.github.io",
-      "requests": 1,
-      "paths": [
-        {
-          "path": "GET /buttons.js",
-          "with_key": false
-        }
-      ],
-      "what": "the GitHub button on the console page",
-      "what_source": "path"
-    },
-    {
       "host": "www.googletagmanager.com",
       "requests": 2,
       "paths": [
@@ -121,6 +109,18 @@
       ],
       "what": "Google Tag Manager, an analytics loader, on the gateway's own console page",
       "what_source": "https://github.com/Portkey-AI/gateway/blob/HEAD/src/public/index.html"
+    },
+    {
+      "host": "buttons.github.io",
+      "requests": 1,
+      "paths": [
+        {
+          "path": "GET /buttons.js",
+          "with_key": false
+        }
+      ],
+      "what": "the GitHub button on the console page",
+      "what_source": "path"
     },
     {
       "host": "api.github.com",
@@ -175,7 +175,7 @@
   ],
   "unread_hosts": [],
   "refused": [],
-  "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/49945667069",
+  "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/49946561054",
   "history": [
     {
       "ran_at": "2026-12-14",
@@ -229,6 +229,29 @@
       "ran_at": "2026-12-17",
       "version": "  \"version\": \"1.15.2\",",
       "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/49945667069",
+      "key_hosts": [
+        "api.openai.com"
+      ],
+      "other_hosts": [
+        "analytics.google.com",
+        "api.cr-relay.com",
+        "api.github.com",
+        "buttons.github.io",
+        "cdn.cr-relay.com",
+        "cdn.jsdelivr.net",
+        "cdnjs.cloudflare.com",
+        "media.dev.to",
+        "registry.npmjs.org",
+        "stats.g.doubleclick.net",
+        "unpkg.com",
+        "www.googletagmanager.com"
+      ],
+      "unread_hosts": []
+    },
+    {
+      "ran_at": "2026-12-17",
+      "version": "  \"version\": \"1.15.2\",",
+      "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/49946561054",
       "key_hosts": [
         "api.openai.com"
       ],

@@ -33,12 +33,14 @@
           "path": "GET /BerriAI/litellm/main/model_prices_and_context_window.json",
           "with_key": false
         }
-      ]
+      ],
+      "what": "LiteLLM's model price list",
+      "what_source": "path"
     }
   ],
   "unread_hosts": [],
   "refused": [],
-  "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/49943827331",
+  "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/49946561054",
   "history": [
     {
       "ran_at": "2026-12-09",
@@ -72,6 +74,18 @@
       "ran_at": "2026-12-17",
       "version": "Version: 3.5.0",
       "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/49943827331",
+      "key_hosts": [
+        "api.openai.com"
+      ],
+      "other_hosts": [
+        "raw.githubusercontent.com"
+      ],
+      "unread_hosts": []
+    },
+    {
+      "ran_at": "2026-12-17",
+      "version": "Version: 3.5.0",
+      "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/49946561054",
       "key_hosts": [
         "api.openai.com"
       ],

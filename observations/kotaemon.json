@@ -59,15 +59,15 @@
           "with_key": false
         },
         {
-          "path": "GET /Cinnamon/kotaemon/main/docs/images/chat-tab.png",
-          "with_key": false
-        },
-        {
           "path": "GET /Cinnamon/kotaemon/main/docs/images/file-index-tab.png",
           "with_key": false
         },
         {
           "path": "GET /Cinnamon/kotaemon/develop/docs/images/info-panel-scores.png",
+          "with_key": false
+        },
+        {
+          "path": "GET /Cinnamon/kotaemon/main/docs/images/chat-tab.png",
           "with_key": false
         }
       ],
@@ -185,16 +185,6 @@
       ]
     },
     {
-      "host": "fonts.gstatic.com",
-      "requests": 1,
-      "paths": [
-        {
-          "path": "GET /s/quicksand/v37/6xKtdSZaM9iE8KbpRA_hK1QN.woff2",
-          "with_key": false
-        }
-      ]
-    },
-    {
       "host": "cdn.skypack.dev",
       "requests": 3,
       "paths": [
@@ -213,6 +203,16 @@
       ]
     },
     {
+      "host": "fonts.gstatic.com",
+      "requests": 1,
+      "paths": [
+        {
+          "path": "GET /s/quicksand/v37/6xKtdSZaM9iE8KbpRA_hK1QN.woff2",
+          "with_key": false
+        }
+      ]
+    },
+    {
       "host": "unpkg.com",
       "requests": 1,
       "paths": [
@@ -225,7 +225,7 @@
   ],
   "unread_hosts": [],
   "refused": [],
-  "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/49943827331",
+  "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/49946561054",
   "history": [
     {
       "ran_at": "2026-12-14",
@@ -263,6 +263,28 @@
       "ran_at": "2026-12-17",
       "version": "image ghcr.io/cinnamon/kotaemon (digest 29cffbc182dd)",
       "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/49943827331",
+      "key_hosts": [
+        "api.openai.com"
+      ],
+      "other_hosts": [
+        "api.github.com",
+        "api.gradio.app",
+        "cdn.jsdelivr.net",
+        "cdn.skypack.dev",
+        "cdnjs.cloudflare.com",
+        "fonts.googleapis.com",
+        "fonts.gstatic.com",
+        "huggingface.co",
+        "openaipublic.blob.core.windows.net",
+        "raw.githubusercontent.com",
+        "unpkg.com"
+      ],
+      "unread_hosts": []
+    },
+    {
+      "ran_at": "2026-12-17",
+      "version": "image ghcr.io/cinnamon/kotaemon (digest 29cffbc182dd)",
+      "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/49946561054",
       "key_hosts": [
         "api.openai.com"
       ],

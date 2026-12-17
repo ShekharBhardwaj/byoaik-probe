@@ -1,6 +1,6 @@
 {
   "slug": "txtai",
-  "ran_at": "2026-12-14",
+  "ran_at": "2026-12-17",
   "version": "Version: 9.15.0",
   "command": "~/venv/bin/python -c \"from txtai import LLM; print(LLM('gpt-4o-mini')('Say hi'))\"",
   "key_env": "OPENAI_API_KEY",
@@ -40,7 +40,7 @@
   ],
   "unread_hosts": [],
   "refused": [],
-  "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/49378079136",
+  "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/49946561054",
   "history": [
     {
       "ran_at": "2026-12-14",
@@ -58,6 +58,18 @@
       "ran_at": "2026-12-14",
       "version": "Version: 9.15.0",
       "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/49378079136",
+      "key_hosts": [
+        "api.openai.com"
+      ],
+      "other_hosts": [
+        "raw.githubusercontent.com"
+      ],
+      "unread_hosts": []
+    },
+    {
+      "ran_at": "2026-12-17",
+      "version": "Version: 9.15.0",
+      "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/49946561054",
       "key_hosts": [
         "api.openai.com"
       ],

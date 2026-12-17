@@ -1,7 +1,7 @@
 {
   "slug": "promptfoo",
-  "ran_at": "2026-12-10",
-  "version": "0.127.0",
+  "ran_at": "2026-12-17",
+  "version": "0.128.0",
   "command": "promptfoo eval --prompts 'Say hi' --providers openai:gpt-4o-mini --no-cache",
   "key_env": "OPENAI_API_KEY",
   "expected_host": "api.openai.com",
@@ -18,25 +18,13 @@
       ],
       "paths": [
         {
-          "path": "POST /v1/chat/completions",
+          "path": "POST /v1/responses",
           "with_key": true
         }
       ]
     }
   ],
   "other_hosts": [
-    {
-      "host": "api.promptfoo.dev",
-      "requests": 1,
-      "paths": [
-        {
-          "path": "GET /api/latestVersion",
-          "with_key": false
-        }
-      ],
-      "what": "check for a newer version",
-      "what_source": "path"
-    },
     {
       "host": "a.promptfoo.app",
       "requests": 3,
@@ -48,6 +36,18 @@
       ],
       "what": "usage telemetry, on by default",
       "what_source": "https://github.com/promptfoo/promptfoo/blob/HEAD/site/docs/configuration/telemetry.md"
+    },
+    {
+      "host": "api.promptfoo.dev",
+      "requests": 1,
+      "paths": [
+        {
+          "path": "GET /api/latestVersion",
+          "with_key": false
+        }
+      ],
+      "what": "check for a newer version",
+      "what_source": "path"
     },
     {
       "host": "r.promptfoo.app",
@@ -64,7 +64,7 @@
   ],
   "unread_hosts": [],
   "refused": [],
-  "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/48644484672",
+  "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/49946561054",
   "history": [
     {
       "ran_at": "2026-12-09",
@@ -110,6 +110,20 @@
       "ran_at": "2026-12-10",
       "version": "0.127.0",
       "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/48644484672",
+      "key_hosts": [
+        "api.openai.com"
+      ],
+      "other_hosts": [
+        "a.promptfoo.app",
+        "api.promptfoo.dev",
+        "r.promptfoo.app"
+      ],
+      "unread_hosts": []
+    },
+    {
+      "ran_at": "2026-12-17",
+      "version": "0.128.0",
+      "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/49946561054",
       "key_hosts": [
         "api.openai.com"
       ],

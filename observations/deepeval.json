@@ -1,6 +1,6 @@
 {
   "slug": "deepeval",
-  "ran_at": "2026-12-16",
+  "ran_at": "2026-12-17",
   "version": "Version: 4.3.7",
   "command": "bash deepeval.sh",
   "key_env": "OPENAI_API_KEY",
@@ -33,12 +33,14 @@
           "path": "POST /batch/",
           "with_key": false
         }
-      ]
+      ],
+      "what": "usage telemetry, on by default, sent when an evaluation runs",
+      "what_source": "https://github.com/confident-ai/deepeval/blob/HEAD/deepeval/telemetry/client.py"
     }
   ],
   "unread_hosts": [],
   "refused": [],
-  "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/49919730575",
+  "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/49946561054",
   "history": [
     {
       "ran_at": "2026-12-09",
@@ -63,6 +65,18 @@
       "ran_at": "2026-12-16",
       "version": "Version: 4.3.7",
       "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/49919730575",
+      "key_hosts": [
+        "api.openai.com"
+      ],
+      "other_hosts": [
+        "us.i.posthog.com"
+      ],
+      "unread_hosts": []
+    },
+    {
+      "ran_at": "2026-12-17",
+      "version": "Version: 4.3.7",
+      "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/49946561054",
       "key_hosts": [
         "api.openai.com"
       ],

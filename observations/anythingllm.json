@@ -1,7 +1,7 @@
 {
   "slug": "anythingllm",
-  "ran_at": "2026-12-10",
-  "version": "image mintplexlabs/anythingllm (digest 51748bbe95d9)",
+  "ran_at": "2026-12-17",
+  "version": "image mintplexlabs/anythingllm (digest f00b04c110a3)",
   "command": "bash anythingllm.sh",
   "key_env": "OPENAI_API_KEY",
   "expected_host": "api.openai.com",
@@ -26,18 +26,6 @@
   ],
   "other_hosts": [
     {
-      "host": "models.dev",
-      "requests": 1,
-      "paths": [
-        {
-          "path": "GET /api.json",
-          "with_key": false
-        }
-      ],
-      "what": "a public catalogue of models",
-      "what_source": "path"
-    },
-    {
       "host": "raw.githubusercontent.com",
       "requests": 1,
       "paths": [
@@ -47,6 +35,18 @@
         }
       ],
       "what": "LiteLLM's model price list",
+      "what_source": "path"
+    },
+    {
+      "host": "models.dev",
+      "requests": 1,
+      "paths": [
+        {
+          "path": "GET /api.json",
+          "with_key": false
+        }
+      ],
+      "what": "a public catalogue of models",
       "what_source": "path"
     },
     {
@@ -64,7 +64,7 @@
   ],
   "unread_hosts": [],
   "refused": [],
-  "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/48644484672",
+  "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/49946561054",
   "history": [
     {
       "ran_at": "2026-12-10",
@@ -112,6 +112,20 @@
       "ran_at": "2026-12-10",
       "version": "image mintplexlabs/anythingllm (digest 51748bbe95d9)",
       "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/48644484672",
+      "key_hosts": [
+        "api.openai.com"
+      ],
+      "other_hosts": [
+        "app.posthog.com",
+        "models.dev",
+        "raw.githubusercontent.com"
+      ],
+      "unread_hosts": []
+    },
+    {
+      "ran_at": "2026-12-17",
+      "version": "image mintplexlabs/anythingllm (digest f00b04c110a3)",
+      "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/49946561054",
       "key_hosts": [
         "api.openai.com"
       ],

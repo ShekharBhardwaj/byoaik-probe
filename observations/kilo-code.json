@@ -1,7 +1,7 @@
 {
   "slug": "kilo-code",
-  "ran_at": "2026-12-10",
-  "version": "7.8.40",
+  "ran_at": "2026-12-17",
+  "version": "7.9.0",
   "command": "kilo run 'Say hi'",
   "key_env": "ANTHROPIC_API_KEY",
   "expected_host": "api.anthropic.com",
@@ -48,23 +48,11 @@
       ],
       "what": "analytics",
       "what_source": "path"
-    },
-    {
-      "host": "ai-gateway.kilo.ai",
-      "requests": 1,
-      "paths": [
-        {
-          "path": "GET /api/v1/models",
-          "with_key": false
-        }
-      ],
-      "what": "Kilo's own gateway, asked for its model list",
-      "what_source": "path"
     }
   ],
   "unread_hosts": [],
   "refused": [],
-  "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/48644484672",
+  "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/49946561054",
   "history": [
     {
       "ran_at": "2026-12-09",
@@ -102,6 +90,19 @@
       ],
       "other_hosts": [
         "ai-gateway.kilo.ai",
+        "models.dev",
+        "us.i.posthog.com"
+      ],
+      "unread_hosts": []
+    },
+    {
+      "ran_at": "2026-12-17",
+      "version": "7.9.0",
+      "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/49946561054",
+      "key_hosts": [
+        "api.anthropic.com"
+      ],
+      "other_hosts": [
         "models.dev",
         "us.i.posthog.com"
       ],

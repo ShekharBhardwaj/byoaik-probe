@@ -1,6 +1,6 @@
 {
   "slug": "plano",
-  "ran_at": "2026-12-14",
+  "ran_at": "2026-12-17",
   "version": "image katanemo/plano (digest 789a76990240)",
   "command": "bash plano.sh",
   "key_env": "OPENAI_API_KEY",
@@ -30,15 +30,19 @@
       "requests": 41,
       "paths": [
         {
-          "path": "GET /simple/click/",
-          "with_key": false
-        },
-        {
           "path": "GET /simple/grpcio/",
           "with_key": false
         },
         {
+          "path": "GET /simple/click/",
+          "with_key": false
+        },
+        {
           "path": "GET /simple/jinja2/",
+          "with_key": false
+        },
+        {
+          "path": "GET /simple/jsonschema/",
           "with_key": false
         },
         {
@@ -72,12 +76,10 @@
         {
           "path": "GET /simple/pytest/",
           "with_key": false
-        },
-        {
-          "path": "GET /simple/jsonschema/",
-          "with_key": false
         }
-      ]
+      ],
+      "what": "Python packages it downloads when it starts",
+      "what_source": "path"
     },
     {
       "host": "files.pythonhosted.org",
@@ -100,19 +102,7 @@
           "with_key": false
         },
         {
-          "path": "GET /packages/a8/a4/20da314d277121d6534b3a980b29035dcd51e6744bd79075a6ce8fa4eb8d/pytest-8.4.2-py3-none-any.whl.metadata",
-          "with_key": false
-        },
-        {
           "path": "GET /packages/d7/8e/7540e8a2036f79a125c1d2ebadf69ed7901608859186c856fa0388ef4197/requests-2.33.1-py3-none-any.whl.metadata",
-          "with_key": false
-        },
-        {
-          "path": "GET /packages/9b/95/a3fac87cb7158e231b5a6012e438c647e1a87f09f8e0d123acec8ab8bf71/PyYAML-6.0.2-cp310-cp310-macosx_10_9_x86_64.whl.metadata",
-          "with_key": false
-        },
-        {
-          "path": "GET /packages/25/0a/d865895e1e5d88a60baee0fc3703eb111c502ee10c8c107516bc7623abf8/rich_click-1.9.5-py3-none-any.whl.metadata",
           "with_key": false
         },
         {
@@ -120,7 +110,19 @@
           "with_key": false
         },
         {
+          "path": "GET /packages/25/0a/d865895e1e5d88a60baee0fc3703eb111c502ee10c8c107516bc7623abf8/rich_click-1.9.5-py3-none-any.whl.metadata",
+          "with_key": false
+        },
+        {
+          "path": "GET /packages/a8/a4/20da314d277121d6534b3a980b29035dcd51e6744bd79075a6ce8fa4eb8d/pytest-8.4.2-py3-none-any.whl.metadata",
+          "with_key": false
+        },
+        {
           "path": "GET /packages/39/08/aaaad47bc4e9dc8c725e68f9d04865dbcb2052843ff09c97b08904852d84/urllib3-2.6.3-py3-none-any.whl.metadata",
+          "with_key": false
+        },
+        {
+          "path": "GET /packages/9b/95/a3fac87cb7158e231b5a6012e438c647e1a87f09f8e0d123acec8ab8bf71/PyYAML-6.0.2-cp310-cp310-macosx_10_9_x86_64.whl.metadata",
           "with_key": false
         },
         {
@@ -128,15 +130,17 @@
           "with_key": false
         },
         {
-          "path": "GET /packages/d1/d6/3965ed04c63042e047cb6a3e6ed1a63a35087b6a609aa3a15ed8ac56c221/colorama-0.4.6-py2.py3-none-any.whl.metadata",
+          "path": "GET /packages/5a/a8/690a085b4d1fe066130de97a87de32c45062cf2ecd218df9675add895550/grpcio-1.78.0-cp310-cp310-linux_armv7l.whl.metadata",
           "with_key": false
         }
-      ]
+      ],
+      "what": "Python packages it downloads when it starts",
+      "what_source": "path"
     }
   ],
   "unread_hosts": [],
   "refused": [],
-  "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/49415408438",
+  "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/49946561054",
   "history": [
     {
       "ran_at": "2026-12-14",
@@ -155,6 +159,19 @@
       "ran_at": "2026-12-14",
       "version": "image katanemo/plano (digest 789a76990240)",
       "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/49415408438",
+      "key_hosts": [
+        "api.openai.com"
+      ],
+      "other_hosts": [
+        "files.pythonhosted.org",
+        "pypi.org"
+      ],
+      "unread_hosts": []
+    },
+    {
+      "ran_at": "2026-12-17",
+      "version": "image katanemo/plano (digest 789a76990240)",
+      "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/49946561054",
       "key_hosts": [
         "api.openai.com"
       ],

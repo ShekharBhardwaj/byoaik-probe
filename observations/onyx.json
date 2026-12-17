@@ -1,7 +1,7 @@
 {
   "slug": "onyx",
-  "ran_at": "2026-12-15",
-  "version": "image onyxdotapp/onyx-backend (digest e5e384e256d7)",
+  "ran_at": "2026-12-17",
+  "version": "image onyxdotapp/onyx-backend (digest 6ad58e09a2fe)",
   "command": "bash onyx.sh",
   "key_env": "OPENAI_API_KEY",
   "expected_host": "api.openai.com",
@@ -37,7 +37,9 @@
           "path": "POST /v1/events",
           "with_key": false
         }
-      ]
+      ],
+      "what": "usage reporting sent to Onyx",
+      "what_source": "path"
     },
     {
       "host": "disposable.github.io",
@@ -47,7 +49,9 @@
           "path": "GET /disposable-email-domains/domains.json",
           "with_key": false
         }
-      ]
+      ],
+      "what": "a public list of throwaway email domains, used to check sign-ups",
+      "what_source": "path"
     },
     {
       "host": "raw.githubusercontent.com",
@@ -61,12 +65,14 @@
           "path": "GET /BerriAI/litellm/main/model_prices_and_context_window.json",
           "with_key": false
         }
-      ]
+      ],
+      "what": "public model price lists",
+      "what_source": "path"
     }
   ],
   "unread_hosts": [],
   "refused": [],
-  "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/49437429299",
+  "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/49946561054",
   "history": [
     {
       "ran_at": "2026-12-15",
@@ -86,6 +92,20 @@
       "ran_at": "2026-12-15",
       "version": "image onyxdotapp/onyx-backend (digest e5e384e256d7)",
       "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/49437429299",
+      "key_hosts": [
+        "api.openai.com"
+      ],
+      "other_hosts": [
+        "disposable.github.io",
+        "raw.githubusercontent.com",
+        "telemetry.onyx.app"
+      ],
+      "unread_hosts": []
+    },
+    {
+      "ran_at": "2026-12-17",
+      "version": "image onyxdotapp/onyx-backend (digest 6ad58e09a2fe)",
+      "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/49946561054",
       "key_hosts": [
         "api.openai.com"
       ],

@@ -47,14 +47,16 @@
       "requests": 2,
       "paths": [
         {
-          "path": "GET /api/v2/status/heartbeat",
+          "path": "GET /api/v2/status/models",
           "with_key": false
         },
         {
-          "path": "GET /api/v2/status/models",
+          "path": "GET /api/v2/status/heartbeat",
           "with_key": false
         }
-      ]
+      ],
+      "what": "AI Horde, a shared model service: its status and model list",
+      "what_source": "path"
     },
     {
       "host": "raw.githubusercontent.com",
@@ -64,12 +66,14 @@
           "path": "GET /db0/AI-Horde-text-model-reference/main/db.json",
           "with_key": false
         }
-      ]
+      ],
+      "what": "AI Horde's public list of models",
+      "what_source": "path"
     }
   ],
   "unread_hosts": [],
   "refused": [],
-  "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/49943827331",
+  "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/49946561054",
   "history": [
     {
       "ran_at": "2026-12-10",
@@ -99,6 +103,20 @@
       "ran_at": "2026-12-17",
       "version": "1.19.1",
       "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/49943827331",
+      "key_hosts": [
+        "api.openai.com"
+      ],
+      "other_hosts": [
+        "aihorde.net",
+        "raw.githubusercontent.com",
+        "registry.npmjs.org"
+      ],
+      "unread_hosts": []
+    },
+    {
+      "ran_at": "2026-12-17",
+      "version": "1.19.1",
+      "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/49946561054",
       "key_hosts": [
         "api.openai.com"
       ],

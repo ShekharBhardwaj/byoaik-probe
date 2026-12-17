@@ -1,6 +1,6 @@
 {
   "slug": "gpt-researcher",
-  "ran_at": "2026-12-14",
+  "ran_at": "2026-12-17",
   "version": "Version: 0.17.0",
   "command": "~/venv/bin/python -c \"import asyncio; from gpt_researcher import GPTResearcher; r=GPTResearcher(query='Why is the sky blue?', report_type='research_report'); asyncio.run(r.conduct_research())\"",
   "key_env": "OPENAI_API_KEY",
@@ -27,7 +27,7 @@
   "other_hosts": [],
   "unread_hosts": [],
   "refused": [],
-  "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/49378079136",
+  "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/49946561054",
   "history": [
     {
       "ran_at": "2026-12-14",
@@ -43,6 +43,16 @@
       "ran_at": "2026-12-14",
       "version": "Version: 0.17.0",
       "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/49378079136",
+      "key_hosts": [
+        "api.openai.com"
+      ],
+      "other_hosts": [],
+      "unread_hosts": []
+    },
+    {
+      "ran_at": "2026-12-17",
+      "version": "Version: 0.17.0",
+      "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/49946561054",
       "key_hosts": [
         "api.openai.com"
       ],

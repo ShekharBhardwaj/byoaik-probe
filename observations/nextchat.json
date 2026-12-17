@@ -1,6 +1,6 @@
 {
   "slug": "nextchat",
-  "ran_at": "2026-12-11",
+  "ran_at": "2026-12-17",
   "version": "v2.16.1",
   "command": "bash nextchat.sh",
   "browser": true,
@@ -63,18 +63,6 @@
       "what_source": "https://github.com/ChatGPTNextWeb/NextChat/blob/HEAD/app/config/server.ts"
     },
     {
-      "host": "fastly.jsdelivr.net",
-      "requests": 1,
-      "paths": [
-        {
-          "path": "GET /npm/emoji-datasource-apple/img/apple/64/1f603.png",
-          "with_key": false
-        }
-      ],
-      "what": "an emoji image from the jsDelivr CDN",
-      "what_source": "path"
-    },
-    {
       "host": "fonts.gstatic.com",
       "requests": 1,
       "paths": [
@@ -84,6 +72,18 @@
         }
       ],
       "what": "Google Fonts, for the page's typeface",
+      "what_source": "path"
+    },
+    {
+      "host": "fastly.jsdelivr.net",
+      "requests": 1,
+      "paths": [
+        {
+          "path": "GET /npm/emoji-datasource-apple/img/apple/64/1f603.png",
+          "with_key": false
+        }
+      ],
+      "what": "an emoji image from the jsDelivr CDN",
       "what_source": "path"
     },
     {
@@ -105,7 +105,7 @@
   ],
   "unread_hosts": [],
   "refused": [],
-  "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/48694557684",
+  "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/49946561054",
   "history": [
     {
       "ran_at": "2026-12-11",
@@ -128,6 +128,23 @@
       "ran_at": "2026-12-11",
       "version": "v2.16.1",
       "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/48694557684",
+      "key_hosts": [
+        "api.openai.com"
+      ],
+      "other_hosts": [
+        "api.github.com",
+        "fastly.jsdelivr.net",
+        "fonts.googleapis.com",
+        "fonts.gstatic.com",
+        "www.google-analytics.com",
+        "www.googletagmanager.com"
+      ],
+      "unread_hosts": []
+    },
+    {
+      "ran_at": "2026-12-17",
+      "version": "v2.16.1",
+      "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/49946561054",
       "key_hosts": [
         "api.openai.com"
       ],

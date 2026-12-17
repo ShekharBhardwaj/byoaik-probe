@@ -1,7 +1,7 @@
 {
   "slug": "langflow",
-  "ran_at": "2026-12-14",
-  "version": "image langflowai/langflow (digest 2f1bea9dc34a)",
+  "ran_at": "2026-12-17",
+  "version": "image langflowai/langflow (digest dc6cfd3439a5)",
   "command": "bash langflow.sh",
   "key_env": "OPENAI_API_KEY",
   "expected_host": "api.openai.com",
@@ -33,7 +33,9 @@
           "path": "GET /BerriAI/litellm/main/model_prices_and_context_window.json",
           "with_key": false
         }
-      ]
+      ],
+      "what": "LiteLLM's public list of model prices",
+      "what_source": "path"
     },
     {
       "host": "api.segment.io",
@@ -43,7 +45,9 @@
           "path": "POST /v1/track",
           "with_key": false
         }
-      ]
+      ],
+      "what": "usage tracking sent to Segment",
+      "what_source": "path"
     },
     {
       "host": "models.dev",
@@ -53,7 +57,9 @@
           "path": "GET /api.json",
           "with_key": false
         }
-      ]
+      ],
+      "what": "a public catalogue of models",
+      "what_source": "path"
     },
     {
       "host": "pypi.org",
@@ -63,12 +69,14 @@
           "path": "GET /pypi/langflow/json",
           "with_key": false
         }
-      ]
+      ],
+      "what": "a check for a newer version",
+      "what_source": "path"
     }
   ],
   "unread_hosts": [],
   "refused": [],
-  "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/49406541540",
+  "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/49946561054",
   "history": [
     {
       "ran_at": "2026-12-14",
@@ -89,6 +97,21 @@
       "ran_at": "2026-12-14",
       "version": "image langflowai/langflow (digest 2f1bea9dc34a)",
       "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/49406541540",
+      "key_hosts": [
+        "api.openai.com"
+      ],
+      "other_hosts": [
+        "api.segment.io",
+        "models.dev",
+        "pypi.org",
+        "raw.githubusercontent.com"
+      ],
+      "unread_hosts": []
+    },
+    {
+      "ran_at": "2026-12-17",
+      "version": "image langflowai/langflow (digest dc6cfd3439a5)",
+      "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/49946561054",
       "key_hosts": [
         "api.openai.com"
       ],

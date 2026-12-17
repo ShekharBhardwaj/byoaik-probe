@@ -1,6 +1,6 @@
 {
   "slug": "open-interpreter",
-  "ran_at": "2026-12-14",
+  "ran_at": "2026-12-17",
   "version": "Version: 0.4.3",
   "command": "~/venv/bin/python -c \"from interpreter import interpreter; interpreter.auto_run=True; interpreter.llm.model='gpt-4o-mini'; interpreter.chat('Say hi', display=False)\"",
   "key_env": "OPENAI_API_KEY",
@@ -33,7 +33,9 @@
           "path": "GET /BerriAI/litellm/main/model_prices_and_context_window.json",
           "with_key": false
         }
-      ]
+      ],
+      "what": "LiteLLM's model price list",
+      "what_source": "path"
     },
     {
       "host": "app.posthog.com",
@@ -43,7 +45,9 @@
           "path": "POST /capture",
           "with_key": false
         }
-      ]
+      ],
+      "what": "analytics",
+      "what_source": "path"
     },
     {
       "host": "openaipublic.blob.core.windows.net",
@@ -53,12 +57,14 @@
           "path": "GET /encodings/cl100k_base.tiktoken",
           "with_key": false
         }
-      ]
+      ],
+      "what": "download of OpenAI's tokenizer file",
+      "what_source": "path"
     }
   ],
   "unread_hosts": [],
   "refused": [],
-  "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/49198668184",
+  "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/49946561054",
   "history": [
     {
       "ran_at": "2026-12-14",
@@ -78,6 +84,20 @@
       "ran_at": "2026-12-14",
       "version": "Version: 0.4.3",
       "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/49198668184",
+      "key_hosts": [
+        "api.openai.com"
+      ],
+      "other_hosts": [
+        "app.posthog.com",
+        "openaipublic.blob.core.windows.net",
+        "raw.githubusercontent.com"
+      ],
+      "unread_hosts": []
+    },
+    {
+      "ran_at": "2026-12-17",
+      "version": "Version: 0.4.3",
+      "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/49946561054",
       "key_hosts": [
         "api.openai.com"
       ],
