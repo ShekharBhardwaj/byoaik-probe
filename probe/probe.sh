@@ -17,7 +17,7 @@ SLUG="$1"
 HERE="$(cd "$(dirname "$0")" && pwd)"
 OUT="$PWD/runtime-out"; mkdir -p "$OUT"
 recipe() { node -e "const r=require('$HERE/../recipes.json').recipes.find(r=>r.slug===process.argv[1]);if(!r)process.exit(2);const v=r[process.argv[2]];process.stdout.write(v===undefined?'':typeof v==='string'?v:JSON.stringify(v))" "$SLUG" "$1"; }
-INSTALL="$(recipe install)"; RUN="$(recipe run)"; VERSION_CMD="$(recipe version)"; KEY_ENV="$(recipe key_env)"; KEY_SHAPE="$(recipe key_shape)"; EXTRA_ENV="$(recipe env)"; SCRIPT="$(recipe script)"; LIMIT="$(recipe timeout)"; LIMIT="${LIMIT:-150}"; DOCKER="$(recipe docker)"; BROWSER="$(recipe browser)"
+INSTALL="$(recipe install)"; RUN="$(recipe run)"; VERSION_CMD="$(recipe version)"; KEY_ENV="$(recipe key_env)"; KEY_SHAPE="$(recipe key_shape)"; EXTRA_ENV="$(recipe env)"; SCRIPT="$(recipe script)"; LIMIT="$(recipe timeout)"; LIMIT="${LIMIT:-150}"; DOCKER="$(recipe docker)"; BROWSER="$(recipe browser)"; PAGE="$(recipe page)"
 # With PROBE_OFF_SWITCH=1 the run is repeated with the project's own setting for
 # turning usage data off (the recipe's off_switch), to see whether it does.
 OFF_ENV=""; OFF_BEFORE=""
@@ -46,7 +46,7 @@ if [ "$DOCKER" = "true" ]; then
   # A Docker recipe pulls its images as the runner; the containers are what is watched.
   mkdir -p "$HOME/work" && (cd "$HOME/work" && bash -c "$INSTALL")
   # A recipe with browser steps also gets the browser image, built now while the network is open.
-  [ -z "$BROWSER" ] || docker build -q -t byoaik-probe-browser "$HERE/browser" > /dev/null
+  [ -z "$BROWSER$PAGE" ] || docker build -q -t byoaik-probe-browser "$HERE/browser" > /dev/null
   VERSION="$(cd "$HOME/work" && { bash -c "$VERSION_CMD"; } 2>&1 | head -1 || true)"
 else
 as_probe bash -c "mkdir -p ~/work ~/.npm-global && cd ~/work && $INSTALL"
@@ -109,6 +109,8 @@ OFF_ARGS=(); if [ -n "$OFF_ENV" ]; then while IFS= read -r kv; do OFF_ARGS+=("$k
 set +e
 if [ "$DOCKER" = "true" ]; then
   (cd "$HOME/work" && env "$KEY_ENV=$KEY" "${OFF_ARGS[@]}" PROBE_NET=probe-net PROBE_CA="$CA" PROBE_BROWSER=byoaik-probe-browser timeout "$LIMIT" bash -c "$RUN") < /dev/null > run.log 2>&1
+  # The app's own page, opened once in a browser without typing a key.
+  [ -z "$PAGE" ] || timeout 120 docker run --rm --network probe-net -e APP="${PAGE%/}" -e PROBE_KEY="$KEY" -v "$HERE/browser/page.mjs:/probe/steps.mjs:ro" byoaik-probe-browser node steps.mjs >> run.log 2>&1
 else
 sudo -u probe -H env -i HOME=/home/probe USER=probe LOGNAME=probe LANG=C.UTF-8 PATH="$PROBE_PATH" "${ENV_ARGS[@]}" bash -c "cd ~/work && ${OFF_BEFORE:+$OFF_BEFORE && }timeout $LIMIT $RUN" < /dev/null > run.log 2>&1
 fi

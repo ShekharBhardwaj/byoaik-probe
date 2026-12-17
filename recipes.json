@@ -1,5 +1,5 @@
 {
-  "_about": "One entry per tool the runtime probe runs. install runs with the network open and is not observed; run is the single command observed, with a made-up key in key_env. expect is the host the key should reach; it is recorded next to what was actually seen, never used to pass or fail a run. off_switch, where present, is the setting the project gives for turning its usage data off: env is added to the run's environment and before is run first, when the probe is started with off_switch on. stops lists the hosts (optionally with a path) that the setting is meant to silence; the result is filed under off-switch/, never used to pass or fail a run. browser, where present, names the steps a recipe performs in a real browser (Chromium, from probe/browser), which runs on the watched network like the app. extension marks a recipe whose browser steps load a browser extension rather than open a web app.",
+  "_about": "One entry per tool the runtime probe runs. install runs with the network open and is not observed; run is the single command observed, with a made-up key in key_env. expect is the host the key should reach; it is recorded next to what was actually seen, never used to pass or fail a run. off_switch, where present, is the setting the project gives for turning its usage data off: env is added to the run's environment and before is run first, when the probe is started with off_switch on. stops lists the hosts (optionally with a path) that the setting is meant to silence; the result is filed under off-switch/, never used to pass or fail a run. browser, where present, names the steps a recipe performs in a real browser (Chromium, from probe/browser), which runs on the watched network like the app. extension marks a recipe whose browser steps load a browser extension rather than open a web app. page is an address inside the watched network: after the run it is opened once in the browser, without typing a key, to see what the page itself loads.",
   "recipes": [
     {
       "slug": "llm",
@@ -50,10 +50,13 @@
       "slug": "dspy",
       "install": "python3 -m venv ~/venv && ~/venv/bin/pip -q install dspy",
       "version": "~/venv/bin/pip show dspy | grep ^Version",
-      "run": "~/venv/bin/python -c \"import dspy; dspy.LM('openai/gpt-4o-mini', cache=False)('Say hi')\"",
+      "run": "bash dspy.sh",
       "key_env": "OPENAI_API_KEY",
       "key_shape": "openai",
-      "expect": "api.openai.com"
+      "expect": "api.openai.com",
+      "script": "recipes/dspy.sh",
+      "timeout": 300,
+      "note": "The steps are in recipes/dspy.sh: DSPy, used the way its docs do: a language model is configured and a small program asks it a question."
     },
     {
       "slug": "openai-codex-cli",
@@ -153,19 +156,25 @@
       "slug": "smolagents",
       "install": "python3 -m venv ~/venv && ~/venv/bin/pip -q install 'smolagents[openai]'",
       "version": "~/venv/bin/pip show smolagents | grep ^Version",
-      "run": "~/venv/bin/python -c \"from smolagents import OpenAIServerModel; OpenAIServerModel(model_id='gpt-4o-mini')([{'role':'user','content':[{'type':'text','text':'Say hi'}]}])\"",
+      "run": "bash smolagents.sh",
       "key_env": "OPENAI_API_KEY",
       "key_shape": "openai",
-      "expect": "api.openai.com"
+      "expect": "api.openai.com",
+      "script": "recipes/smolagents.sh",
+      "timeout": 300,
+      "note": "The steps are in recipes/smolagents.sh: smolagents, used the way its README does: a code agent given a task."
     },
     {
       "slug": "agno",
       "install": "python3 -m venv ~/venv && ~/venv/bin/pip -q install agno openai",
       "version": "~/venv/bin/pip show agno | grep ^Version",
-      "run": "~/venv/bin/python -c \"from agno.agent import Agent; from agno.models.openai import OpenAIChat; Agent(model=OpenAIChat(id='gpt-4o-mini')).run('Say hi')\"",
+      "run": "bash agno.sh",
       "key_env": "OPENAI_API_KEY",
       "key_shape": "openai",
-      "expect": "api.openai.com"
+      "expect": "api.openai.com",
+      "script": "recipes/agno.sh",
+      "timeout": 300,
+      "note": "The steps are in recipes/agno.sh: Agno, used the way its README does: one agent given a message."
     },
     {
       "slug": "crewai",
@@ -236,21 +245,27 @@
     },
     {
       "slug": "langchain",
-      "install": "python3 -m venv ~/venv && ~/venv/bin/pip -q install langchain-openai",
+      "install": "python3 -m venv ~/venv && ~/venv/bin/pip -q install langchain langchain-openai",
       "version": "~/venv/bin/pip show langchain-openai 2>/dev/null | grep ^Version",
-      "run": "~/venv/bin/python -c \"from langchain_openai import ChatOpenAI; ChatOpenAI(model='gpt-4o-mini', max_retries=0).invoke('Say hi')\"",
+      "run": "bash langchain.sh",
       "key_env": "OPENAI_API_KEY",
       "key_shape": "openai",
-      "expect": "api.openai.com"
+      "expect": "api.openai.com",
+      "script": "recipes/langchain.sh",
+      "timeout": 300,
+      "note": "The steps are in recipes/langchain.sh: LangChain, used the way its docs do: an agent with one tool is given a task."
     },
     {
       "slug": "llamaindex",
-      "install": "python3 -m venv ~/venv && ~/venv/bin/pip -q install llama-index-llms-openai",
+      "install": "python3 -m venv ~/venv && ~/venv/bin/pip -q install llama-index",
       "version": "~/venv/bin/pip show llama-index-core 2>/dev/null | grep ^Version",
-      "run": "~/venv/bin/python -c \"from llama_index.llms.openai import OpenAI; OpenAI(model='gpt-4o-mini', max_retries=0).complete('Say hi')\"",
+      "run": "bash llamaindex.sh",
       "key_env": "OPENAI_API_KEY",
       "key_shape": "openai",
-      "expect": "api.openai.com"
+      "expect": "api.openai.com",
+      "script": "recipes/llamaindex.sh",
+      "timeout": 300,
+      "note": "The steps are in recipes/llamaindex.sh: LlamaIndex, used the way its README does: a document is indexed and asked about. The index is the first thing to call the provider."
     },
     {
       "slug": "langgraph",
@@ -265,10 +280,13 @@
       "slug": "autogen",
       "install": "python3 -m venv ~/venv && ~/venv/bin/pip -q install autogen-agentchat 'autogen-ext[openai]'",
       "version": "~/venv/bin/pip show autogen-agentchat 2>/dev/null | grep ^Version",
-      "run": "~/venv/bin/python -c \"import asyncio; from autogen_ext.models.openai import OpenAIChatCompletionClient; from autogen_core.models import UserMessage; asyncio.run(OpenAIChatCompletionClient(model='gpt-4o-mini').create([UserMessage(content='Say hi', source='user')]))\"",
+      "run": "bash autogen.sh",
       "key_env": "OPENAI_API_KEY",
       "key_shape": "openai",
-      "expect": "api.openai.com"
+      "expect": "api.openai.com",
+      "script": "recipes/autogen.sh",
+      "timeout": 300,
+      "note": "The steps are in recipes/autogen.sh: AutoGen, used the way its README does: one assistant agent given a task."
     },
     {
       "slug": "mem0",
@@ -444,10 +462,13 @@
       "slug": "beeai-framework",
       "install": "python3 -m venv ~/venv && ~/venv/bin/pip -q install beeai-framework",
       "version": "~/venv/bin/pip show beeai-framework 2>/dev/null | grep ^Version",
-      "run": "~/venv/bin/python -c \"import asyncio; from beeai_framework.backend import ChatModel, UserMessage; asyncio.run(ChatModel.from_name('openai:gpt-4o-mini').run([UserMessage('Say hi')]))\"",
+      "run": "bash beeai-framework.sh",
       "key_env": "OPENAI_API_KEY",
       "key_shape": "openai",
-      "expect": "api.openai.com"
+      "expect": "api.openai.com",
+      "script": "recipes/beeai-framework.sh",
+      "timeout": 300,
+      "note": "The steps are in recipes/beeai-framework.sh: BeeAI, used the way its README does: an agent with one tool is given a task."
     },
     {
       "slug": "bilingual-book-maker",
@@ -535,7 +556,8 @@
       "key_env": "OPENAI_API_KEY",
       "key_shape": "openai",
       "expect": "api.openai.com",
-      "note": "A web app, run from its Docker image with MongoDB. The steps are in recipes/librechat.sh: register, sign in, save the key under the account through the app's own API, list models, send one message."
+      "note": "A web app, run from its Docker image with MongoDB. The steps are in recipes/librechat.sh: register, sign in, save the key under the account through the app's own API, list models, send one message.",
+      "page": "http://librechat:3080/"
     },
     {
       "slug": "lobechat",
@@ -548,7 +570,8 @@
       "key_env": "OPENAI_API_KEY",
       "key_shape": "openai",
       "expect": "api.openai.com",
-      "note": "A web app, run from its Docker image with Postgres. The steps are in recipes/lobechat.sh: register, save the key in the provider settings through the app's own API, send one message."
+      "note": "A web app, run from its Docker image with Postgres. The steps are in recipes/lobechat.sh: register, save the key in the provider settings through the app's own API, send one message.",
+      "page": "http://lobehub:3210/"
     },
     {
       "slug": "nextchat",
@@ -575,7 +598,8 @@
       "key_env": "OPENAI_API_KEY",
       "key_shape": "openai",
       "expect": "api.openai.com",
-      "note": "A web app, run from its Docker image. The steps are in recipes/sillytavern.sh: save the key in its secrets through the app's own API, check the connection, send one message."
+      "note": "A web app, run from its Docker image. The steps are in recipes/sillytavern.sh: save the key in its secrets through the app's own API, check the connection, send one message.",
+      "page": "http://sillytavern:8000/"
     },
     {
       "slug": "letta",
@@ -622,7 +646,8 @@
       "key_env": "OPENAI_API_KEY",
       "key_shape": "openai",
       "expect": "api.openai.com",
-      "note": "A gateway, run from its Docker image with the key in its environment. The steps are in recipes/bifrost.sh: add OpenAI as a provider through the gateway's API, send one chat request through it."
+      "note": "A gateway, run from its Docker image with the key in its environment. The steps are in recipes/bifrost.sh: add OpenAI as a provider through the gateway's API, send one chat request through it.",
+      "page": "http://bifrost:8080/"
     },
     {
       "slug": "karakeep",
@@ -635,17 +660,20 @@
       "key_env": "OPENAI_API_KEY",
       "key_shape": "openai",
       "expect": "api.openai.com",
-      "note": "A web app, run from its Docker image with the key in the server's environment. The steps are in recipes/karakeep.sh: create an account, save one text note, which the app then asks the model to tag. Its browser container is left out."
+      "note": "A web app, run from its Docker image with the key in the server's environment. The steps are in recipes/karakeep.sh: create an account, save one text note, which the app then asks the model to tag. Its browser container is left out.",
+      "page": "http://karakeep:3000/"
     },
     {
       "slug": "mastra",
-      "install": "npm init -y > /dev/null && npm install --silent @mastra/core",
+      "install": "npm init -y > /dev/null && npm pkg set type=module && npm install --silent mastra @mastra/core",
       "version": "node -p \"require('@mastra/core/package.json').version\"",
-      "run": "node --input-type=module -e \"import { Agent } from '@mastra/core/agent'; const a = new Agent({ id: 'probe', name: 'probe', instructions: 'Be brief.', model: 'openai/gpt-4o-mini' }); console.log((await a.generate('Say hi')).text)\"",
+      "run": "bash mastra.sh",
       "key_env": "OPENAI_API_KEY",
       "key_shape": "openai",
       "expect": "api.openai.com",
-      "note": "The library, with one agent and one message. The mastra command-line tool and its dev server are not run."
+      "note": "The steps are in recipes/mastra.sh: Mastra, used the way its docs do: a project with one agent, started with mastra dev, which serves it. The agent is sent one message.",
+      "script": "recipes/mastra.sh",
+      "timeout": 300
     },
     {
       "slug": "open-generative-ai",
@@ -708,15 +736,17 @@
     },
     {
       "slug": "portkey-ai-gateway",
-      "install": "npm install -g @portkey-ai/gateway",
-      "version": "npm ls -g @portkey-ai/gateway 2>/dev/null | grep gateway",
+      "install": "docker pull -q portkeyai/gateway:latest",
+      "version": "docker run --rm --entrypoint sh portkeyai/gateway:latest -c \"grep -m1 '\\\"version\\\"' package.json\"",
       "script": "recipes/portkey-ai-gateway.sh",
       "run": "bash portkey-ai-gateway.sh",
-      "timeout": 240,
+      "timeout": 300,
       "key_env": "OPENAI_API_KEY",
       "key_shape": "openai",
       "expect": "api.openai.com",
-      "note": "A gateway, run locally. The steps are in recipes/portkey-ai-gateway.sh: start it, then send one chat request through it with the key in the request."
+      "note": "The steps are in recipes/portkey-ai-gateway.sh: Portkey AI Gateway, run from its Docker image. The gateway holds no key of its own: the caller names the provider in a header and sends the key with the request. One chat request is sent through it.",
+      "docker": true,
+      "page": "http://portkey:8787/public/"
     },
     {
       "slug": "mini-swe-agent",
@@ -828,10 +858,13 @@
       "slug": "ragas",
       "install": "python3 -m venv ~/venv && ~/venv/bin/pip -q install ragas langchain-openai",
       "version": "~/venv/bin/pip show ragas 2>/dev/null | grep ^Version",
-      "run": "~/venv/bin/python -c \"import asyncio; from langchain_openai import ChatOpenAI; from ragas.llms import LangchainLLMWrapper; from ragas.metrics import AspectCritic; from ragas import SingleTurnSample; asyncio.run(AspectCritic(name='polite', definition='Is the response polite?', llm=LangchainLLMWrapper(ChatOpenAI(model='gpt-4o-mini'))).single_turn_ascore(SingleTurnSample(user_input='Say hi', response='Hello')))\"",
+      "run": "bash ragas.sh",
       "key_env": "OPENAI_API_KEY",
       "key_shape": "openai",
-      "expect": "api.openai.com"
+      "expect": "api.openai.com",
+      "script": "recipes/ragas.sh",
+      "timeout": 300,
+      "note": "The steps are in recipes/ragas.sh: Ragas, used the way its docs do: evaluate() on one sample with one metric."
     },
     {
       "slug": "txtai",
@@ -857,21 +890,25 @@
       "slug": "cognee",
       "install": "python3 -m venv ~/venv && ~/venv/bin/pip -q install cognee",
       "version": "~/venv/bin/pip show cognee 2>/dev/null | grep ^Version",
-      "run": "~/venv/bin/python -c \"import asyncio, cognee; asyncio.run(cognee.add('The sky is blue.')); asyncio.run(cognee.cognify())\"",
+      "run": "bash cognee.sh",
       "timeout": 300,
       "key_env": "LLM_API_KEY",
       "key_shape": "openai",
-      "expect": "api.openai.com"
+      "expect": "api.openai.com",
+      "script": "recipes/cognee.sh",
+      "note": "The steps are in recipes/cognee.sh: Cognee, used the way its README does: a text is remembered, then asked about."
     },
     {
       "slug": "lightrag",
       "install": "python3 -m venv ~/venv && ~/venv/bin/pip -q install lightrag-hku openai",
       "version": "~/venv/bin/pip show lightrag-hku 2>/dev/null | grep ^Version",
-      "run": "~/venv/bin/python -c \"import asyncio; from lightrag.llm.openai import gpt_4o_mini_complete; print(asyncio.run(gpt_4o_mini_complete('Say hi')))\"",
+      "run": "bash lightrag.sh",
       "key_env": "OPENAI_API_KEY",
       "key_shape": "openai",
       "expect": "api.openai.com",
-      "note": "Calls LightRAG's own OpenAI completion function once. No documents are indexed."
+      "note": "The steps are in recipes/lightrag.sh: LightRAG, used the way its OpenAI example does: a text is added and asked about, then its model function is called once.",
+      "script": "recipes/lightrag.sh",
+      "timeout": 300
     },
     {
       "slug": "nanobot",
@@ -1166,7 +1203,8 @@
       "key_env": "OPENAI_API_KEY",
       "key_shape": "openai",
       "expect": "api.openai.com",
-      "note": "A web app, run from its Docker image with the key in the server's environment. The steps are in recipes/hugging-face-chat-ui.sh: the server lists the provider's models, then one conversation is started and one message sent."
+      "note": "A web app, run from its Docker image with the key in the server's environment. The steps are in recipes/hugging-face-chat-ui.sh: the server lists the provider's models, then one conversation is started and one message sent.",
+      "page": "http://chatui:3000/"
     },
     {
       "slug": "new-api",
@@ -1179,7 +1217,8 @@
       "key_env": "OPENAI_API_KEY",
       "key_shape": "openai",
       "expect": "api.openai.com",
-      "note": "A gateway, run from its Docker image. The steps are in recipes/new-api.sh: finish first-run setup, sign in, add an OpenAI channel with the key through the admin page's own API, and use its test-channel call."
+      "note": "A gateway, run from its Docker image. The steps are in recipes/new-api.sh: finish first-run setup, sign in, add an OpenAI channel with the key through the admin page's own API, and use its test-channel call.",
+      "page": "http://new-api:3000/"
     },
     {
       "slug": "tabby",
@@ -1205,7 +1244,8 @@
       "key_env": "OPENAI_API_KEY",
       "key_shape": "openai",
       "expect": "api.openai.com",
-      "note": "A key-pooling gateway, run from its Docker image with AUTH_KEY set. The steps are in recipes/gpt-load.sh: create a group on the OpenAI channel with the key through the console's own API, create an AccessKey for that group, send one chat request through the gateway."
+      "note": "A key-pooling gateway, run from its Docker image with AUTH_KEY set. The steps are in recipes/gpt-load.sh: create a group on the OpenAI channel with the key through the console's own API, create an AccessKey for that group, send one chat request through the gateway.",
+      "page": "http://gpt-load:3001/"
     },
     {
       "slug": "moneyprinterturbo",
@@ -1257,7 +1297,8 @@
       "key_env": "OPENAI_API_KEY",
       "key_shape": "openai",
       "expect": "api.openai.com",
-      "note": "A search app now named Vane, run from its Docker image, which includes its own SearxNG. The steps are in recipes/perplexica.sh: add OpenAI as a provider with the key through the app's own API, mark setup as done, send one search question."
+      "note": "A search app now named Vane, run from its Docker image, which includes its own SearxNG. The steps are in recipes/perplexica.sh: add OpenAI as a provider with the key through the app's own API, mark setup as done, send one search question.",
+      "page": "http://vane:3000/"
     },
     {
       "slug": "plano",
@@ -1283,7 +1324,8 @@
       "key_env": "OPENAI_API_KEY",
       "key_shape": "openai",
       "expect": "api.openai.com",
-      "note": "A web app, run from its single Docker image. The steps are in recipes/maxkb.sh: sign in with the documented default admin account, then add an OpenAI model with the key through the admin page's own API, which checks the key by sending one request to the provider."
+      "note": "A web app, run from its single Docker image. The steps are in recipes/maxkb.sh: sign in with the documented default admin account, then add an OpenAI model with the key through the admin page's own API, which checks the key by sending one request to the provider.",
+      "page": "http://maxkb:8080/admin/"
     },
     {
       "slug": "kotaemon",
@@ -1296,7 +1338,8 @@
       "key_env": "OPENAI_API_KEY",
       "key_shape": "openai",
       "expect": "api.openai.com",
-      "note": "A web app (Gradio), run from its lite Docker image with the key in the server's environment as OPENAI_API_KEY. The steps are in recipes/kotaemon.sh: sign in as the default admin user, press the Test button for the openai model in Resources through the page's own queue calls, then send one chat message. No browser is used."
+      "note": "A web app (Gradio), run from its lite Docker image with the key in the server's environment as OPENAI_API_KEY. The steps are in recipes/kotaemon.sh: sign in as the default admin user, press the Test button for the openai model in Resources through the page's own queue calls, then send one chat message. No browser is used.",
+      "page": "http://kotaemon:7860/"
     },
     {
       "slug": "privategpt",
@@ -1309,7 +1352,8 @@
       "key_env": "OPENAI_API_KEY",
       "key_shape": "openai",
       "expect": "api.openai.com",
-      "note": "An API server, run from its Docker image. The steps are in recipes/privategpt.sh: the key is given in the documented OPENAI_API_KEY environment variable (the default provider address is api.openai.com), the server asks the provider for its model list on start, then one message is sent through the server's own /v1/messages API."
+      "note": "An API server, run from its Docker image. The steps are in recipes/privategpt.sh: the key is given in the documented OPENAI_API_KEY environment variable (the default provider address is api.openai.com), the server asks the provider for its model list on start, then one message is sent through the server's own /v1/messages API.",
+      "page": "http://privategpt:8080/"
     },
     {
       "slug": "docsgpt",
@@ -1347,7 +1391,8 @@
       "key_env": "OPENAI_API_KEY",
       "key_shape": "openai",
       "expect": "api.openai.com",
-      "note": "A web app, run from the project's published Docker image. The steps are in recipes/bolt-diy.sh: the key is given in the container's environment and in the apiKeys cookie the web page uses, then the page's enhance-prompt call and the one-shot model call are made with OpenAI and gpt-4o-mini selected."
+      "note": "A web app, run from the project's published Docker image. The steps are in recipes/bolt-diy.sh: the key is given in the container's environment and in the apiKeys cookie the web page uses, then the page's enhance-prompt call and the one-shot model call are made with OpenAI and gpt-4o-mini selected.",
+      "page": "http://bolt-diy:5173/"
     },
     {
       "slug": "onyx",
@@ -1386,7 +1431,8 @@
       "key_env": "OPENAI_API_KEY",
       "key_shape": "openai",
       "expect": "api.openai.com",
-      "note": "A web app, run from its published Docker images following its own compose file (app, plugin service, AI Proxy, MongoDB, Redis, RustFS and two Postgres databases). The steps are in recipes/fastgpt.sh: sign in as root, add an OpenAI channel with the key through the model page's own API, and use its test-model call. The request to the provider is sent by FastGPT's AI Proxy container, which is where the app stores the key."
+      "note": "A web app, run from its published Docker images following its own compose file (app, plugin service, AI Proxy, MongoDB, Redis, RustFS and two Postgres databases). The steps are in recipes/fastgpt.sh: sign in as root, add an OpenAI channel with the key through the model page's own API, and use its test-model call. The request to the provider is sent by FastGPT's AI Proxy container, which is where the app stores the key.",
+      "page": "http://fastgpt-app:3000/"
     },
     {
       "slug": "ragflow",
@@ -1425,7 +1471,8 @@
       "key_env": "OPENAI_API_KEY",
       "key_shape": "openai",
       "expect": "api.openai.com",
-      "note": "A web app, run from its Docker image with Postgres. The steps are in recipes/khoj.sh: the key is given in the server's environment, and one question is sent to the app's own chat route."
+      "note": "A web app, run from its Docker image with Postgres. The steps are in recipes/khoj.sh: the key is given in the server's environment, and one question is sent to the app's own chat route.",
+      "page": "http://khoj:42110/"
     },
     {
       "slug": "open-notebook",
@@ -1438,7 +1485,8 @@
       "key_env": "OPENAI_API_KEY",
       "key_shape": "openai",
       "expect": "api.openai.com",
-      "note": "A web app, run from its Docker image with SurrealDB. The steps are in recipes/open-notebook.sh: save the key as a credential through the app's own API, test it, send one chat message."
+      "note": "A web app, run from its Docker image with SurrealDB. The steps are in recipes/open-notebook.sh: save the key as a credential through the app's own API, test it, send one chat message.",
+      "page": "http://open-notebook:8502/"
     },
     {
       "slug": "opentutor",
@@ -1451,7 +1499,8 @@
       "key_env": "OPENAI_API_KEY",
       "key_shape": "openai",
       "expect": "api.openai.com",
-      "note": "A web app, its API server built from the repository with the project's Dockerfile. The steps are in recipes/opentutor.sh: the key is given in the server's environment, then one connection test and one chat message through the app's own API."
+      "note": "A web app, its API server built from the repository with the project's Dockerfile. The steps are in recipes/opentutor.sh: the key is given in the server's environment, then one connection test and one chat message through the app's own API.",
+      "page": "http://opentutor:8000/"
     },
     {
       "slug": "open-tutorai",
@@ -1464,7 +1513,8 @@
       "key_env": "OPENAI_API_KEY",
       "key_shape": "openai",
       "expect": "api.openai.com",
-      "note": "A web app, built from the repository with the project's Dockerfile. The steps are in recipes/open-tutorai.sh: create the first account, save the key in the provider settings through the app's own API, list models, send one message."
+      "note": "A web app, built from the repository with the project's Dockerfile. The steps are in recipes/open-tutorai.sh: create the first account, save the key in the provider settings through the app's own API, list models, send one message.",
+      "page": "http://tutorai:8080/"
     },
     {
       "slug": "manga-image-translator",

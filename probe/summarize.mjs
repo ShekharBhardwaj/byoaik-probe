@@ -45,6 +45,7 @@ console.log(JSON.stringify({
   version: version || null,
   command: recipe.run,
   ...(recipe.browser ? { browser: true } : {}),
+  ...(recipe.page ? { page_opened: true } : {}),
   key_env: recipe.key_env,
   expected_host: recipe.expect,
   exit_code: Number(exitCode),
