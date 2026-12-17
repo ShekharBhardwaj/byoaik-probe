@@ -1228,7 +1228,11 @@
       "key_env": "OPENAI_API_KEY",
       "key_shape": "openai",
       "expect": "api.openai.com",
-      "note": "A gateway, run from its Docker image without a database. The steps are in recipes/kong-ai-gateway.sh: the ai-proxy plugin is set on one route with OpenAI as the provider and the key in its settings, and one chat request is sent through it. It is then left running for just over an hour, because its usage report is sent on an hourly timer."
+      "note": "A gateway, run from its Docker image without a database. The steps are in recipes/kong-ai-gateway.sh: the ai-proxy plugin is set on one route with OpenAI as the provider and the key in its settings, and one chat request is sent through it. It is then left running for just over an hour, because its usage report is sent on an hourly timer.",
+      "unseen_reporting": {
+        "says": "Not seen in our runs so far, but Kong's default settings have anonymous usage reports on, and its source sends them on an hourly timer. Setting anonymous_reports to off turns them off.",
+        "source": "https://github.com/Kong/kong/blob/HEAD/kong.conf.default"
+      }
     },
     {
       "slug": "hugging-face-chat-ui",
@@ -1509,7 +1513,11 @@
       "key_shape": "openai",
       "expect": "api.openai.com",
       "note": "A web app, run from its Docker image with Postgres. The steps are in recipes/khoj.sh: the key is given in the server's environment, and one question is sent to the app's own chat route.",
-      "page": "http://khoj:42110/"
+      "page": "http://khoj:42110/",
+      "unseen_reporting": {
+        "says": "Not seen in our runs so far, but Khoj's documentation says it sends usage telemetry, and that KHOJ_TELEMETRY_DISABLE=True turns this off.",
+        "source": "https://github.com/khoj-ai/khoj/blob/HEAD/documentation/docs/miscellaneous/telemetry.md"
+      }
     },
     {
       "slug": "open-notebook",
