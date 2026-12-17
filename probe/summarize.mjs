@@ -9,7 +9,7 @@ const recipe = JSON.parse(fs.readFileSync(path.join(here, "..", "recipes.json"),
 const lines = fs.readFileSync(flowsFile, "utf8").split("\n").filter(Boolean).map((l) => JSON.parse(l));
 
 const hosts = new Map();
-const host = (h) => hosts.get(h) ?? hosts.set(h, { host: h, requests: 0, got_key: false, key_in: new Set(), statuses: new Set(), paths: new Map(), read: true }).get(h);
+const host = (h) => hosts.get(h) ?? hosts.set(h, { host: h, requests: 0, got_key: false, key_in: new Set(), fingerprints: new Set(), statuses: new Set(), paths: new Map(), read: true }).get(h);
 for (const l of lines) {
   if (!l.host) continue;
   const h = host(l.host);
@@ -18,6 +18,7 @@ for (const l of lines) {
     // Which endpoints were called, and which of those carried the key.
     const p = `${l.method} ${l.path}`;
     h.paths.set(p, (h.paths.get(p) ?? false) || l.keys.length > 0);
+    (l.fingerprints || []).forEach((f) => h.fingerprints.add(f));
     for (const k of l.keys) { h.got_key = true; k.where.forEach((w) => h.key_in.add(w)); }
   } else if (l.t === "response") h.statuses.add(l.status);
   else if (l.t === "tls_refused") h.refusedTls = true;
@@ -25,7 +26,7 @@ for (const l of lines) {
 // A host counts as unread only if nothing sent to it could be read: a browser
 // drops some connections it opened early without that hiding anything.
 for (const h of hosts.values()) if (h.refusedTls && h.requests === 0) h.read = false;
-const all = [...hosts.values()].map((h) => ({ ...h, key_in: [...h.key_in].sort(), statuses: [...h.statuses].sort(), paths: [...h.paths.entries()].slice(0, 12).map(([path, with_key]) => ({ path, with_key })) }));
+const all = [...hosts.values()].map((h) => ({ ...h, key_in: [...h.key_in].sort(), fingerprints: [...h.fingerprints].sort(), statuses: [...h.statuses].sort(), paths: [...h.paths.entries()].slice(0, 12).map(([path, with_key]) => ({ path, with_key })) }));
 
 // Connections the firewall refused: other ports, UDP, IPv6.
 const refused = new Map();
@@ -49,8 +50,8 @@ console.log(JSON.stringify({
   key_env: recipe.key_env,
   expected_host: recipe.expect,
   exit_code: Number(exitCode),
-  key_hosts: all.filter((h) => h.got_key).map((h) => ({ host: h.host, requests: h.requests, key_in: h.key_in, statuses: h.statuses, paths: h.paths })),
-  other_hosts: all.filter((h) => !h.got_key && h.read).map((h) => ({ host: h.host, requests: h.requests, paths: h.paths })),
+  key_hosts: all.filter((h) => h.got_key).map((h) => ({ host: h.host, requests: h.requests, key_in: h.key_in, ...(h.fingerprints.length ? { key_fingerprint: h.fingerprints } : {}), statuses: h.statuses, paths: h.paths })),
+  other_hosts: all.filter((h) => !h.got_key && h.read).map((h) => ({ host: h.host, requests: h.requests, ...(h.fingerprints.length ? { key_fingerprint: h.fingerprints } : {}), paths: h.paths })),
   unread_hosts: all.filter((h) => !h.read).map((h) => h.host),
   refused: [...refused.entries()].map(([to, count]) => ({ to, count })),
   run_url: process.env.GITHUB_SERVER_URL ? `${process.env.GITHUB_SERVER_URL}/${process.env.GITHUB_REPOSITORY}/actions/runs/${process.env.GITHUB_RUN_ID}` : null,

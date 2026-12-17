@@ -1,5 +1,5 @@
 {
-  "_about": "One entry per tool the runtime probe runs. install runs with the network open and is not observed; run is the single command observed, with a made-up key in key_env. expect is the host the key should reach; it is recorded next to what was actually seen, never used to pass or fail a run. off_switch, where present, is the setting the project gives for turning its usage data off: env is added to the run's environment and before is run first, when the probe is started with off_switch on. stops lists the hosts (optionally with a path) that the setting is meant to silence; the result is filed under off-switch/, never used to pass or fail a run. browser, where present, names the steps a recipe performs in a real browser (Chromium, from probe/browser), which runs on the watched network like the app. extension marks a recipe whose browser steps load a browser extension rather than open a web app. page is an address inside the watched network: after the run it is opened once in the browser, without typing a key, to see what the page itself loads.",
+  "_about": "One entry per tool the runtime probe runs. install runs with the network open and is not observed; run is the single command observed, with a made-up key in key_env. expect is the host the key should reach; it is recorded next to what was actually seen, never used to pass or fail a run. off_switch, where present, is the setting the project gives for turning its usage data off: env is added to the run's environment and before is run first, when the probe is started with off_switch on. stops lists the hosts (optionally with a path) that the setting is meant to silence; the result is filed under off-switch/, never used to pass or fail a run. browser, where present, names the steps a recipe performs in a real browser (Chromium, from probe/browser), which runs on the watched network like the app. extension marks a recipe whose browser steps load a browser extension rather than open a web app. page is an address inside the watched network: after the run it is opened once in the browser, without typing a key, to see what the page itself loads. page_in names the container whose network the browser shares, for apps that only answer on localhost.",
   "recipes": [
     {
       "slug": "llm",
@@ -571,7 +571,8 @@
       "key_shape": "openai",
       "expect": "api.openai.com",
       "note": "A web app, run from its Docker image with Postgres. The steps are in recipes/lobechat.sh: register, save the key in the provider settings through the app's own API, send one message.",
-      "page": "http://lobehub:3210/"
+      "page": "http://localhost:3210/",
+      "page_in": "container:lobehub"
     },
     {
       "slug": "nextchat",
@@ -673,7 +674,17 @@
       "expect": "api.openai.com",
       "note": "The steps are in recipes/mastra.sh: Mastra, used the way its docs do: a project with one agent, started with mastra dev, which serves it. The agent is sent one message.",
       "script": "recipes/mastra.sh",
-      "timeout": 300
+      "timeout": 300,
+      "off_switch": {
+        "env": {
+          "MASTRA_TELEMETRY_DISABLED": "1"
+        },
+        "stops": [
+          "us.posthog.com"
+        ],
+        "says": "The source turns telemetry off when MASTRA_TELEMETRY_DISABLED is set.",
+        "source": "https://github.com/mastra-ai/mastra/blob/HEAD/packages/cli/src/analytics/index.ts"
+      }
     },
     {
       "slug": "open-generative-ai",
@@ -864,7 +875,17 @@
       "expect": "api.openai.com",
       "script": "recipes/ragas.sh",
       "timeout": 300,
-      "note": "The steps are in recipes/ragas.sh: Ragas, used the way its docs do: evaluate() on one sample with one metric."
+      "note": "The steps are in recipes/ragas.sh: Ragas, used the way its docs do: evaluate() on one sample with one metric.",
+      "off_switch": {
+        "env": {
+          "RAGAS_DO_NOT_TRACK": "true"
+        },
+        "stops": [
+          "t.explodinggradients.com"
+        ],
+        "says": "The source turns tracking off when RAGAS_DO_NOT_TRACK is true.",
+        "source": "https://github.com/explodinggradients/ragas/blob/HEAD/src/ragas/_analytics.py"
+      }
     },
     {
       "slug": "txtai",
@@ -896,7 +917,17 @@
       "key_shape": "openai",
       "expect": "api.openai.com",
       "script": "recipes/cognee.sh",
-      "note": "The steps are in recipes/cognee.sh: Cognee, used the way its README does: a text is remembered, then asked about."
+      "note": "The steps are in recipes/cognee.sh: Cognee, used the way its README does: a text is remembered, then asked about.",
+      "off_switch": {
+        "env": {
+          "TELEMETRY_DISABLED": "1"
+        },
+        "stops": [
+          "test.prometh.ai"
+        ],
+        "says": "The project's example settings file lists TELEMETRY_DISABLED=1 for turning telemetry off.",
+        "source": "https://github.com/topoteretes/cognee/blob/HEAD/.env.template"
+      }
     },
     {
       "slug": "lightrag",
@@ -1204,7 +1235,8 @@
       "key_shape": "openai",
       "expect": "api.openai.com",
       "note": "A web app, run from its Docker image with the key in the server's environment. The steps are in recipes/hugging-face-chat-ui.sh: the server lists the provider's models, then one conversation is started and one message sent.",
-      "page": "http://chatui:3000/"
+      "page": "http://localhost:3000/",
+      "page_in": "container:chatui"
     },
     {
       "slug": "new-api",
@@ -1392,7 +1424,8 @@
       "key_shape": "openai",
       "expect": "api.openai.com",
       "note": "A web app, run from the project's published Docker image. The steps are in recipes/bolt-diy.sh: the key is given in the container's environment and in the apiKeys cookie the web page uses, then the page's enhance-prompt call and the one-shot model call are made with OpenAI and gpt-4o-mini selected.",
-      "page": "http://bolt-diy:5173/"
+      "page": "http://localhost:5173/",
+      "page_in": "container:bolt-diy"
     },
     {
       "slug": "onyx",
@@ -1499,8 +1532,7 @@
       "key_env": "OPENAI_API_KEY",
       "key_shape": "openai",
       "expect": "api.openai.com",
-      "note": "A web app, its API server built from the repository with the project's Dockerfile. The steps are in recipes/opentutor.sh: the key is given in the server's environment, then one connection test and one chat message through the app's own API.",
-      "page": "http://opentutor:8000/"
+      "note": "A web app, its API server built from the repository with the project's Dockerfile. The steps are in recipes/opentutor.sh: the key is given in the server's environment, then one connection test and one chat message through the app's own API."
     },
     {
       "slug": "open-tutorai",

@@ -195,6 +195,14 @@
     "registry.npmjs.org": {
       "what": "npm's own update check, made by the npm command that starts the server",
       "source": "path"
+    },
+    "aihorde.net": {
+      "what": "AI Horde, a shared model service: its status and model list",
+      "source": "path"
+    },
+    "raw.githubusercontent.com": {
+      "what": "AI Horde's public list of models",
+      "source": "path"
     }
   },
   "letta": {
@@ -345,6 +353,10 @@
     "openaipublic.blob.core.windows.net": {
       "what": "download of OpenAI's tokenizer file",
       "source": "path"
+    },
+    "test.prometh.ai": {
+      "what": "usage telemetry, on by default. Per its source it includes an ID calculated from your API key, not the key itself",
+      "source": "https://github.com/topoteretes/cognee/blob/HEAD/cognee/shared/utils.py"
     }
   },
   "txtai": {
@@ -567,6 +579,14 @@
     "query.wikidata.org": {
       "what": "Wikidata, most likely queried by its bundled search engine",
       "source": "host"
+    },
+    "free.freeipapi.com": {
+      "what": "a lookup of the visitor's location from their IP address, made by the page",
+      "source": "https://github.com/ItzCrazyKns/Vane/blob/HEAD/src/lib/actions.ts"
+    },
+    "api.open-meteo.com": {
+      "what": "the weather shown on the page",
+      "source": "path"
     }
   },
   "onyx": {
@@ -651,6 +671,10 @@
     "download.surrealdb.com": {
       "what": "a SurrealDB address. We could not read the connection; Open Notebook's own source does not mention the address, and its database, SurrealDB, runs next to it",
       "source": "host name"
+    },
+    "raw.githubusercontent.com": {
+      "what": "check for a newer version",
+      "source": "path"
     }
   },
   "manga-image-translator": {
@@ -731,6 +755,80 @@
     "t.airi.build": {
       "what": "usage analytics (PostHog, through the project's own address)",
       "source": "https://github.com/moeru-ai/airi/blob/HEAD/packages/stage-ui/src/libs/product-signals/posthog.ts"
+    }
+  },
+  "ragas": {
+    "t.explodinggradients.com": {
+      "what": "usage tracking, on by default",
+      "source": "https://github.com/explodinggradients/ragas/blob/HEAD/src/ragas/_analytics.py"
+    }
+  },
+  "mastra": {
+    "us.posthog.com": {
+      "what": "usage telemetry from its mastra dev command, on by default",
+      "source": "https://github.com/mastra-ai/mastra/blob/HEAD/packages/cli/src/analytics/index.ts"
+    },
+    "models.dev": {
+      "what": "a public catalogue of models",
+      "source": "path"
+    },
+    "api.netlify.com": {
+      "what": "Netlify's public list of AI providers",
+      "source": "path"
+    }
+  },
+  "portkey-ai-gateway": {
+    "www.googletagmanager.com": {
+      "what": "Google Tag Manager, an analytics loader, on the gateway's own console page",
+      "source": "https://github.com/Portkey-AI/gateway/blob/HEAD/src/public/index.html"
+    },
+    "registry.npmjs.org": {
+      "what": "npm's own update check",
+      "source": "path"
+    },
+    "cdnjs.cloudflare.com": {
+      "what": "a script for the console page, from a CDN",
+      "source": "path"
+    },
+    "unpkg.com": {
+      "what": "styles and icons for the console page, from a CDN",
+      "source": "path"
+    },
+    "cdn.jsdelivr.net": {
+      "what": "a script for the console page, from a CDN",
+      "source": "path"
+    },
+    "media.dev.to": {
+      "what": "a picture on the console page",
+      "source": "path"
+    },
+    "buttons.github.io": {
+      "what": "the GitHub button on the console page",
+      "source": "path"
+    }
+  },
+  "opencommit": {
+    "registry.npmjs.org": {
+      "what": "check for a newer version",
+      "source": "path"
+    }
+  },
+  "dspy": {
+    "raw.githubusercontent.com": {
+      "what": "LiteLLM's model price list",
+      "source": "path"
+    }
+  },
+  "lightrag": {
+    "openaipublic.blob.core.windows.net": {
+      "what": "download of OpenAI's tokenizer file",
+      "source": "path"
+    }
+  },
+  "new-api": {
+    "ccswitch.io": {
+      "what": "an icon shown on the page",
+      "source": "path"
     }
   }
 }

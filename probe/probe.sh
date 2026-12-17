@@ -17,7 +17,7 @@ SLUG="$1"
 HERE="$(cd "$(dirname "$0")" && pwd)"
 OUT="$PWD/runtime-out"; mkdir -p "$OUT"
 recipe() { node -e "const r=require('$HERE/../recipes.json').recipes.find(r=>r.slug===process.argv[1]);if(!r)process.exit(2);const v=r[process.argv[2]];process.stdout.write(v===undefined?'':typeof v==='string'?v:JSON.stringify(v))" "$SLUG" "$1"; }
-INSTALL="$(recipe install)"; RUN="$(recipe run)"; VERSION_CMD="$(recipe version)"; KEY_ENV="$(recipe key_env)"; KEY_SHAPE="$(recipe key_shape)"; EXTRA_ENV="$(recipe env)"; SCRIPT="$(recipe script)"; LIMIT="$(recipe timeout)"; LIMIT="${LIMIT:-150}"; DOCKER="$(recipe docker)"; BROWSER="$(recipe browser)"; PAGE="$(recipe page)"
+INSTALL="$(recipe install)"; RUN="$(recipe run)"; VERSION_CMD="$(recipe version)"; KEY_ENV="$(recipe key_env)"; KEY_SHAPE="$(recipe key_shape)"; EXTRA_ENV="$(recipe env)"; SCRIPT="$(recipe script)"; LIMIT="$(recipe timeout)"; LIMIT="${LIMIT:-150}"; DOCKER="$(recipe docker)"; BROWSER="$(recipe browser)"; PAGE="$(recipe page)"; PAGE_IN="$(recipe page_in)"
 # With PROBE_OFF_SWITCH=1 the run is repeated with the project's own setting for
 # turning usage data off (the recipe's off_switch), to see whether it does.
 OFF_ENV=""; OFF_BEFORE=""
@@ -74,7 +74,7 @@ if [ "$DOCKER" = "true" ]; then
   sudo iptables -I DOCKER-USER -i brprobe ! -o brprobe -j REJECT
   sudo iptables -I DOCKER-USER -i brprobe ! -o brprobe -j LOG --log-prefix "PROBE-REFUSED "
   sleep 2
-  docker run --rm --network probe-net -v "$CA:/probe-ca.crt:ro" curlimages/curl:latest -sS -o /dev/null -m 20 --cacert /probe-ca.crt https://example.com/ || { echo "interception self-test failed"; cat mitm.log; sudo iptables -t nat -L PREROUTING -nv; sudo iptables -L DOCKER-USER -nv; exit 1; }
+  docker run --rm --network probe-net -v "$CA:/probe-ca.crt:ro" curlimages/curl:latest -sS -o /dev/null -m 20 --retry 4 --retry-all-errors --retry-delay 3 --cacert /probe-ca.crt https://example.com/ || { echo "interception self-test failed"; cat mitm.log; sudo iptables -t nat -L PREROUTING -nv; sudo iptables -L DOCKER-USER -nv; exit 1; }
   grep -q '"host": "example.com"' "$PROBE_LOG" || { echo "self-test request was not seen by the proxy"; cat mitm.log; exit 1; }
   : > "$PROBE_LOG"
   sudo dmesg -C || true
@@ -110,7 +110,7 @@ set +e
 if [ "$DOCKER" = "true" ]; then
   (cd "$HOME/work" && env "$KEY_ENV=$KEY" "${OFF_ARGS[@]}" PROBE_NET=probe-net PROBE_CA="$CA" PROBE_BROWSER=byoaik-probe-browser timeout "$LIMIT" bash -c "$RUN") < /dev/null > run.log 2>&1
   # The app's own page, opened once in a browser without typing a key.
-  [ -z "$PAGE" ] || timeout 120 docker run --rm --network probe-net -e APP="${PAGE%/}" -e PROBE_KEY="$KEY" -v "$HERE/browser/page.mjs:/probe/steps.mjs:ro" byoaik-probe-browser node steps.mjs >> run.log 2>&1
+  [ -z "$PAGE" ] || timeout 120 docker run --rm --network "${PAGE_IN:-probe-net}" -e APP="${PAGE%/}" -e PROBE_KEY="$KEY" -v "$HERE/browser/page.mjs:/probe/steps.mjs:ro" byoaik-probe-browser node steps.mjs >> run.log 2>&1
 else
 sudo -u probe -H env -i HOME=/home/probe USER=probe LOGNAME=probe LANG=C.UTF-8 PATH="$PROBE_PATH" "${ENV_ARGS[@]}" bash -c "cd ~/work && ${OFF_BEFORE:+$OFF_BEFORE && }timeout $LIMIT $RUN" < /dev/null > run.log 2>&1
 fi
