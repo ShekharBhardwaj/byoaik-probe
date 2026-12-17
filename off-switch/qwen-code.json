@@ -9,8 +9,8 @@
     "says": "The project documents QWEN_USAGE_STATISTICS_ENABLED=false as the way to turn usage statistics off.",
     "source": "https://github.com/QwenLM/qwen-code/blob/HEAD/docs/users/support/tos-privacy.md"
   },
-  "ran_at": "2026-12-10",
-  "version": "0.29.9",
+  "ran_at": "2026-12-17",
+  "version": "0.30.3",
   "command": "qwen -p 'Say hi'",
   "key_env": "OPENAI_API_KEY",
   "expected_host": "api.openai.com",
@@ -36,7 +36,7 @@
   "other_hosts": [],
   "unread_hosts": [],
   "refused": [],
-  "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/48643649879",
+  "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/49948377379",
   "results": [
     {
       "host": "gb4w8c3ygj-default-sea.rum.aliyuncs.com",
@@ -64,6 +64,22 @@
       "ran_at": "2026-12-10",
       "version": "0.29.9",
       "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/48643649879",
+      "key_hosts": [
+        "api.openai.com"
+      ],
+      "other_hosts": [],
+      "unread_hosts": [],
+      "results": [
+        {
+          "host": "gb4w8c3ygj-default-sea.rum.aliyuncs.com",
+          "still_contacted": false
+        }
+      ]
+    },
+    {
+      "ran_at": "2026-12-17",
+      "version": "0.30.3",
+      "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/49948377379",
       "key_hosts": [
         "api.openai.com"
       ],

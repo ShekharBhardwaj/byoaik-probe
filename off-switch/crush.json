@@ -9,7 +9,7 @@
     "says": "The project documents CRUSH_DISABLE_METRICS=1 as the way to opt out of metrics.",
     "source": "https://github.com/charmbracelet/crush/blob/HEAD/docs/advanced/06-metrics.md"
   },
-  "ran_at": "2026-12-10",
+  "ran_at": "2026-12-17",
   "version": "crush version v1.0.0",
   "command": "crush run 'Say hi'",
   "key_env": "ANTHROPIC_API_KEY",
@@ -35,18 +35,6 @@
   ],
   "other_hosts": [
     {
-      "host": "catwalk.charm.land",
-      "requests": 1,
-      "paths": [
-        {
-          "path": "GET /v3/providers",
-          "with_key": false
-        }
-      ],
-      "what": "the list of providers and models",
-      "what_source": "https://github.com/charmbracelet/crush/blob/HEAD/README.md"
-    },
-    {
       "host": "hyper.charm.land",
       "requests": 1,
       "paths": [
@@ -56,6 +44,18 @@
         }
       ],
       "what": "Charm's own model service, its provider list",
+      "what_source": "https://github.com/charmbracelet/crush/blob/HEAD/README.md"
+    },
+    {
+      "host": "catwalk.charm.land",
+      "requests": 1,
+      "paths": [
+        {
+          "path": "GET /v3/providers",
+          "with_key": false
+        }
+      ],
+      "what": "the list of providers and models",
       "what_source": "https://github.com/charmbracelet/crush/blob/HEAD/README.md"
     },
     {
@@ -73,7 +73,7 @@
   ],
   "unread_hosts": [],
   "refused": [],
-  "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/48643649879",
+  "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/49948377379",
   "results": [
     {
       "host": "data.charm.land",
@@ -105,6 +105,26 @@
       "ran_at": "2026-12-10",
       "version": "crush version v1.0.0",
       "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/48643649879",
+      "key_hosts": [
+        "api.anthropic.com"
+      ],
+      "other_hosts": [
+        "api.github.com",
+        "catwalk.charm.land",
+        "hyper.charm.land"
+      ],
+      "unread_hosts": [],
+      "results": [
+        {
+          "host": "data.charm.land",
+          "still_contacted": false
+        }
+      ]
+    },
+    {
+      "ran_at": "2026-12-17",
+      "version": "crush version v1.0.0",
+      "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/49948377379",
       "key_hosts": [
         "api.anthropic.com"
       ],

@@ -10,7 +10,7 @@
     "says": "The source turns telemetry off when MLFLOW_DISABLE_TELEMETRY is true.",
     "source": "https://github.com/mlflow/mlflow/blob/HEAD/mlflow/telemetry/utils.py"
   },
-  "ran_at": "2026-12-16",
+  "ran_at": "2026-12-17",
   "version": "Version: 3.18.1",
   "command": "bash mlflow.sh",
   "key_env": "OPENAI_API_KEY",
@@ -37,7 +37,7 @@
   "other_hosts": [],
   "unread_hosts": [],
   "refused": [],
-  "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/49922316571",
+  "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/49948377379",
   "results": [
     {
       "host": "config.mlflow-telemetry.io",
@@ -53,6 +53,26 @@
       "ran_at": "2026-12-16",
       "version": "Version: 3.18.1",
       "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/49922316571",
+      "key_hosts": [
+        "api.openai.com"
+      ],
+      "other_hosts": [],
+      "unread_hosts": [],
+      "results": [
+        {
+          "host": "config.mlflow-telemetry.io",
+          "still_contacted": false
+        },
+        {
+          "host": "api.mlflow-telemetry.io",
+          "still_contacted": false
+        }
+      ]
+    },
+    {
+      "ran_at": "2026-12-17",
+      "version": "Version: 3.18.1",
+      "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/49948377379",
       "key_hosts": [
         "api.openai.com"
       ],
