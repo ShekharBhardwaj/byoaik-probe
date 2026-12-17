@@ -1,8 +1,9 @@
 {
   "slug": "fastgpt",
-  "ran_at": "2026-12-15",
+  "ran_at": "2026-12-17",
   "version": "image ghcr.io/labring/fastgpt (digest ad7691ae7890)",
   "command": "bash fastgpt.sh",
+  "page_opened": true,
   "key_env": "OPENAI_API_KEY",
   "expected_host": "api.openai.com",
   "exit_code": 0,
@@ -40,7 +41,7 @@
   ],
   "unread_hosts": [],
   "refused": [],
-  "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/49441762451",
+  "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/49943827331",
   "history": [
     {
       "ran_at": "2026-12-15",
@@ -82,6 +83,18 @@
       "ran_at": "2026-12-15",
       "version": "image ghcr.io/labring/fastgpt (digest ad7691ae7890)",
       "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/49441762451",
+      "key_hosts": [
+        "api.openai.com"
+      ],
+      "other_hosts": [
+        "version.rustfs.com"
+      ],
+      "unread_hosts": []
+    },
+    {
+      "ran_at": "2026-12-17",
+      "version": "image ghcr.io/labring/fastgpt (digest ad7691ae7890)",
+      "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/49943827331",
       "key_hosts": [
         "api.openai.com"
       ],
