@@ -95,6 +95,18 @@
       "what_source": "path"
     },
     {
+      "host": "buttons.github.io",
+      "requests": 1,
+      "paths": [
+        {
+          "path": "GET /buttons.js",
+          "with_key": false
+        }
+      ],
+      "what": "the GitHub button on the console page",
+      "what_source": "path"
+    },
+    {
       "host": "www.googletagmanager.com",
       "requests": 2,
       "paths": [
@@ -111,18 +123,6 @@
       "what_source": "https://github.com/Portkey-AI/gateway/blob/HEAD/src/public/index.html"
     },
     {
-      "host": "buttons.github.io",
-      "requests": 1,
-      "paths": [
-        {
-          "path": "GET /buttons.js",
-          "with_key": false
-        }
-      ],
-      "what": "the GitHub button on the console page",
-      "what_source": "path"
-    },
-    {
       "host": "api.github.com",
       "requests": 1,
       "paths": [
@@ -130,7 +130,9 @@
           "path": "GET /repos/portkey-ai/gateway",
           "with_key": false
         }
-      ]
+      ],
+      "what": "the star count shown on the console page",
+      "what_source": "path"
     },
     {
       "host": "cdn.cr-relay.com",
@@ -140,7 +142,9 @@
           "path": "GET /v1/site/7a2d4988-bd6f-4c86-b9bd-30c5e1cf2019/signals.js",
           "with_key": false
         }
-      ]
+      ],
+      "what": "a visitor-analytics script on the console page",
+      "what_source": "path"
     },
     {
       "host": "analytics.google.com",
@@ -150,7 +154,9 @@
           "path": "POST /g/collect",
           "with_key": false
         }
-      ]
+      ],
+      "what": "Google Analytics, on the gateway's own console page",
+      "what_source": "path"
     },
     {
       "host": "stats.g.doubleclick.net",
@@ -160,7 +166,9 @@
           "path": "POST /g/collect",
           "with_key": false
         }
-      ]
+      ],
+      "what": "Google's advertising domain, sent analytics by the console page",
+      "what_source": "path"
     },
     {
       "host": "api.cr-relay.com",
@@ -170,12 +178,14 @@
           "path": "POST /v1/site/7a2d4988-bd6f-4c86-b9bd-30c5e1cf2019/batch",
           "with_key": false
         }
-      ]
+      ],
+      "what": "visitor analytics sent by the console page",
+      "what_source": "path"
     }
   ],
   "unread_hosts": [],
   "refused": [],
-  "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/49946561054",
+  "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/49949348855",
   "history": [
     {
       "ran_at": "2026-12-14",
@@ -252,6 +262,29 @@
       "ran_at": "2026-12-17",
       "version": "  \"version\": \"1.15.2\",",
       "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/49946561054",
+      "key_hosts": [
+        "api.openai.com"
+      ],
+      "other_hosts": [
+        "analytics.google.com",
+        "api.cr-relay.com",
+        "api.github.com",
+        "buttons.github.io",
+        "cdn.cr-relay.com",
+        "cdn.jsdelivr.net",
+        "cdnjs.cloudflare.com",
+        "media.dev.to",
+        "registry.npmjs.org",
+        "stats.g.doubleclick.net",
+        "unpkg.com",
+        "www.googletagmanager.com"
+      ],
+      "unread_hosts": []
+    },
+    {
+      "ran_at": "2026-12-17",
+      "version": "  \"version\": \"1.15.2\",",
+      "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/49949348855",
       "key_hosts": [
         "api.openai.com"
       ],
