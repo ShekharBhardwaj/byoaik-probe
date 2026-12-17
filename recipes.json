@@ -199,7 +199,10 @@
           "telemetry.crewai.com"
         ],
         "says": "The source turns telemetry off when CREWAI_DISABLE_TELEMETRY is true.",
-        "source": "https://github.com/crewAIInc/crewAI/blob/HEAD/lib/crewai-core/src/crewai_core/telemetry.py"
+        "source": "https://github.com/crewAIInc/crewAI/blob/HEAD/lib/crewai-core/src/crewai_core/telemetry.py",
+        "ports": {
+          "telemetry.crewai.com": 4319
+        }
       }
     },
     {
@@ -1232,6 +1235,19 @@
       "unseen_reporting": {
         "says": "Not seen in our runs so far, but Kong's default settings have anonymous usage reports on, and its source sends them on an hourly timer. Setting anonymous_reports to off turns them off.",
         "source": "https://github.com/Kong/kong/blob/HEAD/kong.conf.default"
+      },
+      "off_switch": {
+        "env": {
+          "KONG_ANONYMOUS_REPORTS": "off"
+        },
+        "stops": [
+          "kong-hf.konghq.com"
+        ],
+        "ports": {
+          "kong-hf.konghq.com": 61833
+        },
+        "says": "Kong's default settings file lists anonymous_reports, which is on unless changed. Kong reads any setting from an environment variable named KONG_ plus its name.",
+        "source": "https://github.com/Kong/kong/blob/HEAD/kong.conf.default"
       }
     },
     {
@@ -1516,6 +1532,16 @@
       "page": "http://khoj:42110/",
       "unseen_reporting": {
         "says": "Not seen in our runs so far, but Khoj's documentation says it sends usage telemetry, and that KHOJ_TELEMETRY_DISABLE=True turns this off.",
+        "source": "https://github.com/khoj-ai/khoj/blob/HEAD/documentation/docs/miscellaneous/telemetry.md"
+      },
+      "off_switch": {
+        "env": {
+          "KHOJ_TELEMETRY_DISABLE": "True"
+        },
+        "stops": [
+          "khoj.beta.haletic.com"
+        ],
+        "says": "Khoj's documentation says to set KHOJ_TELEMETRY_DISABLE to True.",
         "source": "https://github.com/khoj-ai/khoj/blob/HEAD/documentation/docs/miscellaneous/telemetry.md"
       }
     },

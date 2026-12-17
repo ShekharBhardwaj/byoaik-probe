@@ -42,7 +42,10 @@ function fileOff(o) {
   const results = o.off_switch.stops.map((stop) => {
     const [host, prefix] = stop.split(" ");
     const hit = seen.find((h) => h.host === host && (!prefix || h.paths.some((p) => p.path.split(" ")[1].startsWith(prefix))));
-    return { host, ...(prefix ? { path: prefix } : {}), still_contacted: Boolean(hit) };
+    // A service on a port the probe blocks shows up as refused, not as a host.
+    const port = o.off_switch.ports?.[host];
+    const tried = port && o.refused.some((x) => x.to.endsWith(` ${port}`));
+    return { host, ...(prefix ? { path: prefix } : {}), still_contacted: Boolean(hit || tried) };
   });
   const file = path.join(OFF, `${o.slug}.json`);
   const prev = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, "utf8")) : null;

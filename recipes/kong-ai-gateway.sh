@@ -27,7 +27,7 @@ services:
 YAML
 chmod 644 "$D/kong.yml"
 docker run -d --name kong --network "$PROBE_NET" -p 127.0.0.1:8000:8000 \
-  -v "$D/kong.yml:/kong.yml:ro" -e KONG_DATABASE=off -e KONG_DECLARATIVE_CONFIG=/kong.yml \
+  -v "$D/kong.yml:/kong.yml:ro" -e KONG_DATABASE=off ${KONG_ANONYMOUS_REPORTS:+-e KONG_ANONYMOUS_REPORTS="$KONG_ANONYMOUS_REPORTS"} -e KONG_DECLARATIVE_CONFIG=/kong.yml \
   -v "$PROBE_CA:/probe-ca.crt:ro" -v "$PROBE_CA:/etc/ssl/certs/ca-certificates.crt:ro" -e SSL_CERT_FILE=/probe-ca.crt -e KONG_LUA_SSL_TRUSTED_CERTIFICATE=/probe-ca.crt \
   kong:latest > /dev/null
 B=http://127.0.0.1:8000

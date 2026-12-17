@@ -16,7 +16,7 @@ docker run -d --name khoj --network "$PROBE_NET" -p 127.0.0.1:42110:42110 -w /ap
   -e POSTGRES_DB=postgres -e POSTGRES_USER=postgres -e POSTGRES_PASSWORD=postgres -e POSTGRES_HOST=khoj-db -e POSTGRES_PORT=5432 \
   -e KHOJ_DJANGO_SECRET_KEY=probe-secret -e KHOJ_DEBUG=False \
   -e KHOJ_ADMIN_EMAIL=probe@example.com -e KHOJ_ADMIN_PASSWORD=probe-Password-1 \
-  -e OPENAI_API_KEY="$OPENAI_API_KEY" \
+  -e OPENAI_API_KEY="$OPENAI_API_KEY" ${KHOJ_TELEMETRY_DISABLE:+-e KHOJ_TELEMETRY_DISABLE="$KHOJ_TELEMETRY_DISABLE"} \
   -v "$PROBE_CA:/probe-ca.crt:ro" -e SSL_CERT_FILE=/probe-ca.crt -e REQUESTS_CA_BUNDLE=/probe-ca.crt -e CURL_CA_BUNDLE=/probe-ca.crt \
   ghcr.io/khoj-ai/khoj:latest --host=0.0.0.0 --port=42110 -vv --anonymous-mode --non-interactive > /dev/null
 B=http://localhost:42110
