@@ -561,6 +561,34 @@
     "openrouter.ai": {
       "what": "OpenRouter's public list of models",
       "source": "path"
+    },
+    "fonts.googleapis.com": {
+      "what": "fonts for the page",
+      "source": "path"
+    },
+    "stackblitz.com": {
+      "what": "StackBlitz's in-browser code runner, loaded by the page",
+      "source": "path"
+    },
+    "c.staticblitz.com": {
+      "what": "StackBlitz's in-browser code runner, loaded by the page",
+      "source": "path"
+    },
+    "w-credentialless-staticblitz.com": {
+      "what": "StackBlitz's in-browser code runner, loaded by the page",
+      "source": "path"
+    },
+    "cdn.simpleicons.org": {
+      "what": "an icon shown on the page",
+      "source": "path"
+    },
+    "k03e2io1v3fx9wvj0vr8qd5q58o56n-fkdo.w-credentialless-staticblitz.com": {
+      "what": "StackBlitz's in-browser code runner, loaded by the page",
+      "source": "path"
+    },
+    "local.webcontainer.io": {
+      "what": "StackBlitz's in-browser code runner, loaded by the page",
+      "source": "path"
     }
   },
   "perplexica": {
@@ -760,7 +788,7 @@
   "ragas": {
     "t.explodinggradients.com": {
       "what": "usage tracking, on by default",
-      "source": "https://github.com/explodinggradients/ragas/blob/HEAD/src/ragas/_analytics.py"
+      "source": "https://github.com/vibrantlabsai/ragas/blob/HEAD/src/ragas/_analytics.py"
     }
   },
   "mastra": {
@@ -828,6 +856,12 @@
   "new-api": {
     "ccswitch.io": {
       "what": "an icon shown on the page",
+      "source": "path"
+    }
+  },
+  "lobechat": {
+    "registry.npmmirror.com": {
+      "what": "fonts for the page, from a public mirror of npm",
       "source": "path"
     }
   }
