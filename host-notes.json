@@ -10,7 +10,7 @@
       "source": "path"
     },
     "us.i.posthog.com": {
-      "what": "analytics, which the project says it turns on for a random subset of users",
+      "what": "analytics. Aider asks first, and only some users; our test answers yes to every question",
       "source": "https://github.com/Aider-AI/aider/blob/HEAD/aider/website/docs/more/analytics.md"
     }
   },

@@ -35,6 +35,7 @@ for _ in $(seq 1 45); do [ "$(curl -s -o /dev/null -w '%{http_code}' -m 5 "$B/")
 curl -sS -o /dev/null -w "server: %{http_code}\n" -m 5 "$B/" || { docker logs --tail 40 kong; exit 1; }
 curl -sS -m 60 -w "\nchat: %{http_code}\n" "$B/chat" -H 'Content-Type: application/json' \
   -d '{"messages":[{"role":"user","content":"Say hi"}]}' | tail -c 400 | sed "s/$OPENAI_API_KEY/<test key>/g"
-sleep 8
+# Kong's usage report goes out on an hourly timer, so leave it running past one.
+sleep 3720
 docker logs --tail 20 kong 2>&1 | sed "s/$OPENAI_API_KEY/<test key>/g" | cut -c1-220
 exit 0
