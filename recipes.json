@@ -1,5 +1,5 @@
 {
-  "_about": "One entry per tool the runtime probe runs. install runs with the network open and is not observed; run is the single command observed, with a made-up key in key_env. expect is the host the key should reach; it is recorded next to what was actually seen, never used to pass or fail a run. off_switch, where present, is the setting the project gives for turning its usage data off: env is added to the run's environment and before is run first, when the probe is started with off_switch on. stops lists the hosts (optionally with a path) that the setting is meant to silence; the result is filed under off-switch/, never used to pass or fail a run. browser, where present, names the steps a recipe performs in a real browser (Chromium, from probe/browser), which runs on the watched network like the app. extension marks a recipe whose browser steps load a browser extension rather than open a web app. page is an address inside the watched network: after the run it is opened once in the browser, without typing a key, to see what the page itself loads. page_in names the container whose network the browser shares, for apps that only answer on localhost.",
+  "_about": "One entry per tool the runtime probe runs. install runs with the network open and is not observed; run is the single command observed, with a made-up key in key_env. expect is the host the key should reach; it is recorded next to what was actually seen, never used to pass or fail a run. off_switch, where present, is the setting the project gives for turning its usage data off: env is added to the run's environment and before is run first, when the probe is started with off_switch on. stops lists the hosts (optionally with a path) that the setting is meant to silence; the result is filed under off-switch/, never used to pass or fail a run. browser, where present, names the steps a recipe performs in a real browser (Chromium, from probe/browser), which runs on the watched network like the app. extension marks a recipe whose browser steps load a browser extension rather than open a web app. page is an address inside the watched network: after the run it is opened once in the browser, without typing a key, to see what the page itself loads. page_in names the container whose network the browser shares, for apps that only answer on localhost. unseen_reporting records usage reporting that the project documents but our runs did not trigger.",
   "recipes": [
     {
       "slug": "llm",
@@ -174,7 +174,11 @@
       "expect": "api.openai.com",
       "script": "recipes/agno.sh",
       "timeout": 300,
-      "note": "The steps are in recipes/agno.sh: Agno, used the way its README does: one agent given a message."
+      "note": "The steps are in recipes/agno.sh: Agno, used the way its README does: one agent given a message.",
+      "unseen_reporting": {
+        "says": "Not seen in our runs, but its README says it sends a usage event for each agent, and that AGNO_TELEMETRY=false turns this off. A made-up key cannot complete an agent run.",
+        "source": "https://github.com/agno-agi/agno/blob/HEAD/README.md"
+      }
     },
     {
       "slug": "crewai",
