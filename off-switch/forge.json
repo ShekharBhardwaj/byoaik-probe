@@ -9,7 +9,7 @@
     "says": "The project documents no switch that turns telemetry off. Its README describes FORGE_TRACKER=false as leaving identifying details out of telemetry events, so the contact is expected to remain.",
     "source": "https://github.com/tailcallhq/forgecode/blob/HEAD/README.md"
   },
-  "ran_at": "2026-12-17",
+  "ran_at": "2026-12-20",
   "version": "forge 2.13.21",
   "command": "mkdir -p ~/.forge && printf '[session]\\nprovider_id = \"anthropic\"\\nmodel_id = \"claude-sonnet-4-5\"\\n\\n[http]\\nroot_cert_paths = [\"/usr/local/share/ca-certificates/byoaik-probe.crt\"]\\n' > ~/.forge/.forge.toml && forge -p 'Say hi'",
   "key_env": "ANTHROPIC_API_KEY",
@@ -31,22 +31,6 @@
           "with_key": true
         }
       ]
-    },
-    {
-      "host": "api.forgecode.dev",
-      "requests": 1,
-      "key_in": [
-        "header authorization"
-      ],
-      "statuses": [],
-      "paths": [
-        {
-          "path": "GET /auth/user",
-          "with_key": true
-        }
-      ],
-      "what": "Forge's own service, asked for the signed-in user with the provider key as the bearer token",
-      "what_source": "https://github.com/antinomyhq/forge/blob/v2.13.21/crates/forge_api/src/forge_api.rs"
     }
   ],
   "other_hosts": [],
@@ -58,7 +42,7 @@
     }
   ],
   "refused": [],
-  "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/49948377379",
+  "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/50594850787",
   "results": [
     {
       "host": "us.i.posthog.com",
@@ -110,6 +94,24 @@
       "key_hosts": [
         "api.anthropic.com",
         "api.forgecode.dev"
+      ],
+      "other_hosts": [],
+      "unread_hosts": [
+        "us.i.posthog.com"
+      ],
+      "results": [
+        {
+          "host": "us.i.posthog.com",
+          "still_contacted": true
+        }
+      ]
+    },
+    {
+      "ran_at": "2026-12-20",
+      "version": "forge 2.13.21",
+      "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/50594850787",
+      "key_hosts": [
+        "api.anthropic.com"
       ],
       "other_hosts": [],
       "unread_hosts": [

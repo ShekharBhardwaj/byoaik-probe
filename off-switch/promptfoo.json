@@ -10,7 +10,7 @@
     "says": "The project documents PROMPTFOO_DISABLE_TELEMETRY=1 as the way to turn telemetry off.",
     "source": "https://github.com/promptfoo/promptfoo/blob/HEAD/site/docs/configuration/telemetry.md"
   },
-  "ran_at": "2026-12-17",
+  "ran_at": "2026-12-20",
   "version": "0.128.0",
   "command": "promptfoo eval --prompts 'Say hi' --providers openai:gpt-4o-mini --no-cache",
   "key_env": "OPENAI_API_KEY",
@@ -62,7 +62,7 @@
   ],
   "unread_hosts": [],
   "refused": [],
-  "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/49948377379",
+  "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/50594850787",
   "results": [
     {
       "host": "a.promptfoo.app",
@@ -124,6 +124,29 @@
       "ran_at": "2026-12-17",
       "version": "0.128.0",
       "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/49948377379",
+      "key_hosts": [
+        "api.openai.com"
+      ],
+      "other_hosts": [
+        "api.promptfoo.dev",
+        "r.promptfoo.app"
+      ],
+      "unread_hosts": [],
+      "results": [
+        {
+          "host": "a.promptfoo.app",
+          "still_contacted": false
+        },
+        {
+          "host": "r.promptfoo.app",
+          "still_contacted": true
+        }
+      ]
+    },
+    {
+      "ran_at": "2026-12-20",
+      "version": "0.128.0",
+      "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/50594850787",
       "key_hosts": [
         "api.openai.com"
       ],
