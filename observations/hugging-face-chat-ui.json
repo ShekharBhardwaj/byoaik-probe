@@ -1,7 +1,7 @@
 {
   "slug": "hugging-face-chat-ui",
-  "ran_at": "2026-12-17",
-  "version": "image ghcr.io/huggingface/chat-ui-db (digest b3d5bef9e199)",
+  "ran_at": "2026-12-20",
+  "version": "image ghcr.io/huggingface/chat-ui-db (digest 232e3b96bc79)",
   "command": "bash hugging-face-chat-ui.sh",
   "key_env": "OPENAI_API_KEY",
   "expected_host": "api.openai.com",
@@ -27,7 +27,7 @@
   "other_hosts": [],
   "unread_hosts": [],
   "refused": [],
-  "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/49959264944",
+  "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/50583974792",
   "history": [
     {
       "ran_at": "2026-12-14",
@@ -83,6 +83,16 @@
       "ran_at": "2026-12-17",
       "version": "image ghcr.io/huggingface/chat-ui-db (digest b3d5bef9e199)",
       "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/49959264944",
+      "key_hosts": [
+        "api.openai.com"
+      ],
+      "other_hosts": [],
+      "unread_hosts": []
+    },
+    {
+      "ran_at": "2026-12-20",
+      "version": "image ghcr.io/huggingface/chat-ui-db (digest 232e3b96bc79)",
+      "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/50583974792",
       "key_hosts": [
         "api.openai.com"
       ],

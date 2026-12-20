@@ -1,6 +1,6 @@
 {
   "slug": "aicommits",
-  "ran_at": "2026-12-17",
+  "ran_at": "2026-12-20",
   "version": "5.0.1",
   "command": "mkdir -p ~/repo && cd ~/repo && git init -q && git config user.email probe@example.invalid && git config user.name probe && echo hello > a.txt && git add a.txt && aicommits config set provider=openai OPENAI_API_KEY=\"$OPENAI_API_KEY\" > /dev/null && aicommits --yes",
   "key_env": "OPENAI_API_KEY",
@@ -27,7 +27,7 @@
   "other_hosts": [],
   "unread_hosts": [],
   "refused": [],
-  "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/49946561054",
+  "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/50583974792",
   "history": [
     {
       "ran_at": "2026-12-14",
@@ -53,6 +53,16 @@
       "ran_at": "2026-12-17",
       "version": "5.0.1",
       "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/49946561054",
+      "key_hosts": [
+        "api.openai.com"
+      ],
+      "other_hosts": [],
+      "unread_hosts": []
+    },
+    {
+      "ran_at": "2026-12-20",
+      "version": "5.0.1",
+      "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/50583974792",
       "key_hosts": [
         "api.openai.com"
       ],

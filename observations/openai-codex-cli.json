@@ -1,7 +1,7 @@
 {
   "slug": "openai-codex-cli",
-  "ran_at": "2026-12-17",
-  "version": "codex-cli 0.178.0",
+  "ran_at": "2026-12-20",
+  "version": "codex-cli 0.179.0",
   "command": "printenv OPENAI_API_KEY | codex login --with-api-key && codex exec --skip-git-repo-check 'Say hi'",
   "key_env": "OPENAI_API_KEY",
   "expected_host": "api.openai.com",
@@ -66,7 +66,7 @@
   ],
   "unread_hosts": [],
   "refused": [],
-  "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/49946561054",
+  "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/50583974792",
   "history": [
     {
       "ran_at": "2026-12-09",
@@ -109,6 +109,19 @@
       "ran_at": "2026-12-17",
       "version": "codex-cli 0.178.0",
       "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/49946561054",
+      "key_hosts": [
+        "api.openai.com",
+        "chatgpt.com"
+      ],
+      "other_hosts": [
+        "github.com"
+      ],
+      "unread_hosts": []
+    },
+    {
+      "ran_at": "2026-12-20",
+      "version": "codex-cli 0.179.0",
+      "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/50583974792",
       "key_hosts": [
         "api.openai.com",
         "chatgpt.com"

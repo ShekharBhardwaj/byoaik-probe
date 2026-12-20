@@ -1,7 +1,7 @@
 {
   "slug": "bifrost",
-  "ran_at": "2026-12-17",
-  "version": "image maximhq/bifrost (digest f258ac001ad6)",
+  "ran_at": "2026-12-20",
+  "version": "image maximhq/bifrost (digest 1d0a243bf1d1)",
   "command": "bash bifrost.sh",
   "page_opened": true,
   "key_env": "OPENAI_API_KEY",
@@ -35,11 +35,11 @@
       "requests": 3,
       "paths": [
         {
-          "path": "GET /datasheet/model-parameters",
+          "path": "GET /datasheet",
           "with_key": false
         },
         {
-          "path": "GET /datasheet",
+          "path": "GET /datasheet/model-parameters",
           "with_key": false
         },
         {
@@ -53,7 +53,7 @@
   ],
   "unread_hosts": [],
   "refused": [],
-  "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/49946561054",
+  "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/50583974792",
   "history": [
     {
       "ran_at": "2026-12-11",
@@ -107,6 +107,18 @@
       "ran_at": "2026-12-17",
       "version": "image maximhq/bifrost (digest f258ac001ad6)",
       "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/49946561054",
+      "key_hosts": [
+        "api.openai.com"
+      ],
+      "other_hosts": [
+        "getbifrost.ai"
+      ],
+      "unread_hosts": []
+    },
+    {
+      "ran_at": "2026-12-20",
+      "version": "image maximhq/bifrost (digest 1d0a243bf1d1)",
+      "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/50583974792",
       "key_hosts": [
         "api.openai.com"
       ],

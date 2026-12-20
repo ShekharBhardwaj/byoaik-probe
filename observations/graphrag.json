@@ -1,6 +1,6 @@
 {
   "slug": "graphrag",
-  "ran_at": "2026-12-17",
+  "ran_at": "2026-12-20",
   "version": "Version: 3.3.0",
   "command": "bash graphrag.sh",
   "key_env": "GRAPHRAG_API_KEY",
@@ -40,7 +40,7 @@
   ],
   "unread_hosts": [],
   "refused": [],
-  "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/49946561054",
+  "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/50583974792",
   "history": [
     {
       "ran_at": "2026-12-14",
@@ -70,6 +70,18 @@
       "ran_at": "2026-12-17",
       "version": "Version: 3.3.0",
       "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/49946561054",
+      "key_hosts": [
+        "api.openai.com"
+      ],
+      "other_hosts": [
+        "raw.githubusercontent.com"
+      ],
+      "unread_hosts": []
+    },
+    {
+      "ran_at": "2026-12-20",
+      "version": "Version: 3.3.0",
+      "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/50583974792",
       "key_hosts": [
         "api.openai.com"
       ],

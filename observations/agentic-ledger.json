@@ -1,6 +1,6 @@
 {
   "slug": "agentic-ledger",
-  "ran_at": "2026-12-17",
+  "ran_at": "2026-12-20",
   "version": "agentic-ledger 0.16.0",
   "command": "agenticledger start && sleep 6 && curl -sS -m 40 http://127.0.0.1:8000/v1/chat/completions -H \"Authorization: Bearer $OPENAI_API_KEY\" -H 'Content-Type: application/json' -d '{\"model\":\"gpt-4o-mini\",\"messages\":[{\"role\":\"user\",\"content\":\"Say hi\"}]}'; sleep 4; agenticledger stop",
   "key_env": "OPENAI_API_KEY",
@@ -27,7 +27,7 @@
   "other_hosts": [],
   "unread_hosts": [],
   "refused": [],
-  "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/49946561054",
+  "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/50583974792",
   "history": [
     {
       "ran_at": "2026-12-10",
@@ -53,6 +53,16 @@
       "ran_at": "2026-12-17",
       "version": "agentic-ledger 0.16.0",
       "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/49946561054",
+      "key_hosts": [
+        "api.openai.com"
+      ],
+      "other_hosts": [],
+      "unread_hosts": []
+    },
+    {
+      "ran_at": "2026-12-20",
+      "version": "agentic-ledger 0.16.0",
+      "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/50583974792",
       "key_hosts": [
         "api.openai.com"
       ],

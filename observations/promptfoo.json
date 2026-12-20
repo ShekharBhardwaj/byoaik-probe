@@ -1,6 +1,6 @@
 {
   "slug": "promptfoo",
-  "ran_at": "2026-12-17",
+  "ran_at": "2026-12-20",
   "version": "0.128.0",
   "command": "promptfoo eval --prompts 'Say hi' --providers openai:gpt-4o-mini --no-cache",
   "key_env": "OPENAI_API_KEY",
@@ -26,18 +26,6 @@
   ],
   "other_hosts": [
     {
-      "host": "a.promptfoo.app",
-      "requests": 3,
-      "paths": [
-        {
-          "path": "POST /batch/",
-          "with_key": false
-        }
-      ],
-      "what": "usage telemetry, on by default",
-      "what_source": "https://github.com/promptfoo/promptfoo/blob/HEAD/site/docs/configuration/telemetry.md"
-    },
-    {
       "host": "api.promptfoo.dev",
       "requests": 1,
       "paths": [
@@ -48,6 +36,18 @@
       ],
       "what": "check for a newer version",
       "what_source": "path"
+    },
+    {
+      "host": "a.promptfoo.app",
+      "requests": 3,
+      "paths": [
+        {
+          "path": "POST /batch/",
+          "with_key": false
+        }
+      ],
+      "what": "usage telemetry, on by default",
+      "what_source": "https://github.com/promptfoo/promptfoo/blob/HEAD/site/docs/configuration/telemetry.md"
     },
     {
       "host": "r.promptfoo.app",
@@ -64,7 +64,7 @@
   ],
   "unread_hosts": [],
   "refused": [],
-  "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/49946561054",
+  "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/50583974792",
   "history": [
     {
       "ran_at": "2026-12-09",
@@ -124,6 +124,20 @@
       "ran_at": "2026-12-17",
       "version": "0.128.0",
       "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/49946561054",
+      "key_hosts": [
+        "api.openai.com"
+      ],
+      "other_hosts": [
+        "a.promptfoo.app",
+        "api.promptfoo.dev",
+        "r.promptfoo.app"
+      ],
+      "unread_hosts": []
+    },
+    {
+      "ran_at": "2026-12-20",
+      "version": "0.128.0",
+      "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/50583974792",
       "key_hosts": [
         "api.openai.com"
       ],
