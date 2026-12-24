@@ -298,16 +298,24 @@
     }
   },
   "open-interpreter": {
-    "app.posthog.com": {
-      "what": "analytics",
+    "ab.chatgpt.com": {
+      "what": "usage metrics for OpenAI, whose Codex this program is built on",
+      "source": "https://github.com/openinterpreter/openinterpreter/blob/HEAD/codex-rs/otel/src/config.rs"
+    },
+    "chatgpt.com": {
+      "what": "OpenAI's own host, asked for its list of featured plugins",
       "source": "path"
     },
-    "openaipublic.blob.core.windows.net": {
-      "what": "download of OpenAI's tokenizer file",
+    "github.com": {
+      "what": "fetch of OpenAI's plugins repository",
       "source": "path"
     },
     "raw.githubusercontent.com": {
-      "what": "LiteLLM's model price list",
+      "what": "a file of announcements from OpenAI's Codex project",
+      "source": "path"
+    },
+    "api.github.com": {
+      "what": "check for a newer version of the program",
       "source": "path"
     }
   },
@@ -335,7 +343,11 @@
   },
   "continue": {
     "api.continue.dev": {
-      "what": "the tool's own service, asked for version information (GET /cn/info)",
+      "what": "Continue's own service, asked by the command-line tool for the latest version",
+      "source": "https://github.com/continuedev/continue/blob/HEAD/extensions/cli/src/version.ts"
+    },
+    "open-vsx.org": {
+      "what": "the extension store of the editor used in our test, not Continue",
       "source": "path"
     }
   },

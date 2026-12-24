@@ -65,6 +65,11 @@ sudo cp "$HOME/.mitmproxy/mitmproxy-ca-cert.pem" /usr/local/share/ca-certificate
 sudo update-ca-certificates > /dev/null
 CA=/etc/ssl/certs/ca-certificates.crt
 PUID="$(id -u probe)"
+# The name servers this machine uses, where they are not on the machine itself.
+# On some runners they are the platform's, and refusing those stopped every
+# lookup a container made. A lookup is not a connection to anyone, so it passes.
+NAME_SERVERS="$(awk '$1 == "nameserver" && $2 ~ /^[0-9.]+$/ && $2 !~ /^127\./ {print $2}' /etc/resolv.conf /run/systemd/resolve/resolv.conf 2>/dev/null | sort -u || true)"
+echo "name servers outside this machine: $(echo ${NAME_SERVERS:-none})"
 if [ "$DOCKER" = "true" ]; then
   # Containers on this network are watched the way the probe user is: ports 80
   # and 443 go into the proxy, and anything else leaving the network is refused
@@ -73,6 +78,7 @@ if [ "$DOCKER" = "true" ]; then
   sudo iptables -t nat -I PREROUTING -i brprobe -p tcp -m multiport --dports 80,443 -j REDIRECT --to-ports 8080
   sudo iptables -I DOCKER-USER -i brprobe ! -o brprobe -j REJECT
   sudo iptables -I DOCKER-USER -i brprobe ! -o brprobe -j LOG --log-prefix "PROBE-REFUSED "
+  for ns in $NAME_SERVERS; do for p in udp tcp; do sudo iptables -I DOCKER-USER -i brprobe -d "$ns" -p "$p" --dport 53 -j ACCEPT; done; done
   sleep 2
   docker run --rm --network probe-net -v "$CA:/probe-ca.crt:ro" curlimages/curl:latest -sS -o /dev/null -m 20 --retry 4 --retry-all-errors --retry-delay 3 --cacert /probe-ca.crt https://example.com/ || { echo "interception self-test failed"; cat mitm.log; sudo iptables -t nat -L PREROUTING -nv; sudo iptables -L DOCKER-USER -nv; exit 1; }
   grep -q '"host": "example.com"' "$PROBE_LOG" || { echo "self-test request was not seen by the proxy"; cat mitm.log; exit 1; }
@@ -85,6 +91,7 @@ sudo iptables -A OUTPUT -m owner --uid-owner "$PUID" -o lo -j ACCEPT
 # counted against the outside interface, so allow them by destination too.
 sudo iptables -A OUTPUT -m owner --uid-owner "$PUID" -d 127.0.0.0/8 -j ACCEPT
 sudo iptables -A OUTPUT -m owner --uid-owner "$PUID" -p tcp --dport 8080 -m addrtype --dst-type LOCAL -j ACCEPT
+for ns in $NAME_SERVERS; do for p in udp tcp; do sudo iptables -A OUTPUT -m owner --uid-owner "$PUID" -d "$ns" -p "$p" --dport 53 -j ACCEPT; done; done
 sudo iptables -A OUTPUT -m owner --uid-owner "$PUID" -j LOG --log-prefix "PROBE-REFUSED "
 sudo iptables -A OUTPUT -m owner --uid-owner "$PUID" -j REJECT
 sudo ip6tables -A OUTPUT -m owner --uid-owner "$PUID" ! -o lo -j REJECT || true

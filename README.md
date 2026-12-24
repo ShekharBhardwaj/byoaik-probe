@@ -8,7 +8,7 @@ This repository answers that by running the tool and watching. It is the runtime
 
 1. **A throwaway machine.** Each tool gets a fresh GitHub Actions runner, used once.
 2. **A normal install.** The tool is installed the way its README says, by an unprivileged user. The network is open and nothing is recorded yet.
-3. **Interception.** Every connection that user then makes to port 80 or 443 is redirected into [mitmproxy](https://mitmproxy.org), whatever proxy settings the tool honours. Anything else it tries (other ports, UDP, IPv6) is refused and logged. The probe checks that interception works before it runs the tool.
+3. **Interception.** Every connection that user then makes to port 80 or 443 is redirected into [mitmproxy](https://mitmproxy.org), whatever proxy settings the tool honours. Anything else it tries (other ports, UDP, IPv6) is refused and logged. Name lookups through the machine's own name server are the exception. The probe checks that interception works before it runs the tool.
 4. **A made-up key.** A random string shaped like a real provider key. It works nowhere.
 5. **One command.** Usually the tool's own one-shot mode, asked to "Say hi".
 6. **The record.** For every host contacted: its name, the endpoints called, and whether the key was in the URL, a header or the body. Header values and bodies are never stored.
