@@ -42,18 +42,6 @@
       "what_source": "path"
     },
     {
-      "host": "chatgpt.com",
-      "requests": 1,
-      "paths": [
-        {
-          "path": "GET /backend-api/plugins/featured",
-          "with_key": false
-        }
-      ],
-      "what": "OpenAI's own host, asked for its list of featured plugins",
-      "what_source": "path"
-    },
-    {
       "host": "github.com",
       "requests": 4,
       "paths": [
@@ -67,6 +55,18 @@
         }
       ],
       "what": "fetch of OpenAI's plugins repository",
+      "what_source": "path"
+    },
+    {
+      "host": "chatgpt.com",
+      "requests": 1,
+      "paths": [
+        {
+          "path": "GET /backend-api/plugins/featured",
+          "with_key": false
+        }
+      ],
+      "what": "OpenAI's own host, asked for its list of featured plugins",
       "what_source": "path"
     },
     {
@@ -96,12 +96,28 @@
   ],
   "unread_hosts": [],
   "refused": [],
-  "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/51487170375",
+  "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/51487185834",
   "history": [
     {
       "ran_at": "2026-12-24",
       "version": "interpreter 0.0.71",
       "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/51487170375",
+      "key_hosts": [
+        "api.openai.com"
+      ],
+      "other_hosts": [
+        "ab.chatgpt.com",
+        "api.github.com",
+        "chatgpt.com",
+        "github.com",
+        "raw.githubusercontent.com"
+      ],
+      "unread_hosts": []
+    },
+    {
+      "ran_at": "2026-12-24",
+      "version": "interpreter 0.0.71",
+      "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/51487185834",
       "key_hosts": [
         "api.openai.com"
       ],
