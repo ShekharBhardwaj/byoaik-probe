@@ -52,7 +52,7 @@ A run in which the key was never seen going anywhere is not recorded at all. It 
 | [cline](observations/cline.json) | `api.anthropic.com` | `data.cline.bot` (2 of 3 runs), `otel.cline.bot`, `registry.npmjs.org` | 3 |
 | [codewhale](observations/codewhale.json) | `api.anthropic.com` | `telemetry.codewhale.net` | 3 |
 | [cognee](observations/cognee.json) | `api.openai.com` | `openaipublic.blob.core.windows.net`, `raw.githubusercontent.com` | 2 |
-| [continue](observations/continue.json) | `api.openai.com` | `api.continue.dev` | 2 |
+| [continue](observations/continue.json) | `api.openai.com` | `api.continue.dev`, `open-vsx.org` | 2 |
 | [crawl4ai](observations/crawl4ai.json) | `api.openai.com` | `clients2.google.com`, `example.com`, `raw.githubusercontent.com`; unread: `www.google.com` | 2 |
 | [crewai](observations/crewai.json) | `api.openai.com` | none | 3 |
 | [crush](observations/crush.json) | `api.anthropic.com` | `api.github.com`, `catwalk.charm.land`, `data.charm.land`, `hyper.charm.land` | 4 |
@@ -113,7 +113,7 @@ A run in which the key was never seen going anywhere is not recorded at all. It 
 | [nextchat](observations/nextchat.json) (in a browser) | `api.openai.com` | `api.github.com`, `fastly.jsdelivr.net`, `fonts.googleapis.com`, `fonts.gstatic.com`, `www.google-analytics.com`, `www.googletagmanager.com` | 2 |
 | [onyx](observations/onyx.json) | `api.openai.com` | `telemetry.onyx.app`, `disposable.github.io`, `raw.githubusercontent.com` | 2 |
 | [open-generative-ai](observations/open-generative-ai.json) (in a browser) | `api.muapi.ai` | `cdn.muapi.ai`, `d3adwkbyhxyrtq.cloudfront.net`, `registry.npmjs.org` | 2 |
-| [open-interpreter](observations/open-interpreter.json) | `api.openai.com` | `app.posthog.com`, `openaipublic.blob.core.windows.net`, `raw.githubusercontent.com` | 2 |
+| [open-interpreter](observations/open-interpreter.json) | `api.openai.com` | `ab.chatgpt.com`, `api.github.com`, `chatgpt.com`, `github.com`, `raw.githubusercontent.com` | 2 |
 | [open-webui](observations/open-webui.json) | `api.openai.com` | `cas-server.xethub.hf.co`, `huggingface.co`, `us.aws.cdn.hf.co` | 2 |
 | [openai-agents-sdk](observations/openai-agents-sdk.json) | `api.openai.com` | none | 3 |
 | [openai-codex-cli](observations/openai-codex-cli.json) | `api.openai.com`, `chatgpt.com` | `github.com` | 3 |
@@ -165,6 +165,7 @@ Some of these tools send usage data by default and name a setting that turns it 
 | [kilo-code](off-switch/kilo-code.json) | `KILO_TELEMETRY_LEVEL=off` | `us.i.posthog.com` not contacted | 2 |
 | [letta](off-switch/letta.json) | `LETTA_CODE_TELEM=0` | `api.letta.com` not contacted | 2 |
 | [mem0](off-switch/mem0.json) | `MEM0_TELEMETRY=false` | `us.i.posthog.com` not contacted | 2 |
+| [open-interpreter](off-switch/open-interpreter.json) | `enabled = false under [analytics] in ~/.openinterpreter/config.toml` | `ab.chatgpt.com` not contacted | 1 |
 | [promptfoo](off-switch/promptfoo.json) | `PROMPTFOO_DISABLE_TELEMETRY=1` | `a.promptfoo.app` not contacted; `r.promptfoo.app` **still contacted** | 2 |
 | [qwen-code](off-switch/qwen-code.json) | `QWEN_USAGE_STATISTICS_ENABLED=false` | `gb4w8c3ygj-default-sea.rum.aliyuncs.com` not contacted | 2 |
 
