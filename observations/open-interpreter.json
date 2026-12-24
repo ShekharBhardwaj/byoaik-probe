@@ -1,0 +1,118 @@
+{
+  "slug": "open-interpreter",
+  "ran_at": "2026-12-24",
+  "version": "interpreter 0.0.71",
+  "command": "bash open-interpreter.sh",
+  "key_env": "OPENAI_API_KEY",
+  "expected_host": "api.openai.com",
+  "exit_code": 0,
+  "key_hosts": [
+    {
+      "host": "api.openai.com",
+      "requests": 26,
+      "key_in": [
+        "header authorization"
+      ],
+      "statuses": [
+        401
+      ],
+      "paths": [
+        {
+          "path": "GET /v1/responses",
+          "with_key": true
+        },
+        {
+          "path": "POST /v1/responses",
+          "with_key": true
+        }
+      ]
+    }
+  ],
+  "other_hosts": [
+    {
+      "host": "raw.githubusercontent.com",
+      "requests": 1,
+      "paths": [
+        {
+          "path": "GET /openai/codex/main/announcement_tip.toml",
+          "with_key": false
+        }
+      ],
+      "what": "a file of announcements from OpenAI's Codex project",
+      "what_source": "path"
+    },
+    {
+      "host": "chatgpt.com",
+      "requests": 1,
+      "paths": [
+        {
+          "path": "GET /backend-api/plugins/featured",
+          "with_key": false
+        }
+      ],
+      "what": "OpenAI's own host, asked for its list of featured plugins",
+      "what_source": "path"
+    },
+    {
+      "host": "github.com",
+      "requests": 4,
+      "paths": [
+        {
+          "path": "GET /openai/plugins.git/info/refs",
+          "with_key": false
+        },
+        {
+          "path": "POST /openai/plugins.git/git-upload-pack",
+          "with_key": false
+        }
+      ],
+      "what": "fetch of OpenAI's plugins repository",
+      "what_source": "path"
+    },
+    {
+      "host": "api.github.com",
+      "requests": 1,
+      "paths": [
+        {
+          "path": "GET /repos/openinterpreter/openinterpreter/releases/latest",
+          "with_key": false
+        }
+      ],
+      "what": "check for a newer version of the program",
+      "what_source": "path"
+    },
+    {
+      "host": "ab.chatgpt.com",
+      "requests": 2,
+      "paths": [
+        {
+          "path": "POST /otlp/v1/metrics",
+          "with_key": false
+        }
+      ],
+      "what": "usage metrics for OpenAI, whose Codex this program is built on",
+      "what_source": "https://github.com/openinterpreter/openinterpreter/blob/HEAD/codex-rs/otel/src/config.rs"
+    }
+  ],
+  "unread_hosts": [],
+  "refused": [],
+  "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/51487170375",
+  "history": [
+    {
+      "ran_at": "2026-12-24",
+      "version": "interpreter 0.0.71",
+      "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/51487170375",
+      "key_hosts": [
+        "api.openai.com"
+      ],
+      "other_hosts": [
+        "ab.chatgpt.com",
+        "api.github.com",
+        "chatgpt.com",
+        "github.com",
+        "raw.githubusercontent.com"
+      ],
+      "unread_hosts": []
+    }
+  ]
+}
