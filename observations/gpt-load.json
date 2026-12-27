@@ -1,7 +1,7 @@
 {
   "slug": "gpt-load",
-  "ran_at": "2026-12-20",
-  "version": "image ghcr.io/tbphp/gpt-load (digest d37f5e1f7cea)",
+  "ran_at": "2026-12-27",
+  "version": "image ghcr.io/tbphp/gpt-load (digest 0816b7998e31)",
   "command": "bash gpt-load.sh",
   "page_opened": true,
   "key_env": "OPENAI_API_KEY",
@@ -53,7 +53,7 @@
   ],
   "unread_hosts": [],
   "refused": [],
-  "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/50583974792",
+  "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/52060412517",
   "history": [
     {
       "ran_at": "2026-12-14",
@@ -111,6 +111,19 @@
       "ran_at": "2026-12-20",
       "version": "image ghcr.io/tbphp/gpt-load (digest d37f5e1f7cea)",
       "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/50583974792",
+      "key_hosts": [
+        "api.openai.com"
+      ],
+      "other_hosts": [
+        "models.dev",
+        "raw.githubusercontent.com"
+      ],
+      "unread_hosts": []
+    },
+    {
+      "ran_at": "2026-12-27",
+      "version": "image ghcr.io/tbphp/gpt-load (digest 0816b7998e31)",
+      "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/52060412517",
       "key_hosts": [
         "api.openai.com"
       ],

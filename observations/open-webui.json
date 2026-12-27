@@ -1,6 +1,6 @@
 {
   "slug": "open-webui",
-  "ran_at": "2026-12-20",
+  "ran_at": "2026-12-27",
   "version": "open-webui v0.14.3",
   "command": "bash open-webui.sh",
   "key_env": "OPENAI_API_KEY",
@@ -50,7 +50,7 @@
           "with_key": false
         },
         {
-          "path": "HEAD /sentence-transformers/all-MiniLM-L6-v2/resolve/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/modules.json",
+          "path": "HEAD /sentence-transformers/all-MiniLM-L6-v2/resolve/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/README.md",
           "with_key": false
         },
         {
@@ -62,7 +62,7 @@
           "with_key": false
         },
         {
-          "path": "HEAD /sentence-transformers/all-MiniLM-L6-v2/resolve/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/README.md",
+          "path": "HEAD /api/resolve-cache/models/sentence-transformers/all-MiniLM-L6-v2/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/1_Pooling%2Fconfig.json",
           "with_key": false
         },
         {
@@ -70,7 +70,7 @@
           "with_key": false
         },
         {
-          "path": "HEAD /api/resolve-cache/models/sentence-transformers/all-MiniLM-L6-v2/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/1_Pooling%2Fconfig.json",
+          "path": "HEAD /sentence-transformers/all-MiniLM-L6-v2/resolve/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/modules.json",
           "with_key": false
         },
         {
@@ -94,10 +94,6 @@
           "with_key": false
         },
         {
-          "path": "GET /v2/reconstructions/82b70afedf6cc476b395f810066653b2010605cbee3212a371ab0cd754e389aa",
-          "with_key": false
-        },
-        {
           "path": "GET /v2/reconstructions/512c239c65ad424aecb6defcf3c2625d2b9d90a1897cf6279d91fbb3225df0fa",
           "with_key": false
         },
@@ -106,19 +102,19 @@
           "with_key": false
         },
         {
-          "path": "GET /v2/reconstructions/35b363afb9df4b2003fa3154c65b08833ba4632fc938a11d5f0dcadd966dfe4a",
-          "with_key": false
-        },
-        {
           "path": "GET /v2/reconstructions/97c0cbab0dbbb7921fe6ea37b56d165265205edd81ae3cf7a85155649efc7cb8",
           "with_key": false
         },
         {
-          "path": "POST /v1/telemetry",
+          "path": "GET /v2/reconstructions/82b70afedf6cc476b395f810066653b2010605cbee3212a371ab0cd754e389aa",
           "with_key": false
         },
         {
-          "path": "GET /v2/reconstructions/a7e4db70dd8ee1937cd9cce4014cc71260971a0ac88d43590de99de465389ee2",
+          "path": "GET /v2/reconstructions/35b363afb9df4b2003fa3154c65b08833ba4632fc938a11d5f0dcadd966dfe4a",
+          "with_key": false
+        },
+        {
+          "path": "POST /v1/telemetry",
           "with_key": false
         },
         {
@@ -127,6 +123,10 @@
         },
         {
           "path": "GET /v2/reconstructions/938fa026d38b01b5048a0ee1597e3a5f76838e08814688064b98d4fd08080d69",
+          "with_key": false
+        },
+        {
+          "path": "GET /v2/reconstructions/a7e4db70dd8ee1937cd9cce4014cc71260971a0ac88d43590de99de465389ee2",
           "with_key": false
         },
         {
@@ -142,7 +142,7 @@
       "requests": 133,
       "paths": [
         {
-          "path": "GET /xorbs/default/64ef330672bd899d60e99c7b8878d32d7a52fc4ef6571e2dc5494a9762149c10",
+          "path": "GET /xorbs/default/afe05de724a5b51561761881be5d36d0f36755d5f1c1ca7c189f1cd7e40c21bc",
           "with_key": false
         },
         {
@@ -150,15 +150,7 @@
           "with_key": false
         },
         {
-          "path": "GET /xorbs/default/530918fe795d35d519d21950ce5aa49a8ec50210724b96419296ad5c3cabcbb0",
-          "with_key": false
-        },
-        {
-          "path": "GET /xorbs/default/62961df7317f50975e66f02f2ef07605791b9645a647b67efe28c09352db3a2c",
-          "with_key": false
-        },
-        {
-          "path": "GET /xorbs/default/afe05de724a5b51561761881be5d36d0f36755d5f1c1ca7c189f1cd7e40c21bc",
+          "path": "GET /xorbs/default/948902cb2f59acc97aa1e08e4f62c03c260b6a550b030d362c54e29b2d21febf",
           "with_key": false
         },
         {
@@ -166,7 +158,7 @@
           "with_key": false
         },
         {
-          "path": "GET /xorbs/default/db9dbf8c1e7083a917d6e9c87085602bd007979a849f483a5641c896689ae107",
+          "path": "GET /xorbs/default/62961df7317f50975e66f02f2ef07605791b9645a647b67efe28c09352db3a2c",
           "with_key": false
         },
         {
@@ -182,7 +174,15 @@
           "with_key": false
         },
         {
-          "path": "GET /xorbs/default/948902cb2f59acc97aa1e08e4f62c03c260b6a550b030d362c54e29b2d21febf",
+          "path": "GET /xorbs/default/64ef330672bd899d60e99c7b8878d32d7a52fc4ef6571e2dc5494a9762149c10",
+          "with_key": false
+        },
+        {
+          "path": "GET /xorbs/default/db9dbf8c1e7083a917d6e9c87085602bd007979a849f483a5641c896689ae107",
+          "with_key": false
+        },
+        {
+          "path": "GET /xorbs/default/530918fe795d35d519d21950ce5aa49a8ec50210724b96419296ad5c3cabcbb0",
           "with_key": false
         },
         {
@@ -196,7 +196,7 @@
   ],
   "unread_hosts": [],
   "refused": [],
-  "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/50583974792",
+  "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/52060412517",
   "history": [
     {
       "ran_at": "2026-12-10",
@@ -244,6 +244,20 @@
       "ran_at": "2026-12-20",
       "version": "open-webui v0.14.3",
       "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/50583974792",
+      "key_hosts": [
+        "api.openai.com"
+      ],
+      "other_hosts": [
+        "cas-server.xethub.hf.co",
+        "huggingface.co",
+        "us.aws.cdn.hf.co"
+      ],
+      "unread_hosts": []
+    },
+    {
+      "ran_at": "2026-12-27",
+      "version": "open-webui v0.14.3",
+      "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/52060412517",
       "key_hosts": [
         "api.openai.com"
       ],

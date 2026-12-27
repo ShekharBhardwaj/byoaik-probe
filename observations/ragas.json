@@ -1,6 +1,6 @@
 {
   "slug": "ragas",
-  "ran_at": "2026-12-20",
+  "ran_at": "2026-12-27",
   "version": "Version: 0.4.4",
   "command": "bash ragas.sh",
   "key_env": "OPENAI_API_KEY",
@@ -40,7 +40,7 @@
   ],
   "unread_hosts": [],
   "refused": [],
-  "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/50583974792",
+  "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/52060412517",
   "history": [
     {
       "ran_at": "2026-12-14",
@@ -102,6 +102,18 @@
       "ran_at": "2026-12-20",
       "version": "Version: 0.4.4",
       "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/50583974792",
+      "key_hosts": [
+        "api.openai.com"
+      ],
+      "other_hosts": [
+        "t.explodinggradients.com"
+      ],
+      "unread_hosts": []
+    },
+    {
+      "ran_at": "2026-12-27",
+      "version": "Version: 0.4.4",
+      "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/52060412517",
       "key_hosts": [
         "api.openai.com"
       ],

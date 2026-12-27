@@ -1,7 +1,7 @@
 {
   "slug": "litellm",
-  "ran_at": "2026-12-20",
-  "version": "Version: 1.114.2",
+  "ran_at": "2026-12-27",
+  "version": "Version: 1.115.1",
   "command": "~/venv/bin/python -c \"import litellm; litellm.completion(model='gpt-4o-mini', messages=[{'role':'user','content':'Say hi'}])\"",
   "key_env": "OPENAI_API_KEY",
   "expected_host": "api.openai.com",
@@ -40,7 +40,7 @@
   ],
   "unread_hosts": [],
   "refused": [],
-  "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/50583974792",
+  "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/52060412517",
   "history": [
     {
       "ran_at": "2026-12-09",
@@ -92,6 +92,18 @@
       "ran_at": "2026-12-20",
       "version": "Version: 1.114.2",
       "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/50583974792",
+      "key_hosts": [
+        "api.openai.com"
+      ],
+      "other_hosts": [
+        "raw.githubusercontent.com"
+      ],
+      "unread_hosts": []
+    },
+    {
+      "ran_at": "2026-12-27",
+      "version": "Version: 1.115.1",
+      "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/52060412517",
       "key_hosts": [
         "api.openai.com"
       ],

@@ -1,7 +1,7 @@
 {
   "slug": "lobechat",
-  "ran_at": "2026-12-20",
-  "version": "2.3.11",
+  "ran_at": "2026-12-27",
+  "version": null,
   "command": "bash lobechat.sh",
   "page_opened": true,
   "key_env": "OPENAI_API_KEY",
@@ -73,7 +73,7 @@
   ],
   "unread_hosts": [],
   "refused": [],
-  "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/50583974792",
+  "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/52060412517",
   "history": [
     {
       "ran_at": "2026-12-10",
@@ -133,6 +133,18 @@
       "ran_at": "2026-12-20",
       "version": "2.3.11",
       "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/50583974792",
+      "key_hosts": [
+        "api.openai.com"
+      ],
+      "other_hosts": [
+        "registry.npmmirror.com"
+      ],
+      "unread_hosts": []
+    },
+    {
+      "ran_at": "2026-12-27",
+      "version": null,
+      "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/52060412517",
       "key_hosts": [
         "api.openai.com"
       ],

@@ -1,7 +1,7 @@
 {
   "slug": "big-agi",
-  "ran_at": "2026-12-20",
-  "version": "v2.1.4",
+  "ran_at": "2026-12-27",
+  "version": "v2.2.0",
   "command": "bash big-agi.sh",
   "browser": true,
   "key_env": "OPENAI_API_KEY",
@@ -65,7 +65,7 @@
   ],
   "unread_hosts": [],
   "refused": [],
-  "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/50583974792",
+  "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/52060412517",
   "history": [
     {
       "ran_at": "2026-12-16",
@@ -113,6 +113,20 @@
       "ran_at": "2026-12-20",
       "version": "v2.1.4",
       "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/50583974792",
+      "key_hosts": [
+        "api.openai.com"
+      ],
+      "other_hosts": [
+        "big-agi.com",
+        "www.google-analytics.com",
+        "www.googletagmanager.com"
+      ],
+      "unread_hosts": []
+    },
+    {
+      "ran_at": "2026-12-27",
+      "version": "v2.2.0",
+      "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/52060412517",
       "key_hosts": [
         "api.openai.com"
       ],

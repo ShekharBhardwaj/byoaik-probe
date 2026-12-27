@@ -1,6 +1,6 @@
 {
   "slug": "continue",
-  "ran_at": "2026-12-24",
+  "ran_at": "2026-12-27",
   "version": "2.0.0",
   "command": "bash continue.sh",
   "browser": true,
@@ -57,7 +57,7 @@
   ],
   "unread_hosts": [],
   "refused": [],
-  "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/51487185834",
+  "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/52060412517",
   "history": [
     {
       "ran_at": "2026-12-24",
@@ -76,6 +76,19 @@
       "ran_at": "2026-12-24",
       "version": "2.0.0",
       "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/51487185834",
+      "key_hosts": [
+        "api.openai.com"
+      ],
+      "other_hosts": [
+        "api.continue.dev",
+        "open-vsx.org"
+      ],
+      "unread_hosts": []
+    },
+    {
+      "ran_at": "2026-12-27",
+      "version": "2.0.0",
+      "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/52060412517",
       "key_hosts": [
         "api.openai.com"
       ],

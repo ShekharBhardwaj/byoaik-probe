@@ -1,7 +1,7 @@
 {
   "slug": "crush",
-  "ran_at": "2026-12-20",
-  "version": "crush version v1.1.0",
+  "ran_at": "2026-12-27",
+  "version": "crush version v1.2.1",
   "command": "crush run 'Say hi'",
   "key_env": "ANTHROPIC_API_KEY",
   "expected_host": "api.anthropic.com",
@@ -76,7 +76,7 @@
   ],
   "unread_hosts": [],
   "refused": [],
-  "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/50583974792",
+  "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/52060412517",
   "history": [
     {
       "ran_at": "2026-12-09",
@@ -155,6 +155,21 @@
       "ran_at": "2026-12-20",
       "version": "crush version v1.1.0",
       "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/50583974792",
+      "key_hosts": [
+        "api.anthropic.com"
+      ],
+      "other_hosts": [
+        "api.github.com",
+        "catwalk.charm.land",
+        "data.charm.land",
+        "hyper.charm.land"
+      ],
+      "unread_hosts": []
+    },
+    {
+      "ran_at": "2026-12-27",
+      "version": "crush version v1.2.1",
+      "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/52060412517",
       "key_hosts": [
         "api.anthropic.com"
       ],

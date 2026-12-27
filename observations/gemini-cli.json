@@ -1,6 +1,6 @@
 {
   "slug": "gemini-cli",
-  "ran_at": "2026-12-20",
+  "ran_at": "2026-12-27",
   "version": "0.74.1",
   "command": "gemini -p 'Say hi'",
   "key_env": "GEMINI_API_KEY",
@@ -44,7 +44,7 @@
   ],
   "unread_hosts": [],
   "refused": [],
-  "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/50583974792",
+  "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/52060412517",
   "history": [
     {
       "ran_at": "2026-12-09",
@@ -108,6 +108,18 @@
       "ran_at": "2026-12-20",
       "version": "0.74.1",
       "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/50583974792",
+      "key_hosts": [
+        "generativelanguage.googleapis.com"
+      ],
+      "other_hosts": [
+        "play.googleapis.com"
+      ],
+      "unread_hosts": []
+    },
+    {
+      "ran_at": "2026-12-27",
+      "version": "0.74.1",
+      "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/52060412517",
       "key_hosts": [
         "generativelanguage.googleapis.com"
       ],
