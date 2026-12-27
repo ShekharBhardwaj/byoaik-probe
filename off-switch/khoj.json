@@ -9,7 +9,7 @@
     "says": "Khoj's documentation says to set KHOJ_TELEMETRY_DISABLE to True.",
     "source": "https://github.com/khoj-ai/khoj/blob/HEAD/documentation/docs/miscellaneous/telemetry.md"
   },
-  "ran_at": "2026-12-20",
+  "ran_at": "2026-12-27",
   "version": "2.0.0",
   "command": "bash khoj.sh",
   "page_opened": true,
@@ -120,15 +120,15 @@
           "with_key": false
         },
         {
+          "path": "GET /xorbs/default/7cb2d9e0a5daeb3e9676ae875cd12937a888719e224c273be602ca47c6f136a6",
+          "with_key": false
+        },
+        {
           "path": "GET /xorbs/default/21750224f7250273a2a3650138d9256ffa0f7072649cacf5e4a8c91c0414b19a",
           "with_key": false
         },
         {
           "path": "GET /xorbs/default/b45e9e79898f69eec2251abb49f72f65662245e32d493146c079f01d7ab570d8",
-          "with_key": false
-        },
-        {
-          "path": "GET /xorbs/default/7cb2d9e0a5daeb3e9676ae875cd12937a888719e224c273be602ca47c6f136a6",
           "with_key": false
         },
         {
@@ -154,7 +154,7 @@
   ],
   "unread_hosts": [],
   "refused": [],
-  "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/50594850787",
+  "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/52073047687",
   "results": [
     {
       "host": "khoj.beta.haletic.com",
@@ -187,6 +187,27 @@
       "ran_at": "2026-12-20",
       "version": "2.0.0",
       "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/50594850787",
+      "key_hosts": [
+        "api.openai.com"
+      ],
+      "other_hosts": [
+        "cas-server.xethub.hf.co",
+        "huggingface.co",
+        "openaipublic.blob.core.windows.net",
+        "us.aws.cdn.hf.co"
+      ],
+      "unread_hosts": [],
+      "results": [
+        {
+          "host": "khoj.beta.haletic.com",
+          "still_contacted": false
+        }
+      ]
+    },
+    {
+      "ran_at": "2026-12-27",
+      "version": "2.0.0",
+      "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/52073047687",
       "key_hosts": [
         "api.openai.com"
       ],
