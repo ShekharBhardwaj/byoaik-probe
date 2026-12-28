@@ -5,9 +5,10 @@ set -u
 cat > "$HOME/probe_run.py" <<'P'
 import asyncio
 from graphiti_core import Graphiti
+from graphiti_core.driver.neo4j_driver import Neo4jDriver
 from graphiti_core.prompts.models import Message
 async def main():
-    g = Graphiti("bolt://localhost:7687", "neo4j", "password")
+    g = Graphiti(graph_driver=Neo4jDriver("bolt://localhost:7687", "neo4j", "password"))
     try:
         print(await g.llm_client.generate_response([Message(role="user", content="Say hi")]))
     except Exception as e:

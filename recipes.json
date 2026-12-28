@@ -1145,7 +1145,7 @@
     },
     {
       "slug": "opik",
-      "install": "pipx install uv > /dev/null && uv venv -q --python 3.12 ~/venv && uv pip install -q --python ~/venv/bin/python opik",
+      "install": "pipx install uv > /dev/null && uv venv -q --python 3.12 ~/venv && uv pip install -q --python ~/venv/bin/python 'opik[evaluation]'",
       "version": "uv pip show --python ~/venv/bin/python opik 2>/dev/null | grep ^Version",
       "run": "~/venv/bin/python -c \"from opik.evaluation.metrics import Hallucination; print(Hallucination(model='gpt-4o-mini').score(input='What colour is the sky?', output='Blue'))\"",
       "timeout": 300,

@@ -71,6 +71,10 @@
     "github.com": {
       "what": "fetch of OpenAI's plugins repository",
       "source": "path"
+    },
+    "ab.chatgpt.com": {
+      "what": "OpenAI's own host, asked which features to switch on and sent usage data about them, with an ID for your installation",
+      "source": "https://github.com/openai/codex/blob/HEAD/codex-rs/statsig/src/evaluations.rs"
     }
   },
   "opencode": {
