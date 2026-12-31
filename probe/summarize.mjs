@@ -9,7 +9,9 @@ const recipe = JSON.parse(fs.readFileSync(path.join(here, "..", "recipes.json"),
 const lines = fs.readFileSync(flowsFile, "utf8").split("\n").filter(Boolean).map((l) => JSON.parse(l));
 
 const hosts = new Map();
-const host = (h) => hosts.get(h) ?? hosts.set(h, { host: h, requests: 0, got_key: false, key_in: new Set(), fingerprints: new Set(), statuses: new Set(), paths: new Map(), read: true }).get(h);
+// Google hands out its downloads from a different numbered server each time.
+const host = (h) => hostNamed(/^r+\d+---sn-[a-z0-9-]+\.gvt1\.com$/.test(h) ? "*.gvt1.com" : h);
+const hostNamed = (h) => hosts.get(h) ?? hosts.set(h, { host: h, requests: 0, got_key: false, key_in: new Set(), fingerprints: new Set(), statuses: new Set(), paths: new Map(), read: true }).get(h);
 for (const l of lines) {
   if (!l.host) continue;
   const h = host(l.host);
@@ -45,7 +47,7 @@ console.log(JSON.stringify({
   ran_at: new Date().toISOString().slice(0, 10),
   version: version || null,
   command: recipe.run,
-  ...(recipe.browser ? { browser: true } : {}),
+  ...(recipe.desktop ? { desktop: true } : recipe.browser ? { browser: true } : {}),
   // Only when the browser reported the page it loaded.
   ...(recipe.page && fs.existsSync("run.log") && fs.readFileSync("run.log", "utf8").includes("[browser] page {") ? { page_opened: true } : {}),
   key_env: recipe.key_env,
