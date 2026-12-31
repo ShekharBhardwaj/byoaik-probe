@@ -27,7 +27,7 @@ It is one command, with one provider, on one version, on Linux. It shows where t
 - Installation is not observed.
 - A host listed under "other" was contacted without the key. What those requests carried is not published here.
 - A host listed as "unread" refused the probe's certificate, so its traffic could not be read. Its name is known; its contents are not.
-- Tools that need a desktop, a browser or a server setup are not covered.
+- Of the desktop apps, only those with a Linux version that can be driven by a script are covered.
 
 A run in which the key was never seen going anywhere is not recorded at all. It usually means the recipe is wrong.
 

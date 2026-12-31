@@ -938,11 +938,7 @@
       "what": "check for a newer version",
       "source": "path"
     },
-    "redirector.gvt1.com": {
-      "what": "the English spelling dictionary of Chromium, the browser inside the app, downloaded from Google",
-      "source": "path"
-    },
-    "*.gvt1.com": {
+    "gvt1.com": {
       "what": "the English spelling dictionary of Chromium, the browser inside the app, downloaded from Google",
       "source": "path"
     }

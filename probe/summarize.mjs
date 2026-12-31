@@ -10,7 +10,7 @@ const lines = fs.readFileSync(flowsFile, "utf8").split("\n").filter(Boolean).map
 
 const hosts = new Map();
 // Google hands out its downloads from a different numbered server each time.
-const host = (h) => hostNamed(/^r+\d+---sn-[a-z0-9-]+\.gvt1\.com$/.test(h) ? "*.gvt1.com" : h);
+const host = (h) => hostNamed(/^(redirector|r+\d+---sn-[a-z0-9-]+)\.gvt1\.com$/.test(h) ? "gvt1.com" : h);
 const hostNamed = (h) => hosts.get(h) ?? hosts.set(h, { host: h, requests: 0, got_key: false, key_in: new Set(), fingerprints: new Set(), statuses: new Set(), paths: new Map(), read: true }).get(h);
 for (const l of lines) {
   if (!l.host) continue;
