@@ -1694,7 +1694,8 @@
       "key_shape": "openai",
       "expect": "api.openai.com",
       "note": "A desktop app: the Linux download from the project's latest release, run on a virtual screen. The steps are in recipes/insitu.browser.mjs: switch to your own API, choose OpenAI, type the key, press the app's connection test, then import a short text to translate.",
-      "browser": "recipes/insitu.browser.mjs"
+      "browser": "recipes/insitu.browser.mjs",
+      "how": "The Linux download was opened on a virtual screen. A script chose OpenAI, typed the key, pressed the app's own connection test and imported a short text to translate."
     }
   ]
 }
