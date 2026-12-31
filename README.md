@@ -77,6 +77,7 @@ A run in which the key was never seen going anywhere is not recorded at all. It 
 | [guidance](observations/guidance.json) | `api.openai.com` | none | 2 |
 | [haystack](observations/haystack.json) | `api.openai.com` | none | 2 |
 | [hugging-face-chat-ui](observations/hugging-face-chat-ui.json) | `api.openai.com` | none | 2 |
+| [insitu](observations/insitu.json) (a desktop app) | `api.openai.com` | `api.github.com`, `gvt1.com` | 2 |
 | [jupyter-ai](observations/jupyter-ai.json) | `api.openai.com` | none | 2 |
 | [karakeep](observations/karakeep.json) | `api.openai.com` | `raw.githubusercontent.com` | 2 |
 | [kilo-code](observations/kilo-code.json) | `api.anthropic.com` | `ai-gateway.kilo.ai`, `models.dev`, `us.i.posthog.com` | 3 |
