@@ -1,6 +1,6 @@
 {
   "slug": "kotaemon",
-  "ran_at": "2026-12-27",
+  "ran_at": "2027-01-01",
   "version": "image ghcr.io/cinnamon/kotaemon (digest 29cffbc182dd)",
   "command": "bash kotaemon.sh",
   "page_opened": true,
@@ -63,11 +63,11 @@
           "with_key": false
         },
         {
-          "path": "GET /Cinnamon/kotaemon/main/docs/images/chat-tab.png",
+          "path": "GET /Cinnamon/kotaemon/develop/docs/images/info-panel-scores.png",
           "with_key": false
         },
         {
-          "path": "GET /Cinnamon/kotaemon/develop/docs/images/info-panel-scores.png",
+          "path": "GET /Cinnamon/kotaemon/main/docs/images/chat-tab.png",
           "with_key": false
         }
       ],
@@ -237,7 +237,7 @@
   ],
   "unread_hosts": [],
   "refused": [],
-  "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/52060412517",
+  "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/53094314718",
   "history": [
     {
       "ran_at": "2026-12-14",
@@ -362,6 +362,28 @@
       "ran_at": "2026-12-27",
       "version": "image ghcr.io/cinnamon/kotaemon (digest 29cffbc182dd)",
       "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/52060412517",
+      "key_hosts": [
+        "api.openai.com"
+      ],
+      "other_hosts": [
+        "api.github.com",
+        "api.gradio.app",
+        "cdn.jsdelivr.net",
+        "cdn.skypack.dev",
+        "cdnjs.cloudflare.com",
+        "fonts.googleapis.com",
+        "fonts.gstatic.com",
+        "huggingface.co",
+        "openaipublic.blob.core.windows.net",
+        "raw.githubusercontent.com",
+        "unpkg.com"
+      ],
+      "unread_hosts": []
+    },
+    {
+      "ran_at": "2027-01-01",
+      "version": "image ghcr.io/cinnamon/kotaemon (digest 29cffbc182dd)",
+      "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/53094314718",
       "key_hosts": [
         "api.openai.com"
       ],

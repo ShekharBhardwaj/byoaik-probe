@@ -1,6 +1,6 @@
 {
   "slug": "shellgpt-sgpt",
-  "ran_at": "2026-12-27",
+  "ran_at": "2027-01-01",
   "version": "shell-gpt v1.5.1",
   "command": "sgpt 'Say hi'",
   "key_env": "OPENAI_API_KEY",
@@ -27,7 +27,7 @@
   "other_hosts": [],
   "unread_hosts": [],
   "refused": [],
-  "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/52060412517",
+  "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/53094314718",
   "history": [
     {
       "ran_at": "2026-12-09",
@@ -72,6 +72,16 @@
       "ran_at": "2026-12-27",
       "version": "shell-gpt v1.5.1",
       "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/52060412517",
+      "key_hosts": [
+        "api.openai.com"
+      ],
+      "other_hosts": [],
+      "unread_hosts": []
+    },
+    {
+      "ran_at": "2027-01-01",
+      "version": "shell-gpt v1.5.1",
+      "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/53094314718",
       "key_hosts": [
         "api.openai.com"
       ],

@@ -1,6 +1,6 @@
 {
   "slug": "crawl4ai",
-  "ran_at": "2026-12-27",
+  "ran_at": "2027-01-01",
   "version": "Version: 0.9.7",
   "command": "bash crawl4ai.sh",
   "key_env": "OPENAI_API_KEY",
@@ -75,15 +75,15 @@
   ],
   "refused": [
     {
-      "to": "142.251.151.119 UDP 443",
-      "count": 2
+      "to": "142.251.150.119 UDP 443",
+      "count": 1
     },
     {
-      "to": "142.251.152.119 UDP 443",
+      "to": "142.251.151.119 UDP 443",
       "count": 1
     }
   ],
-  "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/52060412517",
+  "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/53094314718",
   "history": [
     {
       "ran_at": "2026-12-14",
@@ -153,6 +153,22 @@
       "ran_at": "2026-12-27",
       "version": "Version: 0.9.7",
       "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/52060412517",
+      "key_hosts": [
+        "api.openai.com"
+      ],
+      "other_hosts": [
+        "clients2.google.com",
+        "example.com",
+        "raw.githubusercontent.com"
+      ],
+      "unread_hosts": [
+        "www.google.com"
+      ]
+    },
+    {
+      "ran_at": "2027-01-01",
+      "version": "Version: 0.9.7",
+      "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/53094314718",
       "key_hosts": [
         "api.openai.com"
       ],

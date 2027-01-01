@@ -1,7 +1,7 @@
 {
   "slug": "codewhale",
-  "ran_at": "2026-12-27",
-  "version": "codewhale 0.10.5 (fbfb04730783)",
+  "ran_at": "2027-01-01",
+  "version": "codewhale 0.10.6 (6b528cec9b3e)",
   "command": "codewhale exec 'Say hi'",
   "key_env": "ANTHROPIC_API_KEY",
   "expected_host": "api.anthropic.com",
@@ -40,7 +40,7 @@
   ],
   "unread_hosts": [],
   "refused": [],
-  "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/52060412517",
+  "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/53094314718",
   "history": [
     {
       "ran_at": "2026-12-09",
@@ -105,6 +105,18 @@
       "ran_at": "2026-12-27",
       "version": "codewhale 0.10.5 (fbfb04730783)",
       "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/52060412517",
+      "key_hosts": [
+        "api.anthropic.com"
+      ],
+      "other_hosts": [
+        "telemetry.codewhale.net"
+      ],
+      "unread_hosts": []
+    },
+    {
+      "ran_at": "2027-01-01",
+      "version": "codewhale 0.10.6 (6b528cec9b3e)",
+      "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/53094314718",
       "key_hosts": [
         "api.anthropic.com"
       ],

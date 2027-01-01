@@ -1,7 +1,7 @@
 {
   "slug": "bilingual-book-maker",
-  "ran_at": "2026-12-27",
-  "version": "bbook-maker v1.3.4",
+  "ran_at": "2027-01-01",
+  "version": "bbook-maker v1.4.0",
   "command": "printf 'Hello world.\\n' > t.txt && bbook_maker --book_name t.txt --openai_key \"$OPENAI_API_KEY\" --test",
   "key_env": "OPENAI_API_KEY",
   "expected_host": "api.openai.com",
@@ -27,7 +27,7 @@
   "other_hosts": [],
   "unread_hosts": [],
   "refused": [],
-  "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/52060412517",
+  "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/53094314718",
   "history": [
     {
       "ran_at": "2026-12-10",
@@ -73,6 +73,16 @@
       "ran_at": "2026-12-27",
       "version": "bbook-maker v1.3.4",
       "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/52060412517",
+      "key_hosts": [
+        "api.openai.com"
+      ],
+      "other_hosts": [],
+      "unread_hosts": []
+    },
+    {
+      "ran_at": "2027-01-01",
+      "version": "bbook-maker v1.4.0",
+      "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/53094314718",
       "key_hosts": [
         "api.openai.com"
       ],

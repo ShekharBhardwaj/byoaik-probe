@@ -1,7 +1,7 @@
 {
   "slug": "onyx",
-  "ran_at": "2026-12-27",
-  "version": "image onyxdotapp/onyx-backend (digest a23d8086345e)",
+  "ran_at": "2027-01-01",
+  "version": "image onyxdotapp/onyx-backend (digest 61859565462c)",
   "command": "bash onyx.sh",
   "key_env": "OPENAI_API_KEY",
   "expected_host": "api.openai.com",
@@ -72,7 +72,7 @@
   ],
   "unread_hosts": [],
   "refused": [],
-  "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/52060412517",
+  "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/53094314718",
   "history": [
     {
       "ran_at": "2026-12-15",
@@ -134,6 +134,20 @@
       "ran_at": "2026-12-27",
       "version": "image onyxdotapp/onyx-backend (digest a23d8086345e)",
       "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/52060412517",
+      "key_hosts": [
+        "api.openai.com"
+      ],
+      "other_hosts": [
+        "disposable.github.io",
+        "raw.githubusercontent.com",
+        "telemetry.onyx.app"
+      ],
+      "unread_hosts": []
+    },
+    {
+      "ran_at": "2027-01-01",
+      "version": "image onyxdotapp/onyx-backend (digest 61859565462c)",
+      "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/53094314718",
       "key_hosts": [
         "api.openai.com"
       ],

@@ -1,6 +1,6 @@
 {
   "slug": "open-interpreter",
-  "ran_at": "2026-12-27",
+  "ran_at": "2027-01-01",
   "version": "interpreter 0.0.71",
   "command": "bash open-interpreter.sh",
   "key_env": "OPENAI_API_KEY",
@@ -42,18 +42,6 @@
       "what_source": "path"
     },
     {
-      "host": "chatgpt.com",
-      "requests": 1,
-      "paths": [
-        {
-          "path": "GET /backend-api/plugins/featured",
-          "with_key": false
-        }
-      ],
-      "what": "OpenAI's own host, asked for its list of featured plugins",
-      "what_source": "path"
-    },
-    {
       "host": "github.com",
       "requests": 4,
       "paths": [
@@ -67,6 +55,18 @@
         }
       ],
       "what": "fetch of OpenAI's plugins repository",
+      "what_source": "path"
+    },
+    {
+      "host": "chatgpt.com",
+      "requests": 1,
+      "paths": [
+        {
+          "path": "GET /backend-api/plugins/featured",
+          "with_key": false
+        }
+      ],
+      "what": "OpenAI's own host, asked for its list of featured plugins",
       "what_source": "path"
     },
     {
@@ -96,7 +96,7 @@
   ],
   "unread_hosts": [],
   "refused": [],
-  "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/52060412517",
+  "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/53094314718",
   "history": [
     {
       "ran_at": "2026-12-24",
@@ -134,6 +134,22 @@
       "ran_at": "2026-12-27",
       "version": "interpreter 0.0.71",
       "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/52060412517",
+      "key_hosts": [
+        "api.openai.com"
+      ],
+      "other_hosts": [
+        "ab.chatgpt.com",
+        "api.github.com",
+        "chatgpt.com",
+        "github.com",
+        "raw.githubusercontent.com"
+      ],
+      "unread_hosts": []
+    },
+    {
+      "ran_at": "2027-01-01",
+      "version": "interpreter 0.0.71",
+      "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/53094314718",
       "key_hosts": [
         "api.openai.com"
       ],

@@ -1,6 +1,6 @@
 {
   "slug": "karakeep",
-  "ran_at": "2026-12-27",
+  "ran_at": "2027-01-01",
   "version": "image ghcr.io/karakeep-app/karakeep (digest b6edd18580d4)",
   "command": "bash karakeep.sh",
   "page_opened": true,
@@ -35,11 +35,7 @@
       "requests": 18,
       "paths": [
         {
-          "path": "GET /ghostery/adblocker/master/packages/adblocker/assets/easylist/easylist-cookie.txt",
-          "with_key": false
-        },
-        {
-          "path": "GET /ghostery/adblocker/master/packages/adblocker/assets/ublock-origin/filters-2021.txt",
+          "path": "GET /ghostery/adblocker/master/packages/adblocker/assets/easylist/easyprivacy.txt",
           "with_key": false
         },
         {
@@ -47,23 +43,15 @@
           "with_key": false
         },
         {
-          "path": "GET /ghostery/adblocker/master/packages/adblocker/assets/ublock-origin/resource-abuse.txt",
-          "with_key": false
-        },
-        {
-          "path": "GET /ghostery/adblocker/master/packages/adblocker/assets/ublock-origin/annoyances-cookies.txt",
-          "with_key": false
-        },
-        {
-          "path": "GET /ghostery/adblocker/master/packages/adblocker/assets/ublock-origin/filters-2023.txt",
-          "with_key": false
-        },
-        {
           "path": "GET /ghostery/adblocker/master/packages/adblocker/assets/ublock-origin/quick-fixes.txt",
           "with_key": false
         },
         {
-          "path": "GET /ghostery/adblocker/master/packages/adblocker/assets/ublock-origin/filters-2020.txt",
+          "path": "GET /ghostery/adblocker/master/packages/adblocker/assets/ublock-origin/badware.txt",
+          "with_key": false
+        },
+        {
+          "path": "GET /ghostery/adblocker/master/packages/adblocker/assets/ublock-origin/filters-2021.txt",
           "with_key": false
         },
         {
@@ -71,15 +59,27 @@
           "with_key": false
         },
         {
-          "path": "GET /ghostery/adblocker/master/packages/adblocker/assets/ublock-origin/privacy.txt",
+          "path": "GET /ghostery/adblocker/master/packages/adblocker/assets/ublock-origin/filters-2024.txt",
+          "with_key": false
+        },
+        {
+          "path": "GET /ghostery/adblocker/master/packages/adblocker/assets/ublock-origin/filters-2023.txt",
+          "with_key": false
+        },
+        {
+          "path": "GET /ghostery/adblocker/master/packages/adblocker/assets/ublock-origin/filters.txt",
+          "with_key": false
+        },
+        {
+          "path": "GET /ghostery/adblocker/master/packages/adblocker/assets/easylist/easylist-cookie.txt",
+          "with_key": false
+        },
+        {
+          "path": "GET /ghostery/adblocker/master/packages/adblocker/assets/ublock-origin/filters-2022.txt",
           "with_key": false
         },
         {
           "path": "GET /ghostery/adblocker/master/packages/adblocker/assets/easylist/easylist.txt",
-          "with_key": false
-        },
-        {
-          "path": "GET /ghostery/adblocker/master/packages/adblocker/assets/ublock-origin/filters-2024.txt",
           "with_key": false
         }
       ],
@@ -89,7 +89,7 @@
   ],
   "unread_hosts": [],
   "refused": [],
-  "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/52060412517",
+  "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/53094314718",
   "history": [
     {
       "ran_at": "2026-12-11",
@@ -155,6 +155,18 @@
       "ran_at": "2026-12-27",
       "version": "image ghcr.io/karakeep-app/karakeep (digest b6edd18580d4)",
       "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/52060412517",
+      "key_hosts": [
+        "api.openai.com"
+      ],
+      "other_hosts": [
+        "raw.githubusercontent.com"
+      ],
+      "unread_hosts": []
+    },
+    {
+      "ran_at": "2027-01-01",
+      "version": "image ghcr.io/karakeep-app/karakeep (digest b6edd18580d4)",
+      "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/53094314718",
       "key_hosts": [
         "api.openai.com"
       ],

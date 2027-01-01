@@ -1,6 +1,6 @@
 {
   "slug": "dify",
-  "ran_at": "2026-12-27",
+  "ran_at": "2027-01-01",
   "version": "image langgenius/dify-api (digest 9b695216a197)",
   "command": "bash dify.sh",
   "key_env": "OPENAI_API_KEY",
@@ -94,7 +94,7 @@
       "requests": 1,
       "paths": [
         {
-          "path": "GET /langgenius/packages/openai/versions/1.3.0.difypkg",
+          "path": "GET /langgenius/packages/openai/versions/1.4.0.difypkg",
           "with_key": false
         }
       ],
@@ -106,7 +106,7 @@
       "requests": 42,
       "paths": [
         {
-          "path": "GET /packages/aa/c3/b3577bec897034d69596968beffa047ac058c972709f2a8f4e0941293245/regex-2026.12.10-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2",
+          "path": "GET /packages/30/a7/caf58945e4b58d65a2e1600a58874c054186ed409c4ea39de423a0862dcb/idna-3.22-py3-none-any.whl",
           "with_key": false
         },
         {
@@ -118,15 +118,15 @@
           "with_key": false
         },
         {
+          "path": "GET /packages/51/11/9976ad86980a00cdef05e730a0127a2578a1bc6d11644d8d47246de2eb26/tiktoken-0.14.0-cp312-cp312-manylinux_2_28_x86_64.whl",
+          "with_key": false
+        },
+        {
           "path": "GET /packages/04/ab/fceba584a2f90d2a598200c932c94f1c2ce6f01290a0b0a4971097e46004/pyyaml-6.0.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_",
           "with_key": false
         },
         {
-          "path": "GET /packages/be/5b/897bf2e3cc5f65dc01507d90323c13cab659c0432cc3c70b353e5be40f2f/pydantic_core-2.50.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
-          "with_key": false
-        },
-        {
-          "path": "GET /packages/33/56/f6f2a1996080f89ccd4390efc4ef9e51b4ddb3aa9b537684c42fb2f8bbb0/multidict-7.3.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_",
+          "path": "GET /packages/aa/c3/b3577bec897034d69596968beffa047ac058c972709f2a8f4e0941293245/regex-2026.12.10-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2",
           "with_key": false
         },
         {
@@ -134,11 +134,11 @@
           "with_key": false
         },
         {
-          "path": "GET /packages/8a/8c/824a686c4ba815ddb0722f9e66272088bccd4e1ae1d2f7015375e4a4fc7f/pydantic-2.14.4-py3-none-any.whl",
+          "path": "GET /packages/be/5b/897bf2e3cc5f65dc01507d90323c13cab659c0432cc3c70b353e5be40f2f/pydantic_core-2.50.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
           "with_key": false
         },
         {
-          "path": "GET /packages/cf/26/5897c50381eb23a10fd7ab770288d8656f3325d3407e4ee4f6fb7e70f76a/dify_plugin-0.10.2-py3-none-any.whl",
+          "path": "GET /packages/8a/8c/824a686c4ba815ddb0722f9e66272088bccd4e1ae1d2f7015375e4a4fc7f/pydantic-2.14.4-py3-none-any.whl",
           "with_key": false
         },
         {
@@ -146,11 +146,11 @@
           "with_key": false
         },
         {
-          "path": "GET /packages/67/92/6db11254f4009dd980e17473a0ee4a4b54945df4d8346af4bef8999ab85a/charset_normalizer-3.5.3-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manyli",
+          "path": "GET /packages/cf/26/5897c50381eb23a10fd7ab770288d8656f3325d3407e4ee4f6fb7e70f76a/dify_plugin-0.10.2-py3-none-any.whl",
           "with_key": false
         },
         {
-          "path": "GET /packages/51/11/9976ad86980a00cdef05e730a0127a2578a1bc6d11644d8d47246de2eb26/tiktoken-0.14.0-cp312-cp312-manylinux_2_28_x86_64.whl",
+          "path": "GET /packages/54/af/0eddc2dd0fcfa3da3a6256c4f58278729076c77296b6f00567b03718026d/zope_interface-8.7-cp312-cp312-manylinux1_x86_64.manylinux2014_x86_64.manylinux_2_1",
           "with_key": false
         }
       ],
@@ -160,7 +160,7 @@
   ],
   "unread_hosts": [],
   "refused": [],
-  "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/52060412517",
+  "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/53094314718",
   "history": [
     {
       "ran_at": "2026-12-15",
@@ -238,6 +238,24 @@
       "ran_at": "2026-12-27",
       "version": "image langgenius/dify-api (digest 9b695216a197)",
       "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/52060412517",
+      "key_hosts": [
+        "api.openai.com"
+      ],
+      "other_hosts": [
+        "dify-plugin-saas.305dbc7da819eb47bb3f3f3bc8927046.r2.cloudflarestorage.com",
+        "files.pythonhosted.org",
+        "marketplace.dify.ai",
+        "mirrors.aliyun.com",
+        "otel.dify.ai",
+        "pypi.org",
+        "pypi.tuna.tsinghua.edu.cn"
+      ],
+      "unread_hosts": []
+    },
+    {
+      "ran_at": "2027-01-01",
+      "version": "image langgenius/dify-api (digest 9b695216a197)",
+      "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/53094314718",
       "key_hosts": [
         "api.openai.com"
       ],

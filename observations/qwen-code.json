@@ -1,7 +1,7 @@
 {
   "slug": "qwen-code",
-  "ran_at": "2026-12-27",
-  "version": "0.32.0",
+  "ran_at": "2027-01-01",
+  "version": "0.35.1",
   "command": "qwen -p 'Say hi'",
   "key_env": "OPENAI_API_KEY",
   "expected_host": "api.openai.com",
@@ -46,7 +46,7 @@
     }
   ],
   "refused": [],
-  "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/52060412517",
+  "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/53094314718",
   "history": [
     {
       "ran_at": "2026-12-09",
@@ -133,6 +133,20 @@
       "ran_at": "2026-12-27",
       "version": "0.32.0",
       "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/52060412517",
+      "key_hosts": [
+        "api.openai.com"
+      ],
+      "other_hosts": [
+        "models.dev"
+      ],
+      "unread_hosts": [
+        "gb4w8c3ygj-default-sea.rum.aliyuncs.com"
+      ]
+    },
+    {
+      "ran_at": "2027-01-01",
+      "version": "0.35.1",
+      "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/53094314718",
       "key_hosts": [
         "api.openai.com"
       ],
