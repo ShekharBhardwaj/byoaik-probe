@@ -9,7 +9,7 @@
     "says": "The source turns telemetry off when MASTRA_TELEMETRY_DISABLED is set.",
     "source": "https://github.com/mastra-ai/mastra/blob/HEAD/packages/cli/src/analytics/index.ts"
   },
-  "ran_at": "2026-12-27",
+  "ran_at": "2027-01-01",
   "version": "1.91.0",
   "command": "bash mastra.sh",
   "key_env": "OPENAI_API_KEY",
@@ -61,7 +61,7 @@
   ],
   "unread_hosts": [],
   "refused": [],
-  "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/52073047687",
+  "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/53106374895",
   "results": [
     {
       "host": "us.posthog.com",
@@ -111,6 +111,25 @@
       "ran_at": "2026-12-27",
       "version": "1.91.0",
       "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/52073047687",
+      "key_hosts": [
+        "api.openai.com"
+      ],
+      "other_hosts": [
+        "api.netlify.com",
+        "models.dev"
+      ],
+      "unread_hosts": [],
+      "results": [
+        {
+          "host": "us.posthog.com",
+          "still_contacted": false
+        }
+      ]
+    },
+    {
+      "ran_at": "2027-01-01",
+      "version": "1.91.0",
+      "run_url": "https://github.com/ShekharBhardwaj/byoaik-probe/actions/runs/53106374895",
       "key_hosts": [
         "api.openai.com"
       ],
